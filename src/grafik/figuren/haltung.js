@@ -15,6 +15,20 @@ function wohin(o, istHeld, dx, dy, laeuft) {
   return Math.hypot(held.x - o.x, held.y - o.y) < 6 ? [held.x - o.x, held.y - o.y] : null;
 }
 
+// Anteil des Schlags, der nach dem Treffer noch bleibt: 1 im Augenblick des Treffers, 0 am Ende
+const nachschwung = (o) => (o.schlaegt ? Math.max(0, Math.min(1, o.atk / (o.schlaegt / 2))) : 1);
+
+// Neigung nach vorn: beim Ausholen zurück, im Treffer nach vorn, beim Taumeln nach hinten.
+// Von hinten gibt es kein Angriffsbild, dort trägt die Neigung den ganzen Schlag.
+function neige(o, schlaegt, holtAus, weg) {
+  if (o.taumelt > 0) return -0.16;
+  if (holtAus) return weg ? -0.14 : -0.1;
+  return schlaegt ? 0.2 * nachschwung(o) : 0;
+}
+
+// Bildpunkte, die sich die Figur in Blickrichtung schiebt
+const wucht = (o, schlaegt, holtAus) => (holtAus ? -4 : schlaegt ? 11 * nachschwung(o) : 0);
+
 export function haltung(o, istHeld, figur, t) {
   const b = gemerkt.get(o) || {
     x: o.x,
@@ -41,18 +55,20 @@ export function haltung(o, istHeld, figur, t) {
   gemerkt.set(o, b);
 
   const schlaegt = o.atk > 0;
+  const holtAus = !!o.hieb;
+  const blick = blickseite(figur.bild);
   // Der Fuß am Boden bleibt liegen: so viel Strecke, wie die Figur in ihrer Größe je Doppelschritt schafft
   const runden = (b.strecke * FELD) / (schrittweite(figur.bild) * figur.hoehe) + b.versatz;
   const gang = GANG[figur.gang]({ runden, t: t + b.versatz * 9 });
-  const ansicht = b.weg ? 'hinten' : schlaegt ? 'schlag' : 'vorn';
+  // Das Schlagbild zeigt die erhobene Waffe, gehört also vor den Treffer
+  const ansicht = b.weg ? 'hinten' : schlaegt && (holtAus || !o.schlaegt) ? 'schlag' : 'vorn';
   return {
     ansicht,
-    gespiegelt: b.rechts !== blickseite(figur.bild) > 0,
+    gespiegelt: b.rechts !== blick > 0,
     hub: (gang.schwebe || 0) + (o.sprung ? Math.sin(o.sprung.t * Math.PI) * 46 : 0),
-    // Von hinten gibt es kein Angriffsbild, da lehnt sich die Figur in den Schlag
-    neigung: schlaegt && b.weg ? 0.16 : 0,
+    neigung: neige(o, schlaegt, holtAus, b.weg) * blick,
     phase: !schlaegt && (gang.immer || b.lauf > 0.3) ? gang.phase : null,
     atem: 1 + Math.sin(t * 2.2 + b.strecke) * 0.008 * (1 - b.lauf) + (gang.puls || 0),
-    vor: schlaegt ? [(b.rechts ? 1 : -1) * 6, b.weg ? -3 : 3] : [0, 0],
+    vor: [(b.rechts ? 1 : -1) * wucht(o, schlaegt, holtAus), wucht(o, schlaegt, holtAus) * (b.weg ? -0.5 : 0.5)],
   };
 }

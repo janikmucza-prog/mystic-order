@@ -37,8 +37,8 @@ export const sternenleser = {
       mana: 0,
       abklingzeit: 700,
       reichweite: 5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.schiesse(k.ziel, 'funke', k.zauber(0.6));
         const zweites = k.umZiel(2.5).find((m) => m !== k.ziel);
         if (zweites) k.schiesse(zweites, 'funke', k.zauber(0.3));

@@ -6,6 +6,7 @@ import { werte } from '../src/spiel/werte.js';
 import { leiste, waehleHeld } from '../src/spiel/held.js';
 import { wirke, schade, kannAngreifen } from '../src/spiel/kampf.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
+import { rechneSchlag } from '../src/spiel/schlag.js';
 import { lasseWirken } from '../src/spiel/wirkung.js';
 import { freieSicht } from '../src/spiel/wegsuche.js';
 import { bewegeGegner } from '../src/spiel/gegner.js';
@@ -23,7 +24,10 @@ const spiele = (klasse) => {
   betrete('aschegruft');
 };
 const flieg = () => {
-  for (let k = 0; k < 60; k++) bewegeGeschosse(0.05);
+  for (let k = 0; k < 60; k++) {
+    rechneSchlag(zustand.held, 0.05);
+    bewegeGeschosse(0.05);
+  }
 };
 beforeEach(() => (uhr += 1e6));
 

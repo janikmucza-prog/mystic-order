@@ -5,6 +5,7 @@ import { heileGanz } from './werte.js';
 import { BEUTEL_GROESSE } from './inventar.js';
 import { betrete } from './level.js';
 import { SIEDLUNG } from '../daten/level/verzeichnis.js';
+import { brichAb } from './schlag.js';
 import { melde } from '../kern/ereignisse.js';
 
 const GOLDVERLUST = 0.1;
@@ -19,13 +20,14 @@ export function stirb() {
   const angelegt = Object.fromEntries(Object.entries(zustand.angelegt).filter(([, it]) => it));
   if (Object.keys(angelegt).length) zustand.leichen.push({ level: karte.id, x: held.x, y: held.y, angelegt });
   Object.assign(zustand, {
-    tot: { ort: karte.name, verloren },
+    tot: { ort: karte.name, verloren, t: 0 },
     angelegt: {},
     leben: 0,
     pfad: [],
     ziel: null,
     wunsch: null,
   });
+  brichAb(held);
   zustand.gold -= verloren;
   melde('tod');
 }

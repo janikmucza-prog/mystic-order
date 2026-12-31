@@ -41,7 +41,8 @@ export function starteLeiste() {
   document.querySelectorAll('.sk').forEach((b) =>
     b.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      benutzeFaehigkeit(b.dataset.s);
+      if (zustand.held.schlaegt) zustand.vorgemerkt = b.dataset.s;
+      else benutzeFaehigkeit(b.dataset.s);
     }),
   );
 }

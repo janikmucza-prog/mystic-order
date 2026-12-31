@@ -43,7 +43,8 @@ function trifftOrt(px, py) {
 
 const GEHALTEN = 180; // ab so vielen Millisekunden gilt der Finger als liegen gelassen
 const TAKT = 110; // so oft wird der Weg zum liegenden Finger neu gesucht
-let finger = null; // { nr, x, y, seit, gesucht }
+const GEZOGEN = 26; // Bildpunkte, ab denen ein Finger, der auf etwas getippt hat, stattdessen lenkt
+let finger = null; // { nr, x, y, seit, gesucht, von: Anfang, solange er noch auf etwas Angetipptem liegt }
 
 function laufeZu(tx, ty) {
   zustand.pfad = wegInDieNaehe(zustand.held, tx, ty);
@@ -59,12 +60,13 @@ function tippe(e) {
   zustand.ziel = trifftGegner(px, py) || null;
   zustand.wunsch = zustand.ziel ? null : trifftBeute(px, py) || null;
   zustand.besuch = zustand.ziel || zustand.wunsch ? null : trifftPerson(px, py) || null;
+  finger = { nr: e.pointerId, x: e.clientX, y: e.clientY, seit: e.timeStamp, gesucht: 0, von: [e.clientX, e.clientY] };
   const punkt = zustand.ziel || zustand.wunsch || zustand.besuch;
   if (punkt) return laufeZu(punkt.x, punkt.y);
   const ort = trifftOrt(px, py);
   if (ort) return laufeZu(...ort);
+  finger.von = null;
   laufeZu(...aufBoden([px, py]));
-  finger = { nr: e.pointerId, x: e.clientX, y: e.clientY, seit: e.timeStamp, gesucht: 0 };
 }
 
 const lasseLos = (e) => {
@@ -75,6 +77,11 @@ const lasseLos = (e) => {
 export function folgeFinger(jetzt) {
   if (!finger || zustand.pause || zustand.tot || jetzt - finger.seit < GEHALTEN || jetzt - finger.gesucht < TAKT)
     return;
+  if (finger.von) {
+    if (Math.hypot(finger.x - finger.von[0], finger.y - finger.von[1]) < GEZOGEN) return;
+    finger.von = null;
+    Object.assign(zustand, { ziel: null, wunsch: null, besuch: null });
+  }
   finger.gesucht = jetzt;
   laufeZu(...aufBoden(sicht.zurWelt(finger.x, finger.y)));
 }

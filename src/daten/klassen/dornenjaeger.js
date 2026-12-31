@@ -37,8 +37,8 @@ export const dornenjaeger = {
       mana: 0,
       abklingzeit: 650,
       reichweite: 5.5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         const zweites = k.naechste(2, 5.5).find((m) => m !== k.ziel) || k.ziel;
         [k.ziel, zweites].forEach((m) => k.schiesse(m, 'bolzen', k.waffe() * 0.6));
       },
@@ -63,8 +63,8 @@ export const dornenjaeger = {
       mana: 6,
       abklingzeit: 1800,
       reichweite: 5.5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.schiesse(k.ziel, 'bolzen', k.waffe() * 0.5, (m) => k.vergifte(m, k.zauber(0.4), 5));
       },
     },

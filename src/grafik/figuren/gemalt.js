@@ -7,7 +7,7 @@ import { gangbild } from './gangbilder.js';
 export const ANSICHTEN = ['vorn', 'hinten', 'schlag'];
 const [BILDER, SPALTEN] = [16, 8]; // Aufteilung der Schrittraster aus werkzeuge/gehe.py
 const TOENUNG = {
-  treffer: 'rgba(255,190,170,.55)',
+  treffer: 'rgba(255,170,140,.34)',
   kalt: 'rgba(60,130,230,.45)',
   gift: 'rgba(110,170,40,.42)',
   fluch: 'rgba(130,60,190,.42)',

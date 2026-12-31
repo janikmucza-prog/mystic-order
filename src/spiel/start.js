@@ -16,7 +16,8 @@ function statteAus() {
 // stand: aus spiel/spielstand.js oder null für eine neue Figur
 export function starteSpiel(figur, stand = null) {
   waehleHeld(figur);
-  if (stand?.gefallen) Object.assign(zustand, { stufe: stand.stufe, hardcore: true, tot: { ort: '', verloren: 0 } });
+  if (stand?.gefallen)
+    Object.assign(zustand, { stufe: stand.stufe, hardcore: true, tot: { ort: '', verloren: 0, t: 9 } });
   else if (stand) {
     stelleHer(stand);
     bringeLeichenHeim(LEVEL[SIEDLUNG].ruhe);

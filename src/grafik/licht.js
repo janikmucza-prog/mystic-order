@@ -52,7 +52,7 @@ function zeichneDunkelheit(sicht, t, bild) {
   kreis(held.x, held.y, thema.heldlicht || 310);
   for (const l of lichter)
     if (sicht.sieht(...iso(l.x, l.y))) kreis(l.x, l.y, l.r * flackern(l, t), l.hoch / 2, l.seite);
-  for (const f of effekte) kreis(f.x, f.y, 360 * (1 - f.t));
+  for (const f of effekte) if (f.k !== 'schwung') kreis(f.x, f.y, 360 * (1 - f.t));
   d.fillStyle = 'rgba(0,0,0,.6)';
   for (const k of umwelt.kegel) kegelpfad(d, k);
 }

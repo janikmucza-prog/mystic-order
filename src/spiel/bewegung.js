@@ -2,6 +2,7 @@
 import { zustand } from './zustand.js';
 import { werte } from './werte.js';
 import { istBoden } from './karte.js';
+import { wegInDieNaehe } from './wegsuche.js';
 
 const TEMPO = 3.4; // Felder je Sekunde
 
@@ -23,7 +24,9 @@ export function bewegeHeld(dt) {
   const { held, pfad } = zustand;
   held.langsam -= dt;
   held.fest -= dt;
-  if (held.fest > 0) return;
+  held.hit -= dt;
+  held.standfest -= dt;
+  if (held.fest > 0 || held.schlaegt) return;
   let strecke = TEMPO * (held.langsam > 0 ? 0.5 : 1) * dt;
   // Was an einem Wegpunkt übrig bleibt, geht gleich in die nächste Richtung weiter, sonst ruckelt es an jeder Ecke
   while (pfad.length && strecke > 0) {
@@ -38,6 +41,18 @@ export function bewegeHeld(dt) {
     strecke -= l;
     pfad.shift();
   }
+}
+
+const NEU_SUCHEN = 0.2; // Sekunden
+let seitSuche = 0;
+
+// Läuft dem angegriffenen Gegner nach, auch wenn er sich bewegt
+export function verfolge(dt) {
+  const { held, ziel } = zustand;
+  seitSuche += dt;
+  if (!ziel || held.schlaegt || seitSuche < NEU_SUCHEN) return;
+  seitSuche = 0;
+  zustand.pfad = wegInDieNaehe(held, ziel.x, ziel.y);
 }
 
 export function erhole(dt) {

@@ -43,8 +43,8 @@ export const glockenschmied = {
       text: 'Schwerer Schlag, der alle Gegner direkt um dich trifft.',
       mana: 0,
       abklingzeit: 650,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.naheGegner(1.9).forEach((m) => k.schaden(m, k.waffe()));
       },
     },

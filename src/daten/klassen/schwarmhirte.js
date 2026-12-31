@@ -37,8 +37,8 @@ export const schwarmhirte = {
       mana: 0,
       abklingzeit: 750,
       reichweite: 4.5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.schiesse(k.ziel, 'schwarm', k.zauber(0.45), (m) => k.vergifte(m, k.zauber(0.15), 2));
       },
     },

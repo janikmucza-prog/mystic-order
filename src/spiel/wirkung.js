@@ -15,7 +15,7 @@ export function lasseWirken(dt) {
     m.gift.takt -= dt;
     if (m.gift.takt <= 0) {
       m.gift.takt += GIFT_TAKT;
-      schade(m, m.gift.jeSekunde * GIFT_TAKT);
+      schade(m, m.gift.jeSekunde * GIFT_TAKT, true);
     }
     if (m.gift.rest <= 0) m.gift = null;
   }

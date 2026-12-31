@@ -12,11 +12,12 @@ import { offeneAusgaenge } from '../spiel/level.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
+import { zeichneSchwung } from './schwung.js';
 import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
 import { zeichneBeute, zeichneTexte, zeichneWegweiser, zeichneNamen } from './beschriftung.js';
 import { zeichnePortal, portalLicht } from './portal.js';
-import { zeichneLeichnam } from './leichnam.js';
+import { zeichneLeichnam, zeichneGlimmen } from './leichnam.js';
 import { masse } from './masse.js';
 import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
@@ -37,8 +38,14 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   const { held, gegner } = zustand;
   for (const w of mauern)
     if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(w.bild, w.x, w.y, w.w, w.h)]);
-  const liegende = zustand.tot ? [...leichenHier(), held] : leichenHier();
-  for (const l of liegende) liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), t)]);
+  for (const l of zustand.gefallene)
+    if (sicht.sieht(...iso(l.x, l.y)))
+      liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), l.art, l.t)]);
+  for (const l of leichenHier()) {
+    const ort = iso(l.x, l.y);
+    const seit = zustand.tot && l === leichenHier().at(-1) ? zustand.tot.t : 1;
+    liste.push([l.x + l.y - 0.5, () => (zeichneLeichnam(g, ...ort, 'held', seit), zeichneGlimmen(g, ...ort, t))]);
+  }
   if (!zustand.tot) liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
@@ -104,7 +111,7 @@ export function zeichne(t) {
   zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {
     zeichneUmwelt('luft', g, t);
-    for (const f of effekte) zeichneEffekt(g, f, ...iso(f.x, f.y));
+    for (const f of effekte) (f.k === 'schwung' ? zeichneSchwung : zeichneEffekt)(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());
     zeichneNamen(g, benannte());

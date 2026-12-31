@@ -75,6 +75,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Wer gespielt wird, Startwerte    | `spiel/held.js`      |
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
 | Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
+| Ausholen, Treffpunkt, Schlagdauer | `spiel/schlag.js` |
+| Taumeln, Rückstoß, Zusammenzucken | `spiel/treffer.js`  |
+| Härte der Gegner je Grad         | `haerteVon` in `spiel/werte.js` |
 | Sterben, Leichname, Erwachen     | `spiel/tod.js`       |
 | Speichern und Laden              | `spiel/spielstand.js`, Figurenliste in `spiel/klassenwahl.js` |
 | Preise und Ware                  | `spiel/handel.js`    |

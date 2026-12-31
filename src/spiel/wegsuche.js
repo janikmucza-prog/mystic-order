@@ -39,6 +39,7 @@ const nummer = (x, y) => Math.floor(y) * karte.groesse + Math.floor(x);
 // Wegpunkte bis zum Ziel, leer, wenn es nicht erreichbar ist
 export function weg(von, tx, ty) {
   if (!istBoden(tx, ty)) return [];
+  if (freieSicht(von, { x: tx, y: ty })) return [[tx, ty]];
   const suche = erreichbar(von, nummer(tx, ty));
   return suche.vorher[nummer(tx, ty)] < 0 ? [] : sammle(von, suche, nummer(tx, ty), [tx, ty]);
 }

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEVEL } from '../src/daten/level/verzeichnis.js';
+import { rechneSchlag } from '../src/spiel/schlag.js';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
 import { karte } from '../src/spiel/karte.js';
 import { betrete, offeneAusgaenge } from '../src/spiel/level.js';
@@ -161,5 +162,6 @@ test('Wo der Grundangriff am großen Herzen ansetzt, trifft er auch', () => {
   zustand.ziel = m;
   assert.ok(kannAngreifen({}));
   wirke('hieb', 9e9);
+  for (let k = 0; k < 10; k++) rechneSchlag(zustand.held, 0.05);
   assert.ok(m.hp < m.max);
 });

@@ -10,7 +10,8 @@ import { leiste, klassenname } from './spiel/held.js';
 import { kannAngreifen } from './spiel/kampf.js';
 import { bewegeGeschosse } from './spiel/geschosse.js';
 import { lasseWirken } from './spiel/wirkung.js';
-import { bewegeHeld, erhole } from './spiel/bewegung.js';
+import { bewegeHeld, verfolge, erhole } from './spiel/bewegung.js';
+import { rechneSchlag } from './spiel/schlag.js';
 import { bewegeGegner } from './spiel/gegner.js';
 import { pruefeAusgang } from './spiel/level.js';
 import { rechneUmwelt } from './spiel/umwelt.js';
@@ -18,6 +19,7 @@ import { karte } from './spiel/karte.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
 import { zeichne } from './grafik/szene.js';
+import { LIEGT } from './grafik/leichnam.js';
 import { passeFeinheitAn } from './grafik/feinheit.js';
 import { halteGangbilder } from './grafik/figuren/gangbilder.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
@@ -75,17 +77,24 @@ function zeigeOrt() {
   document.querySelector('#top small').textContent = `${wer} · ${karte.name}`;
 }
 
+// Der laufende Schlag zuerst, dann was vorgemerkt ist, sonst der Grundangriff auf das Ziel oder der Weg dorthin
+function greifeAn(dt) {
+  if (rechneSchlag(zustand.held, dt)) return;
+  const { vorgemerkt } = zustand;
+  zustand.vorgemerkt = null;
+  if (vorgemerkt) benutzeFaehigkeit(vorgemerkt);
+  else if (kannAngreifen(angriff)) {
+    zustand.pfad = [];
+    benutzeFaehigkeit(angriff.id);
+  } else verfolge(dt);
+}
+
 function rechne(dt) {
   bewegeHeld(dt);
   pruefeAusgang();
   pruefeBesuch();
   pruefeLeichen();
-  const { held } = zustand;
-  if (kannAngreifen(angriff)) {
-    zustand.pfad = [];
-    benutzeFaehigkeit(angriff.id);
-  }
-  held.atk -= dt;
+  greifeAn(dt);
   lasseWirken(dt);
   bewegeGeschosse(dt);
   bewegeGegner(dt);
@@ -98,7 +107,10 @@ function rechne(dt) {
 function lasseVergehen(dt) {
   if (zustand.marke) zustand.marke.t -= dt * 1.4;
   for (const f of zustand.effekte) f.t += dt * 1.5;
+  for (const l of zustand.gefallene) l.t += dt;
+  if (zustand.tot) zustand.tot.t += dt;
   for (const n of zustand.texte) n.t -= dt;
+  zustand.gefallene = zustand.gefallene.filter((l) => l.t < LIEGT);
   zustand.effekte = zustand.effekte.filter((f) => f.t < 1);
   zustand.texte = zustand.texte.filter((n) => n.t > 0);
 }

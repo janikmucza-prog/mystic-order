@@ -36,8 +36,8 @@ export const spiegeltaenzer = {
       text: 'Sehr schneller Schnitt mit 30 % Chance auf doppelten Schaden.',
       mana: 0,
       abklingzeit: 380,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.naheGegner(1.8).forEach((m) => k.schaden(m, k.waffe() * (k.wuerfle(1, 100) <= 30 ? 2 : 1)));
       },
     },
@@ -57,8 +57,8 @@ export const spiegeltaenzer = {
       mana: 7,
       abklingzeit: 2200,
       reichweite: 4.5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.naechste(5, 4.5).forEach((m) => k.schiesse(m, 'scherbe', k.waffe()));
       },
     },

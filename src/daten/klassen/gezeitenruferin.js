@@ -37,8 +37,8 @@ export const gezeitenruferin = {
       mana: 0,
       abklingzeit: 700,
       reichweite: 5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.schiesse(k.ziel, 'wasser', k.zauber(0.55), (m) => k.kuehle(m, 1));
       },
     },
@@ -48,8 +48,8 @@ export const gezeitenruferin = {
       mana: 14,
       abklingzeit: 2500,
       reichweite: 5,
+      schlag: true,
       wirke: (k) => {
-        k.schlag();
         k.naechste(4, 5).forEach((m) => k.schiesse(m, 'dampf', k.zauber(1)));
       },
     },

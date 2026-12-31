@@ -1,10 +1,11 @@
-// Fähigkeiten als Bausteine mit gleichem Anschluss: { mana, abklingzeit, reichweite?, wirke(k) }.
+// Fähigkeiten als Bausteine mit gleichem Anschluss: { mana, abklingzeit, reichweite?, schlag?, wirke(k) }.
+// schlag: true heißt, der Held holt aus und wirke folgt erst in der Mitte des Schlags (spiel/schlag.js).
 // Neue Fähigkeit: hier oder in der leiste ihrer Klasse (daten/klassen/) eintragen, Symbol in ui/symbole.js oder ui/klassensymbole.js.
 // k liefert den Anschluss aus spiel/kampf.js:
 //   ziel, naheGegner(radius), naechste(anzahl, radius), umZiel(radius)        wen es trifft
 //   waffe(), zauber(anteil), wuerfle, werte                                   wie stark
 //   schaden(m, menge), schiesse(m, art, menge, danach), vergifte, kuehle, halte, verfluche
-//   schlag(), effekt(art, ort), weiche(weite), staerke(s), schuetze(s), trank()
+//   effekt(art, ort), weiche(weite), staerke(s), schuetze(s), trank()
 import { klassen } from './klassen/verzeichnis.js';
 
 export const RITTER_LEISTE = [
@@ -17,8 +18,8 @@ export const FAEHIGKEITEN = {
   hieb: {
     mana: 0,
     abklingzeit: 450,
+    schlag: true,
     wirke: (k) => {
-      k.schlag();
       k.naheGegner(1.8).forEach((m) => k.schaden(m, k.waffe()));
     },
   },

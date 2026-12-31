@@ -9,6 +9,9 @@ export const neuerGegner = ([x, y, art], kraft = 1) => ({
   hp: Math.round(GEGNER[art].leben * kraft),
   max: Math.round(GEGNER[art].leben * kraft),
   hit: 0,
+  taumelt: 0, // Sekunden, die ein harter Treffer noch nachwirkt, siehe treffer.js
+  standfest: 0, // Sekunden, in denen er nicht noch einmal taumelt
+  ruhe: 0, // Sekunden bis zum nächsten Nahkampfschlag
   cold: 0, // Sekunden gebremst
   fest: 0, // Sekunden Stillstand
   fluch: 0, // Sekunden erhöhter Schaden
@@ -22,8 +25,9 @@ export const zustand = {
   klasse: null, // null: der Ritter
   name: 'Held',
   hardcore: false,
-  held: { x: 0, y: 0, atk: 0, langsam: 0, fest: 0 },
+  held: { x: 0, y: 0, atk: 0, langsam: 0, fest: 0, hit: 0, standfest: 0 },
   gegner: [],
+  gefallene: [], // { x, y, art, t }, besiegte Gegner, die noch am Boden liegen
   beute: [],
   geschosse: [],
   effekte: [],
@@ -33,6 +37,7 @@ export const zustand = {
   ziel: null, // angegriffener Gegner
   wunsch: null, // angetippte Beute
   besuch: null, // angesprochene Person, { x, y, id }
+  vorgemerkt: null, // Fähigkeit, die nach dem laufenden Schlag folgt
   marke: null, // Ziel-Ring am Boden
   pause: false,
   stufe: 1,

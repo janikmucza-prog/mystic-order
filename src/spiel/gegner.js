@@ -6,6 +6,8 @@ import { verletzeHeld } from './kampf.js';
 import { VERHALTEN } from './verhalten/verzeichnis.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { abstand } from '../kern/mathe.js';
+import { holeAus, rechneSchlag, brichAb } from './schlag.js';
+import { taumle } from './treffer.js';
 
 // Der Anschluss k, mit dem ein Verhalten auf das Spiel wirkt
 function anschluss(m, art, dt) {
@@ -15,6 +17,8 @@ function anschluss(m, art, dt) {
   return {
     dt,
     abstand: l,
+    entfernung: () => abstand(m, held), // jetzt gerade, für den Augenblick eines Treffers
+    holeAus: (dauer, tu) => holeAus(m, dauer, tu),
     nah: art.nah || 1,
     sieht: () => freieSicht(m, held),
     // richtung 1: auf den Helden zu, -1: von ihm weg
@@ -45,8 +49,13 @@ export function bewegeGegner(dt) {
   for (const m of [...zustand.gegner]) {
     m.hit -= dt;
     m.cold -= dt;
-    m.atk -= dt;
-    if (m.fest > 0) continue;
+    m.ruhe -= dt;
+    if (m.fest > 0) brichAb(m);
+    if (taumle(m, dt) || m.fest > 0) continue;
+    if (rechneSchlag(m, dt)) {
+      m.takt -= dt; // die Pausen der besonderen Taten laufen weiter
+      continue;
+    }
     const art = { ...GEGNER[m.art], schaden: GEGNER[m.art].schaden * m.kraft };
     const k = anschluss(m, art, dt);
     if (k.abstand < Math.max(m.wach ? 9 : 0, art.sinne || 4.5)) VERHALTEN[art.verhalten](m, art, k);
