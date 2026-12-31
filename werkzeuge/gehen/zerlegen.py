@@ -52,7 +52,8 @@ def _bein(rgba, g, i, wahl, linie, beine):
     band = koerper & (y <= linie) & (y > linie - g.get('weich', 0) * 1.4) & (beine[i] < 1.1) & (beine[i] <= np.min(beine, 0))
     e[band] = rgba[band]
     eigen = eigen | band
-    weit = beine[i] < 0.75 if g.get('gewand') else abstand(x, y, *k['punkte'][:2]) < k['dick'][0] * g.get('fuell', 0.8)
+    schlank = 0.75 if g['gang'] == 'rennen' else 0.42  # beim Gehen im langen Rock schaut nur das Schienbein hervor
+    weit = beine[i] < schlank if g.get('gewand') else abstand(x, y, *k['punkte'][:2]) < k['dick'][0] * g.get('fuell', 0.8)
     _ergaenze(e, eigen & da, da & ~eigen & weit)
     return e
 

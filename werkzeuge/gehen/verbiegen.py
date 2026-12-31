@@ -69,3 +69,12 @@ def tuch(bild, x, y, feld):
 
 def lege(unten, oben):
     return oben + unten * (1 - oben[..., 3:])
+
+
+def ohne_splitter(bild, klein=0.01):
+    """Entfernt kleine Stücke, die lose neben der Figur schweben."""
+    teile, _ = ndimage.label(bild[..., 3] > 0.03)
+    groesse = np.bincount(teile.ravel())
+    lose = groesse < klein * groesse[1:].max()
+    lose[0] = False
+    return np.where(lose[teile][..., None], 0, bild)

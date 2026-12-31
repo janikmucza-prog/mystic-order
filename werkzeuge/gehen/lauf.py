@@ -6,12 +6,13 @@ import numpy as np
 
 # weite: Weg je Doppelschritt in Körperhöhen, stand: Anteil mit Bodenkontakt, hub: Fußhöhe im Schwung,
 # tief/feder: Lage und Federn der Hüfte, neigung: Oberkörper nach vorn (Bogenmaß), arm: Armschwung, wiegen: seitlich
+# dreh: Schultern gegen die Hüfte gedreht, kipp: Schultern auf und ab
 ARTEN = {
-    'rennen': dict(weite=1.12, stand=0.36, hub=0.13, tief=0.05, feder=-0.02, neigung=0.13, arm=0.75, wiegen=0.008),
-    'eilen': dict(weite=1.0, stand=0.42, hub=0.05, tief=0.04, feder=-0.012, neigung=0.09, arm=0.45, wiegen=0.008),
-    'gehen': dict(weite=0.74, stand=0.6, hub=0.07, tief=0.025, feder=0.01, neigung=0.05, arm=0.4, wiegen=0.014),
-    'stapfen': dict(weite=0.6, stand=0.62, hub=0.08, tief=0.03, feder=0.014, neigung=0.04, arm=0.3, wiegen=0.03),
-    'krabbeln': dict(weite=0.62, stand=0.55, hub=0.1, tief=0.0, feder=0.008, neigung=0.0, arm=0, wiegen=0.008),
+    'rennen': dict(weite=1.12, stand=0.36, hub=0.13, tief=0.058, feder=-0.026, neigung=0.13, arm=0.85, wiegen=0.015, dreh=0.075, kipp=0.05),
+    'eilen': dict(weite=1.0, stand=0.42, hub=0.05, tief=0.045, feder=-0.02, neigung=0.09, arm=0.45, wiegen=0.014, dreh=0.05, kipp=0.035),
+    'gehen': dict(weite=0.74, stand=0.6, hub=0.07, tief=0.032, feder=0.017, neigung=0.07, arm=0.5, wiegen=0.022, dreh=0.055, kipp=0.045),
+    'stapfen': dict(weite=0.6, stand=0.62, hub=0.09, tief=0.04, feder=0.026, neigung=0.05, arm=0.35, wiegen=0.045, dreh=0.07, kipp=0.075),
+    'krabbeln': dict(weite=0.62, stand=0.55, hub=0.1, tief=0.0, feder=0.014, neigung=0.0, arm=0, wiegen=0.012, dreh=0.035, kipp=0.0),
 }
 
 

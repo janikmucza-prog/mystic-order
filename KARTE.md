@@ -68,8 +68,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
 | Hintergrundklang | je Levelthema in `klang/orte.js`, neuer Laut in `klang/umgebung.js`; danach `node werkzeuge/miss-klang.js` |
 | Gangart        | `grafik/figuren/gang.js` |
-| Körperhaltung im Schlag und nach Treffern | Ablauf in `grafik/figuren/pose.js`, das Biegen der Bilder in `grafik/figuren/biegen.js`; der Sturz in `grafik/leichnam.js` |
-| Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
+| Drehen und Wechsel der Ansicht | `grafik/figuren/wende.js` |
+| Körperhaltung im Stand, Lauf, Schlag und nach Treffern | Ablauf in `grafik/figuren/pose.js`, das Biegen der Bilder in `grafik/figuren/biegen.js`; der Sturz in `grafik/leichnam.js` |
+| Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, Umhang (`weht`), Schild und Hände (`pendel`) in `werkzeuge/gehen/schwingen.py`, dann `gehe.py <name>` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
 | Zeichen auf der Übersichtskarte | `ui/uebersicht.js`; was aufgedeckt ist, weiß `spiel/erkundung.js` |

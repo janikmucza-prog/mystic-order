@@ -1,4 +1,4 @@
-// Wie der Körper im Schlag und nach einem Treffer steht. Ergebnis sind die Angaben für biegen.js, dazu
+// Wie der Körper im Stand, im Lauf, im Schlag und nach einem Treffer steht. Ergebnis sind die Angaben für biegen.js, dazu
 // vor (Bildpunkte, die sich die Figur in Blickrichtung schiebt) und ausgeholt (die Waffe ist erhoben).
 import { TREFFPUNKT } from '../../spiel/schlag.js';
 
@@ -60,17 +60,38 @@ function ruck({ ruck }) {
   return { lehnen: [(quer / l) * k, (tief / l) * k], hocke: 0.07 * Math.abs(k), dreht: (quer < 0 ? -0.6 : 0.6) * k };
 }
 
-// vorn: Blickrichtung im Bild, [zur Seite, in die Tiefe]
-export function pose(o, vorn) {
+// Stand: der Brustkorb hebt sich beim Atmen, und alle paar Sekunden wandert das Gewicht auf das andere Bein
+function ruhe(t) {
+  const bein = Math.tanh(Math.sin(t * 0.85) * 2.6);
+  const atem = Math.sin(t * 2.1);
+  return {
+    huefte: 0.028 * bein,
+    lehnen: [-0.1 * bein, 0],
+    hocke: 0.012 * (1 - bein * bein) + 0.004,
+    schultern: 0.016 * atem,
+    drehen: 0.35 * bein,
+  };
+}
+
+const LEHNT = 0.32; // Neigung im Lauf, in die Richtung, in die es wirklich geht
+const ANTRITT = 0.7; // dazu beim Loslaufen, beim Anhalten ebenso viel zurück
+
+// vorn: Blickrichtung im Bild, richtung: Laufrichtung im Bild, je [zur Seite, in die Tiefe]
+// lauf und ruht: Anteil Bewegung und Stand, antritt: über 0 beim Loslaufen, unter 0 beim Anhalten
+export function pose(o, { vorn, richtung, lauf, antritt, ruht, t }) {
   const s = schlag(o);
   const r = ruck(o);
-  if (!s && !r) return {};
-  const neigt = s?.neigt || 0;
-  const mit = r?.lehnen || [0, 0];
+  const n = s?.neigt || 0;
+  const still = ruhe(t);
+  const ruhig = s ? 0 : ruht;
+  const eilt = s || r ? 0 : LEHNT * lauf + ANTRITT * antritt;
+  const achse = (k) => vorn[k] * n + (r?.lehnen[k] || 0) + (richtung?.[k] || 0) * eilt + still.lehnen[k] * ruhig;
   return {
-    lehnen: [vorn[0] * neigt + mit[0], vorn[1] * neigt + mit[1]],
-    hocke: (s?.hocke || 0) + (r?.hocke || 0),
-    drehen: (s?.dreht || 0) * Math.sign(vorn[0]) + (r?.dreht || 0),
+    lehnen: [achse(0), achse(1)],
+    hocke: (s?.hocke || 0) + (r?.hocke || 0) + still.hocke * ruhig + 0.05 * Math.abs(s ? 0 : antritt),
+    huefte: still.huefte * ruhig,
+    schultern: still.schultern * ruhig,
+    drehen: (s?.dreht || 0) * Math.sign(vorn[0]) + (r?.dreht || 0) + still.drehen * ruhig,
     vor: s?.vor,
     ausgeholt: s?.ausgeholt,
   };

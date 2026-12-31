@@ -4,7 +4,7 @@ import math
 import numpy as np
 from scipy import ndimage
 
-from . import lauf, verbiegen
+from . import lauf, schwingen, verbiegen
 from .zerlegen import zerlege
 
 RAND = 60  # Platz um die Figur für ausgreifende Glieder
@@ -60,6 +60,8 @@ class Figur:
         aus = verbiegen.lege(aus, koerper)
         for i, a in enumerate(self.g.get('arme', [])):
             aus = verbiegen.lege(aus, self._arm(i, a, phase, feld))
+        if self.g.get('sauber'):
+            aus = verbiegen.ohne_splitter(aus)
         return np.clip(aus, 0, 1)
 
     def _unter_saum(self, deckung):
@@ -68,6 +70,9 @@ class Figur:
         unten = np.where(da.any(0), da.shape[0] - 1 - np.argmax(da[::-1], 0), 0)
         spalten = np.flatnonzero(unten > da.shape[0] * 0.6)
         linie = ndimage.minimum_filter1d(np.interp(np.arange(da.shape[1]), spalten, unten[spalten]), 9)
+        # Neben dem Stoff gilt die übliche Saumhöhe, sonst steht dort ein halbes Bein frei. Wer rennt, zeigt es zu Recht
+        if self.g['gang'] != 'rennen':
+            linie = np.maximum(linie, np.median(unten[spalten]) - 0.04 * self.h)
         return np.clip((np.arange(da.shape[0])[:, None] - linie[None] + 8) / 4, 0, 1)
 
     def _phase(self, i, phase):
@@ -97,7 +102,8 @@ class Figur:
         hueft_y = np.mean([r[0, 1] for r in self.ruhig])
         wiegen = art['wiegen'] * h * math.sin(2 * math.pi * (phase + 0.25 - art['stand'] / 2)) * np.sign(self.ruhig[0][0, 0] - self.ruhig[-1][0, 0] + 0.1)
         kopf_y = g.get('hals', h * 0.2)
-        drehung = 0.035 * math.sin(2 * math.pi * phase)
+        drehung = art['dreh'] * math.sin(2 * math.pi * phase)
+        kippt = art['kipp'] * math.cos(2 * math.pi * phase)
         mitte = np.mean([r[0, 0] for r in self.ruhig])
         folgt = g.get('tuch', 0.0)
 
@@ -106,13 +112,25 @@ class Figur:
             lehnt = np.minimum(oben, hueft_y - kopf_y) + np.clip(kopf_y - y, 0, None) * 0.4
             dx = wiegen * np.clip(1 - oben / hueft_y * 0.4, 0, 1) + lehnt * art['neigung'] * 0.707 * self.blick
             dx = dx + (x - mitte) * drehung * np.clip(oben / (hueft_y - kopf_y), 0, 1)
-            dy = np.full_like(x, -z) + lehnt * art['neigung'] * (0.15 if self.vorn else -0.05)
+            dy = (x - mitte) * kippt * np.clip(oben / (hueft_y - kopf_y), 0, 1)
+            dy = dy - z + lehnt * art['neigung'] * (0.15 if self.vorn else -0.05)
             if folgt:
                 tx, ty = self._gewand(x, y, neu, folgt)
+                dx, dy = dx + tx, dy + ty
+            for tx, ty in self._schwung(x, y, phase, hueft_y, mitte):
                 dx, dy = dx + tx, dy + ty
             return dx, dy
 
         return feld
+
+    def _schwung(self, x, y, phase, hueft_y, mitte):
+        """Umhang, Schild und Hände, die nachschwingen, siehe schwingen.py."""
+        if self.g.get('weht'):
+            yield schwingen.umhang(y, phase, hueft_y, self.h, self.g['weht'], self.blick, self.vorn)
+        links = 0 if self.ruhig[0][0, 0] < self.ruhig[-1][0, 0] else 1
+        for p in self.g.get('pendel', []):
+            seite = links if p[0] < mitte else 1 - links
+            yield schwingen.pendel(x, y, p, self._phase(seite, phase), phase, self.h, self.blick, self.vorn)
 
     def _gewand(self, x, y, neu, folgt):
         """Stoff unter der Hüfte wird von den Beinen mitgenommen, links vom linken, rechts vom rechten."""

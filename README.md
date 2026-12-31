@@ -30,6 +30,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig.
   Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in Pfahlheim
 - Speichern von selbst, je Figur und nur im jeweiligen Browser
+- Laufen mit Wippen, Vorlage beim Antritt, schwingendem Umhang und Schild; im Stand Atmen und Gewichtsverlagerung,
+  beim Drehen ein kurzes Zwischenbild
 - Kampf mit Gewicht: Ausholen aus dem Oberkörper, kurzer Stillstand und leichtes Beben beim Einschlag, jeder Treffer reißt
   den Gegner zurück, harte lassen ihn taumeln, der letzte wirft ihn zu Boden, mit Blut, Knochensplittern oder Salz
 - Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, dazu ein leiser Hintergrund je Ort (Tropfen,

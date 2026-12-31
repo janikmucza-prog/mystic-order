@@ -59,7 +59,7 @@ function faerbe(a, breite, hoch, toenung, ton) {
   return { b: farbtopf, sx: 0, sy: 0, sw: w, sh: h };
 }
 
-// lage: { ansicht, phase (0 bis 1 oder null im Stand), gespiegelt, toenung, ton, hub, atem, tauche (Bildpunkte unter Wasser),
+// lage: { ansicht, phase (0 bis 1 oder null im Stand), gespiegelt, toenung, ton, hub, atem, schmal (Breite beim Drehen), tauche (Bildpunkte unter Wasser),
 //   bieg (wie der Körper gebogen ist, siehe biegen.js) }
 export function zeichneGemalt(g, name, hoehe, lage, x, y) {
   let a = ausschnitt(name, lage);
@@ -74,7 +74,7 @@ export function zeichneGemalt(g, name, hoehe, lage, x, y) {
     g.clip();
   }
   g.translate(x, y + unten - lage.hub + (lage.tauche || 0));
-  g.scale(lage.gespiegelt ? -1 : 1, lage.atem);
+  g.scale((lage.gespiegelt ? -1 : 1) * lage.schmal, lage.atem);
   biege(g, a, { breite, hoch, fuss, hoehe }, lage.bieg, lage.gespiegelt ? -1 : 1);
   g.restore();
 }
