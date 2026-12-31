@@ -7,7 +7,9 @@
 //   elite [x, y, art, eigenschaft (daten/elite.js), name], gehört zum Rudel in seiner Nähe, beute [x, y, art, seltenheit],
 //   umwelt [name] (spiel/umwelt/), dazu senken, fallen, dornen, mitte je nach Gefahr,
 //   leute [x, y, name] (daten/leute.js), sicher (kein Kampf), portal { ort, an } und ruhe [x, y] (Leichname) nur in der Siedlung,
-//   ausgaenge { ort, nach (Level), an (Ankunft dort), bild (Objekt, sonst treppe), nachSieg (Gegner, der erst fallen muss) }
+//   bauplan statt Gelände und Inhalt: wird bei jedem Spiel neu aus Teilstücken gebaut (spiel/hoehle/). groesse, teile (daten/teilstuecke/),
+//     anfang, ende, raeume, sackgassen (Namen der Teilstücke), schleifen (zusätzliche Gänge), elite [art, eigenschaft, name], ausgang { nach, an },
+//   ausgaenge { ort, nach (Level), an (Ankunft dort, sonst dessen start), bild (Objekt, sonst treppe), nachSieg (Gegner, der erst fallen muss) }
 import { pfahlheim } from './pfahlheim.js';
 import { brackwiesen } from './brackwiesen.js';
 import { aschegruft } from './aschegruft.js';

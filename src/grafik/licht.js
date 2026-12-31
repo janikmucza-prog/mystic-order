@@ -18,7 +18,7 @@ const schein = (farbe) =>
     [1, `rgba(${farbe},0)`],
   ]));
 
-const flackern = (l, t) => 1 + Math.sin(t * 9 + l.x * l.y) * 0.05;
+const flackern = (l, t) => (l.kalt ? 1 : 1 + Math.sin(t * 9 + l.x * l.y) * 0.05);
 
 // Vieleck eines Strahls auf dem Boden, k: { x, y, winkel, oeffnung, weite, farbe }
 function kegelpfad(g, k) {

@@ -1,6 +1,7 @@
 // Das betretene Level als Kachelkarte. Einzige Stelle, die weiß, wo man gehen kann.
 import { LEVEL } from '../daten/level/verzeichnis.js';
 import { grundriss, BODEN, STEG } from './grundriss.js';
+import { baueHoehle } from './hoehle/hoehlenbau.js';
 
 export const karte = { id: null, felder: [] }; // dazu alle Felder des Levels aus daten/level/
 
@@ -18,10 +19,16 @@ const LEERES_LEVEL = {
   rudel: [],
   elite: [],
   sicher: false,
+  gemauert: null, // nur in gebauten Höhlen: wo Mauerwerk steht statt Fels
+  spuren: [], // [x, y, art, zufall] am Boden
+  schaetze: [], // [x, y, güte] Schatztruhen
 };
 
-export function ladeKarte(id) {
-  Object.assign(karte, LEERES_LEVEL, LEVEL[id], { id, felder: grundriss(LEVEL[id]) });
+// saat entscheidet, wie ein Level mit Bauplan diesmal aussieht
+export function ladeKarte(id, saat = 1) {
+  const l = LEVEL[id];
+  const gebaut = l.bauplan ? baueHoehle(l, saat) : { felder: grundriss(l) };
+  Object.assign(karte, LEERES_LEVEL, l, gebaut, { id });
 }
 
 export const feldBei = (x, y) => karte.felder[Math.floor(y)]?.[Math.floor(x)];

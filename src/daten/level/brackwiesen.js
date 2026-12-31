@@ -92,7 +92,7 @@ export const brackwiesen = {
   ],
   ausgaenge: [
     { ort: [4.7, 7.4], nach: 'pfahlheim', an: [21.5, 16.8], bild: 'wegweiser' },
-    { ort: [6.6, 28.2], nach: 'aschegruft', an: [6, 6] },
+    { ort: [6.6, 28.2], nach: 'aschegruft' },
     { ort: [29.6, 25.2], nach: 'krustenpfad', an: [6, 7.5], bild: 'wegweiser' },
   ],
 };

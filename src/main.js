@@ -4,6 +4,7 @@ import { starteSpiel } from './spiel/start.js';
 import { ausAnhang, figurenliste } from './spiel/klassenwahl.js';
 import { ablage, packe } from './spiel/spielstand.js';
 import { pruefeLeichen, istEndgueltig } from './spiel/tod.js';
+import { pruefeSchaetze } from './spiel/schatz.js';
 import { pruefeBesuch } from './spiel/leute.js';
 import { browserspeicher } from './kern/speicher.js';
 import { klassenname } from './spiel/held.js';
@@ -111,6 +112,7 @@ function rechne(dt) {
   pruefeAusgang();
   pruefeBesuch();
   pruefeLeichen();
+  pruefeSchaetze();
   greifeAn(dt);
   lasseWirken(dt);
   bewegeGeschosse(dt);

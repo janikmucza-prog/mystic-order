@@ -7,16 +7,17 @@ import { staerkeVon } from './werte.js';
 import { beginneUmwelt } from './umwelt.js';
 import { erzeuge } from './gegenstand.js';
 import { portalAusgaenge } from './portal.js';
+import { stelleSchaetze } from './schatz.js';
 import { versammle } from './diener.js';
 import { raeumeLager } from './handel.js';
 import { brichAb } from './schlag.js';
 import { melde } from '../kern/ereignisse.js';
 
-const besucht = new Map(); // Level -> { gegner, beute }
+const besucht = new Map(); // Level -> { gegner, beute, schaetze }
 
 export function betrete(id, ort) {
-  if (karte.id) besucht.set(karte.id, { gegner: zustand.gegner, beute: zustand.beute });
-  ladeKarte(id);
+  if (karte.id) besucht.set(karte.id, { gegner: zustand.gegner, beute: zustand.beute, schaetze: zustand.schaetze });
+  ladeKarte(id, zustand.saat);
   zustand.entdeckt.add(id);
   if (!karte.sicher) raeumeLager();
   const alt = besucht.get(id);
@@ -24,6 +25,7 @@ export function betrete(id, ort) {
   zustand.gegner = alt?.gegner.length ? alt.gegner : stelleAuf(karte, staerkeVon(karte.grad));
   zustand.beute = alt?.beute ?? [];
   if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
+  zustand.schaetze = alt?.schaetze ?? stelleSchaetze(karte);
   const [x, y] = ort ?? karte.start;
   Object.assign(brichAb(zustand.held), { x, y, fest: 0, langsam: 0 });
   versammle();

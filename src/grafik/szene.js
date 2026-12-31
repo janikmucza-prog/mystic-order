@@ -3,15 +3,16 @@ import { zustand } from '../spiel/zustand.js';
 import { iso } from '../kern/leinwand.js';
 import { karte } from '../spiel/karte.js';
 import { stift as g, sicht } from './sicht.js';
-import { aktuelleWelt } from './welt.js';
-import { zeichneObjekt, verdeckt } from './objekte.js';
+import { aktuelleWelt, holeWand } from './welt.js';
+import { zeichneObjekt, verdeckt, LEUCHTEN } from './objekte.js';
+import { zeichneLuft } from './luft.js';
 import { zeichneTiefe } from './tiefe.js';
 import { zeichneTeilchen } from './teilchen.js';
 import { zeichneUmwelt, umweltDinge, umweltLicht } from './umwelt/verzeichnis.js';
 import { offeneAusgaenge } from '../spiel/level.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
-import { zeichneFackel, zeichneEffekt } from './effekte.js';
+import { zeichneFlamme, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
 import { zeichneStrahl } from './strahl.js';
 import { zeichneZonen, stehendeZonen } from './zonen.js';
@@ -26,6 +27,8 @@ import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
 
 const ZEICHNER = { schwung: zeichneSchwung, spritzer: zeichneSpritzer, strahl: zeichneStrahl }; // Effekte mit eigenem Bild, sonst effekte.js
+
+const SCHATTEN = { schatten: true };
 
 function zeichneMarke() {
   const m = zustand.marke;
@@ -42,7 +45,7 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   const liste = [];
   const { held, gegner } = zustand;
   for (const w of mauern)
-    if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(w.bild, w.x, w.y, w.w, w.h)]);
+    if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(holeWand(w), w.x, w.y, w.w, w.h)]);
   for (const l of zustand.gefallene)
     if (sicht.sieht(...iso(l.x, l.y)))
       liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), l.art, l.t, l.elite)]);
@@ -58,15 +61,37 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   for (const d of zustand.diener) liste.push([d.x + d.y, () => zeichneFigur(g, d, d.art, t)]);
   // Rote und gelbe Flammen nutzen das Feuerbild, andere Farben ihren eigenen Schein
   const flamme = thema.glut.startsWith('255') ? null : thema.glut;
-  for (const [i, j] of karte.fackeln)
-    liste.push([i + j + 1.2, () => zeichneFackel(g, ...iso(i + 0.5, j + 0.5), t, i, j, flamme)]);
+  const feuerschalen = karte.fackeln.map(([i, j]) => ({
+    x: i + 0.5,
+    y: j + 0.5,
+    art: 'fackel',
+    wie: {},
+    farbe: flamme,
+  }));
+  const truhen = zustand.schaetze.map((s) => ({
+    ...s,
+    art: s.offen ? 'schatztruhe-offen' : 'schatztruhe',
+    wie: SCHATTEN,
+  }));
   const [hx, hy] = iso(held.x, held.y);
-  for (const { x: i, y: j, art, wie } of [...dinge, ...umweltDinge()]) {
+  for (const { x: i, y: j, art, wie, farbe } of [...dinge, ...feuerschalen, ...truhen, ...umweltDinge()]) {
     const [x, y] = iso(i, j);
     if (!sicht.sieht(x, y - 50)) continue;
     // Bäume und Masten vor dem Helden werden durchsichtig
     const deckung = verdeckt(art, x, y, hx, hy, wie.gross) ? 0.5 : 1;
-    liste.push([i + j, () => zeichneObjekt(g, art, x, y, { ...wie, deckung })]);
+    const { feuer, hoch, seite = 0 } = LEUCHTEN[art] || {};
+    liste.push([
+      i + j + (art === 'fackel' ? 0.2 : 0),
+      () => {
+        zeichneObjekt(g, art, x, y, { ...wie, deckung });
+        if (feuer)
+          zeichneFlamme(g, x + (wie.spiegel ? -seite : seite), y - hoch + 5, t, {
+            gross: feuer,
+            farbe,
+            same: i * 3 + j,
+          });
+      },
+    ]);
   }
   // Treppen liegen am Boden, darum etwas weiter hinten
   for (const { ort, bild = 'treppe', portal } of offeneAusgaenge())
@@ -98,6 +123,7 @@ export function zeichne(t) {
   g.fillStyle = '#07060a';
   g.fillRect(0, 0, sicht.W, sicht.H);
   zeichneTiefe(g, sicht, t, welt);
+  zeichneNebel(g, sicht, t, thema.wassernebel); // liegt auf dem Wasser, unter den Stegen
   inWelt(() => {
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);
     zeichneUmwelt('boden', g, t);
@@ -120,6 +146,7 @@ export function zeichne(t) {
   inWelt(() => {
     zeichneUmwelt('luft', g, t);
     zeichneZonen(g, t, 'luft');
+    zeichneLuft(g, sicht, t, alleLichter, thema);
     for (const f of effekte) (ZEICHNER[f.k] || zeichneEffekt)(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());

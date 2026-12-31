@@ -1,9 +1,9 @@
 // Anmeldung der Levelthemen. Neues Thema: eigene Datei schreiben, hier eintragen, im Level unter thema nennen.
-// Gelände: entweder mauer (Bild) und mauerhoehe, oder insel { weich (runde Ränder), dicke, rand (Farbe der Seite) }.
+// Gelände: entweder mauer (Bild) und mauerhoehe, dazu fels (Bild, wo nicht gemauert ist), felsig (alles ist Fels), schimmel (grüne Stellen), oder insel { weich (runde Ränder), dicke, rand (Farbe der Seite) }.
 //   tiefe { textur, ton, tempo }: was unter Inseln liegt. umland (0 bis 1): dunkler Boden auch neben den Wegen.
 //   saum { hinten, vorn (Objekte am Rand), dichte, weit }. steg: Farbe über Stegen.
 // Stimmung: boden (Bild in bilder/texturen/), dazu [{ textur, anteil, ton }] (weitere Böden in Flächen, grafik/uebergang.js), flecken (grafik/flecken.js), dunkel (Farbe der Dunkelheit), heldlicht (Radius),
-//   glut (Fackelschein 'r,g,b'), nebel { farbe, kraft }, teilchen (grafik/teilchen.js)
+//   glut (Fackelschein 'r,g,b'), nebel { farbe, kraft }, wassernebel (ebenso, unter den Inseln), gluehwuermchen (Anzahl), teilchen (grafik/teilchen.js)
 import { dorf } from './dorf.js';
 import { marsch } from './marsch.js';
 import { gruft } from './gruft.js';

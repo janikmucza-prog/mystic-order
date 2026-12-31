@@ -6,6 +6,7 @@ export const stollen = {
     { textur: 'boden-strand', anteil: 0.35 },
   ],
   mauer: 'mauer-stollen',
+  felsig: true,
   mauerhoehe: 104,
   flecken: ['geroell', 'salz', 'riss', 'dunkel'],
   dunkel: 'rgba(4,6,10,.93)',

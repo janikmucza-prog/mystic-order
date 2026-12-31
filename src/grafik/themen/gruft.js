@@ -1,13 +1,19 @@
-// Aschegruft: alte Grabkammern, Blut, Knochen und fast völlige Dunkelheit.
+// Aschegruft: braune Höhlen und eingebrochene Grabkammern unter heller Asche. Warmes Feuer gegen kaltes Licht aus Deckenrissen.
 export const gruft = {
-  boden: 'boden-halle',
+  boden: 'boden-hoehle',
   dazu: [
-    { textur: 'boden-wald', anteil: 0.5, ton: '#b09a88' },
-    { textur: 'boden-strand', anteil: 0.3, ton: '#a89c90' },
+    { textur: 'boden-stollen', anteil: 0.36, ton: '#a9a19a' },
+    { textur: 'boden-halle', wo: 'gemauert' },
+    { textur: 'boden-asche', anteil: 0.4, ton: '#d6d2cc' },
   ],
   mauer: 'mauer-halle',
-  mauerhoehe: 96,
-  flecken: ['blut', 'dunkel', 'riss', 'knochen', 'geroell', 'pfuetze'],
-  dunkel: 'rgba(3,2,4,.95)',
+  fels: 'mauer-fels',
+  mauerhoehe: 100,
+  schimmel: true,
+  flecken: ['dunkel', 'riss'],
+  dunkel: 'rgba(3,3,6,.94)',
   glut: '255,122,24',
+  nebel: { farbe: '138,146,164', kraft: 0.075 },
+  staub: true, // Staub im Schein der Lichter
+  teilchen: 'asche',
 };

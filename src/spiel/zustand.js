@@ -35,6 +35,8 @@ export const zustand = {
   gegner: [],
   gefallene: [], // { x, y, art, t }, besiegte Gegner, die noch am Boden liegen
   beute: [],
+  schaetze: [], // { x, y, guete, offen }, siehe schatz.js
+  saat: 1, // entscheidet, wie die gebauten Höhlen in diesem Spiel aussehen
   geschosse: [],
   effekte: [],
   texte: [],

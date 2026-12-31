@@ -19,7 +19,8 @@ function wolke(x, y, saat) {
 }
 
 // Deckung je Punkt: große Flächen, am Rand ausgefranst
-function schablone(n, anteil, saat) {
+// wo(x, y) 0 bis 1: Fläche nur dort, der Rand franst aus
+function schablone(n, anteil, saat, wo) {
   const m = n * KORN;
   return backe(
     m,
@@ -29,7 +30,8 @@ function schablone(n, anteil, saat) {
       for (let p = 0; p < m * m; p++) {
         const [x, y] = [(p % m) / KORN, Math.floor(p / m) / KORN];
         const v = wolke(x / GROESSE, y / GROESSE, saat) * 0.72 + wolke(x * 1.1, y * 1.1, saat + 5) * 0.28;
-        d.data[p * 4 + 3] = 255 * weich(Math.max(0, Math.min(1, (v - 0.72 + anteil * 0.6) * 5)));
+        const deckung = wo ? (wo(x, y) - 0.5 + (v - 0.5) * 0.7) * 6 : (v - 0.72 + anteil * 0.6) * 5;
+        d.data[p * 4 + 3] = 255 * weich(Math.max(0, Math.min(1, deckung)));
       }
       g.putImageData(d, 0, 0);
     },
@@ -37,10 +39,19 @@ function schablone(n, anteil, saat) {
   );
 }
 
-// thema.dazu: [{ textur, anteil (0 bis 1), ton }], texturen in derselben Reihenfolge
-export function maleUebergaenge(g, felder, thema, texturen) {
+// Wie weit ein Punkt im gemauerten Bereich liegt, zwischen den Feldmitten weich überblendet
+const naehe = (gemauert) => (x, y) => {
+  const [i, j] = [Math.floor(x - 0.5), Math.floor(y - 0.5)];
+  const [a, b] = [x - 0.5 - i, y - 0.5 - j];
+  const f = (p, q) => (gemauert[j + q]?.[i + p] ? 1 : 0);
+  return (f(0, 0) * (1 - a) + f(1, 0) * a) * (1 - b) + (f(0, 1) * (1 - a) + f(1, 1) * a) * b;
+};
+
+// thema.dazu: [{ textur, anteil (0 bis 1), ton, wo ('gemauert': nur in Kammern) }], texturen in derselben Reihenfolge
+export function maleUebergaenge(g, felder, thema, texturen, gemauert) {
   const n = felder.length;
-  (thema.dazu || []).forEach(({ anteil, ton }, nr) => {
+  (thema.dazu || []).forEach(({ anteil, ton, wo }, nr) => {
+    if (wo === 'gemauert' && !gemauert) return;
     const flaeche = backe(
       n * FEIN,
       n * FEIN,
@@ -56,7 +67,7 @@ export function maleUebergaenge(g, felder, thema, texturen) {
           f.fillRect(0, 0, n * FEIN, n * FEIN);
         }
         f.globalCompositeOperation = 'destination-in';
-        f.drawImage(schablone(n, anteil, nr + 1), 0, 0, n * FEIN, n * FEIN);
+        f.drawImage(schablone(n, anteil, nr + 1, wo && naehe(gemauert)), 0, 0, n * FEIN, n * FEIN);
       },
       1,
     );

@@ -1,7 +1,6 @@
 // Feuer, Frost, Staub und Fackelflammen.
 import { backe } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
-import { zeichneObjekt } from './objekte.js';
 
 export const rund = (stopps) =>
   backe(128, 128, (g) => {
@@ -135,17 +134,17 @@ const flamme = rund([
   [1, 'rgba(150,20,0,0)'],
 ]);
 
-export function zeichneFackel(g, x, y, t, i, j, farbe) {
-  zeichneObjekt(g, 'fackel', x, y);
+// Offenes Feuer an (x, y). wie: { gross, farbe (sonst Feuer), same (damit nicht alle im Takt flackern) }
+export function zeichneFlamme(g, x, y, t, { gross = 1, farbe, same = 0 } = {}) {
   g.globalCompositeOperation = 'lighter';
   for (let k = 0; k < 9; k++) {
-    const p = (t * 1.5 + k / 9 + i * 0.37) % 1;
-    const r = 13 * (1 - p) + 3;
+    const p = (t * 1.5 + k / 9 + same * 0.37) % 1;
+    const r = (13 * (1 - p) + 3) * gross;
     g.globalAlpha = 1 - p * p;
     g.drawImage(
       farbe ? glanz(farbe) : flamme,
-      x + Math.sin(t * 7 + k * 2.1 + j) * 5 * p - r,
-      y - 45 - p * 30 - r,
+      x + Math.sin(t * 7 + k * 2.1 + same) * 5 * p * gross - r,
+      y - p * 30 * gross - r,
       2 * r,
       2 * r,
     );

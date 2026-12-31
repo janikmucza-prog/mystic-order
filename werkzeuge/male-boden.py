@@ -131,7 +131,56 @@ def planken():
     return b * np.clip(rand / 2, 0.12, 1)[..., None]
 
 
-TEXTUREN = {'boden-kruste': kruste, 'boden-strand': strand, 'boden-wald': wald, 'boden-leib': leib, 'sole': sole, 'boden-planken': planken}
+def hoehle():
+    """Festgetretene Erde der Höhlen: Fels schaut durch, dazwischen Steinchen."""
+    stein, nr = zellen(71, 170, 46)
+    w = rausch(72, 1.8)
+    fels = np.clip((rausch(73) - 0.5) * 5, 0, 1)
+    h = w * 1.1 + rausch(74, 1.0) * 0.45 + fels * np.minimum(stein / 7, 1) * (0.5 + nr * 0.6)
+    b = farbe(np.clip(w * 0.7 + rausch(75, 0.9) * 0.3, 0, 1), [(0, (38, 31, 26)), (0.5, (62, 51, 42)), (1, (88, 74, 61))])
+    grau = farbe(nr, [(0, (52, 49, 47)), (1, (92, 87, 82))]) * (0.45 + 0.55 * np.minimum(stein / 4, 1))[..., None]
+    b = b * (1 - fels[..., None] * 0.8) + grau * fels[..., None] * 0.8
+    z = np.random.default_rng(76)
+    for _ in range(240):
+        x, y, r = *z.integers(0, N, 2), z.uniform(1.2, 4)
+        dx, dy = (X - x + N / 2) % N - N / 2, (Y - y + N / 2) % N - N / 2
+        b[(dx - 1.5) ** 2 + (dy - 1.5) ** 2 < r * r] *= 0.45
+        b[dx**2 + dy**2 < r * r] = np.array((104, 96, 88)) * z.uniform(0.6, 1.05)
+    return b * licht(h, 0.4)[..., None]
+
+
+def asche():
+    """Fast weiße Asche in weichen Wehen, darin verkohlte Krümel."""
+    w = rausch(81, 2.1)
+    wehe = np.sin((X / N * 5 + Y / N * 3 + w * 2.6) * 2 * np.pi) * 0.5 + 0.5
+    h = wehe * 0.5 + w * 0.9 + rausch(82, 0.7) * 0.22
+    b = farbe(np.clip(wehe * 0.35 + w * 0.65, 0, 1), [(0, (104, 101, 99)), (0.5, (142, 138, 134)), (1, (182, 177, 171))])
+    kohle = np.clip((rausch(83, 0.8) - 0.8) * 6, 0, 1)[..., None]
+    b = b * (1 - kohle * 0.75) + np.array((34, 31, 30)) * kohle * 0.75
+    return b * licht(h, 0.3)[..., None]
+
+
+def felswand():
+    """Gewachsener Fels: schräge Bänke, Kanten und tiefe Spalten."""
+    grob, nr = zellen(91, 34, 90)
+    fein, nr2 = zellen(92, 190, 44)
+    bank = np.sin((Y / N * 6 + rausch(93, 2.0) * 2.2 + nr * 0.6) * 2 * np.pi) * 0.5 + 0.5
+    h = np.minimum(grob / 16, 1) * 1.1 + nr * 1.2 + np.minimum(fein / 8, 1) * 0.4 + nr2 * 0.4 + bank * 0.6 + rausch(94, 1.0) * 0.4
+    b = farbe(np.clip(nr2 * 0.4 + rausch(95) * 0.6, 0, 1), [(0, (52, 46, 42)), (0.6, (84, 76, 69)), (1, (112, 103, 94))])
+    return b * licht(h, 0.34)[..., None] * (0.4 + 0.6 * np.minimum(grob / 9, 1))[..., None]
+
+
+TEXTUREN = {
+    'boden-hoehle': hoehle,
+    'boden-asche': asche,
+    'mauer-fels': felswand,
+    'boden-kruste': kruste,
+    'boden-strand': strand,
+    'boden-wald': wald,
+    'boden-leib': leib,
+    'sole': sole,
+    'boden-planken': planken,
+}
 
 if __name__ == '__main__':
     for name, male in TEXTUREN.items():

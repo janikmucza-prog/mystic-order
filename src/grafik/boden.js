@@ -1,25 +1,24 @@
 // Malt den Boden eines Levels zwischen Mauern: Textur, Schatten am Mauerfuß, Spuren.
 import { ISO_B, ISO_H } from '../kern/leinwand.js';
 import { maleUebergaenge } from './uebergang.js';
-import { FLECKEN } from './flecken.js';
+import { FLECKEN, SPUR } from './flecken.js';
+import { grenzen } from './wandlinie.js';
 
-// Je Nachbar: Richtung, Verlauf von und bis, dunkles Rechteck
-const KANTEN = [
-  [-1, 0, 0, 0, 60, 0, 0, 0, 60, 128],
-  [0, -1, 0, 0, 0, 60, 0, 0, 128, 60],
-  [1, 0, 128, 0, 68, 0, 68, 0, 60, 128],
-  [0, 1, 0, 128, 0, 68, 0, 68, 128, 60],
-];
-
-function maleKanten(g, felder, i, j) {
-  const [x, y] = [i * 128, j * 128];
-  for (const [a, b, x0, y0, x1, y1, rx, ry, w, h] of KANTEN) {
-    if (felder[j + b]?.[i + a]) continue;
-    const q = g.createLinearGradient(x + x0, y + y0, x + x1, y + y1);
-    q.addColorStop(0, 'rgba(0,0,0,.7)');
-    q.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = q;
-    g.fillRect(x + rx, y + ry, w, h);
+// Weicher Schatten am Fuß der Wände, folgt der Wandlinie
+function maleWandschatten(g, felder, linie) {
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  for (const punkte of grenzen(felder, linie))
+    punkte.forEach(([x, y], k) => (k ? g.lineTo(x * 128, y * 128) : g.moveTo(x * 128, y * 128)));
+  for (const [breite, kraft] of [
+    [150, 0.14],
+    [110, 0.16],
+    [72, 0.2],
+    [38, 0.26],
+  ]) {
+    g.lineWidth = breite;
+    g.strokeStyle = `rgba(0,0,0,${kraft})`;
+    g.stroke();
   }
 }
 
@@ -31,17 +30,33 @@ export function maleFlecken(g, zellen, thema) {
   for (const name of thema.flecken) zellen.forEach(([i, j]) => FLECKEN[name](g, i * 128, j * 128, i, j));
 }
 
-export function maleBoden(g, felder, thema, texturen) {
+// Spuren, die im Level an einer festen Stelle liegen
+export function maleSpuren(g, spuren) {
+  for (const [x, y, art, zufall] of spuren) SPUR[art]?.(g, x * 128 - 64, y * 128 - 64, zufall * 97, zufall * 53);
+}
+
+export function maleBoden(g, { felder, spuren, gemauert }, thema, texturen, linie) {
   const zellen = zellenVon(felder);
   g.save();
   flach(g);
   g.beginPath();
-  zellen.forEach(([i, j]) => g.rect(i * 128 - 1, j * 128 - 1, 130, 130));
+  // Auch unter den Wandfeldern liegt Boden, denn schräge Wände geben einen Teil davon frei
+  const mitRand = zellen.flatMap(([i, j]) => [
+    [i, j],
+    ...[
+      [i - 1, j],
+      [i, j - 1],
+      [i + 1, j],
+      [i, j + 1],
+    ].filter(([a, b]) => !felder[b]?.[a]),
+  ]);
+  mitRand.forEach(([i, j]) => g.rect(i * 128 - 1, j * 128 - 1, 130, 130));
   g.fillStyle = g.createPattern(texturen.boden, 'repeat');
   g.fill();
   g.clip();
-  maleUebergaenge(g, felder, thema, texturen.dazu);
-  zellen.forEach(([i, j]) => maleKanten(g, felder, i, j));
+  maleUebergaenge(g, felder, thema, texturen.dazu, gemauert);
   maleFlecken(g, zellen, thema);
+  maleSpuren(g, spuren);
+  maleWandschatten(g, felder, linie);
   g.restore();
 }

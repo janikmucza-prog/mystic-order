@@ -1,5 +1,6 @@
 # Anmeldung der Modelle: Name: (Bauplan, Bildweite in Feldern, Höhe der Bildmitte). Wesen bekommen True für die Angriffshaltung.
 from . import dorf as d
+from . import gruft as g
 from . import kloster as k
 from . import leib as l
 from . import leute as b
@@ -40,6 +41,29 @@ OBJEKTE = {
     'faehrboot': (d.faehrboot, 5.6, 0.5),
     'fischgestell': (d.fischgestell, 3.4, 0.8),
     'pfahl': (d.pfahl, 1.8, 0.1),
+    'lichtleine': (d.lichtleine, 3.6, 0.9),
+    'windlicht': (d.windlicht, 1.4, 0.3),
+    'haengelaterne': (lambda: s.laterne((1, 0.42, 0.1)), 3.0, 1.0),
+    'algen': (d.algen, 2.8, 0.0),
+    'treibgut': (d.treibgut, 2.6, 0.1),
+    'wandfackel': (g.wandfackel, 1.8, 0.9),
+    'sarg': (g.sarg, 3.0, 0.4),
+    'sarg-gestuerzt': (g.sarg_gestuerzt, 3.0, 0.4),
+    'schutt-1': (lambda: g.schutt(2), 3.0, 0.3),
+    'schutt-2': (lambda: g.schutt(7, 0.7, 0.38, 22), 2.4, 0.2),
+    'schutt-3': (lambda: g.schutt(12, 1.25, 1.05, 60), 3.8, 0.5),
+    'gebeine': (g.gebeine, 2.2, 0.15),
+    'schaedelhaufen': (g.schaedelhaufen, 1.8, 0.4),
+    'pilze': (g.pilze, 1.8, 0.3),
+    'tropfstein-1': (lambda: g.tropfstein(3), 2.8, 0.7),
+    'tropfstein-2': (lambda: g.tropfstein(9, 0.95, 4), 2.4, 0.4),
+    'netz': (g.netz, 3.0, 0.9),
+    'kerzenreihe': (g.kerzenreihe, 1.4, 0.2),
+    'urnen': (g.urnen, 2.2, 0.25),
+    'lagerfeuer': (g.lagerfeuer, 1.8, 0.15),
+    'lagerstatt': (g.lagerstatt, 2.6, 0.2),
+    'schatztruhe': (g.schatztruhe, 2.0, 0.35),
+    'schatztruhe-offen': (lambda: g.schatztruhe(True), 2.2, 0.45),
     'heilerin': (b.heilerin, 2.4, 0.85),
     'schmied': (b.schmied, 2.4, 0.85),
     'faehrmann': (b.faehrmann, 3.0, 1.1),

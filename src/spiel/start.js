@@ -6,6 +6,7 @@ import { waehleHeld, startwaffen } from './held.js';
 import { betrete } from './level.js';
 import { stelleHer } from './spielstand.js';
 import { bringeLeichenHeim } from './tod.js';
+import { wuerfle } from '../kern/mathe.js';
 import { SIEDLUNG } from '../daten/level/verzeichnis.js';
 
 function statteAus() {
@@ -16,6 +17,7 @@ function statteAus() {
 // stand: aus spiel/spielstand.js oder null für eine neue Figur
 export function starteSpiel(figur, stand = null) {
   waehleHeld(figur);
+  zustand.saat = wuerfle(1, 2 ** 31); // bei jedem Spiel neue Höhlen
   if (stand?.gefallen)
     Object.assign(zustand, { stufe: stand.stufe, hardcore: true, tot: { ort: '', verloren: 0, t: 9 } });
   else if (stand) {

@@ -3,10 +3,21 @@ import { oval } from '../kern/leinwand.js';
 import { bild } from './bilder.js';
 import { masse } from './masse.js';
 
-// Objekte, die leuchten: Farbe, Radius, Höhe der Flamme über dem Boden (Bildpunkte der Welt)
+// Was leuchtet: Farbe (ohne Angabe die Glut des Themas), Radius, Höhe des Lichts über dem Boden (Bildpunkte der Welt), seite,
+//   feuer (Größe einer gezeichneten Flamme mit Funken), kalt (ruhiges Licht ohne Flackern), strahl (Lichtsäule von der Decke)
 export const LEUCHTEN = {
-  fackel: { farbe: '255,140,50', r: 170, hoch: 50 },
-  laterne: { farbe: '110,235,130', r: 150, hoch: 84, seite: 32 },
+  fackel: { farbe: '255,140,50', r: 170, hoch: 50, feuer: 1 },
+  wandfackel: { r: 150, hoch: 62, seite: -12, feuer: 0.62 },
+  lagerfeuer: { farbe: '255,120,40', r: 215, hoch: 10, feuer: 1.25 },
+  kerzenreihe: { farbe: '255,185,100', r: 85, hoch: 16 },
+  schaedelhaufen: { farbe: '255,185,100', r: 80, hoch: 42 },
+  pilze: { farbe: '50,215,185', r: 115, hoch: 18, kalt: true },
+  glutriss: { farbe: '255,80,20', r: 130, hoch: 0 },
+  deckenriss: { farbe: '125,170,255', r: 235, hoch: 20, kalt: true, strahl: true },
+  haengelaterne: { farbe: '255,170,80', r: 145, hoch: 80, seite: 32 },
+  windlicht: { farbe: '255,170,80', r: 85, hoch: 12 },
+  lichtleine: { farbe: '255,185,95', r: 170, hoch: 74 },
+  laterne: { farbe: '110,235,130', r: 150, hoch: 84, seite: 32, kalt: true },
   kerzen: { farbe: '255,170,80', r: 130, hoch: 30 },
   altar: { farbe: '255,170,80', r: 140, hoch: 70 },
   leuchtfeuer: { farbe: '255,225,160', r: 260, hoch: 105 },

@@ -18,7 +18,9 @@ const kachel = (name, groesse) =>
   );
 
 export const texturnamen = (thema) =>
-  [thema.boden, ...(thema.dazu || []).map((d) => d.textur), thema.mauer, thema.tiefe?.textur].filter(Boolean);
+  [thema.boden, ...(thema.dazu || []).map((d) => d.textur), thema.mauer, thema.fels, thema.tiefe?.textur].filter(
+    Boolean,
+  );
 
 // Die Fläche unter den Inseln, in der Farbe des Themas
 function gefaerbt({ textur, ton, rot }) {
@@ -43,5 +45,6 @@ export const texturenVon = (thema) => ({
   boden: kachel(thema.boden, 1024),
   dazu: (thema.dazu || []).map((d) => kachel(d.textur, 1024)),
   mauer: thema.mauer && kachel(thema.mauer, 512),
+  fels: thema.fels && kachel(thema.fels, 512),
   tiefe: thema.tiefe && gefaerbt(thema.tiefe),
 });

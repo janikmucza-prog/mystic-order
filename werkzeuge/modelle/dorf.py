@@ -210,3 +210,49 @@ def pfahl():
     for k in range(3):
         drehkoerper([(0.1, 0), (0.125, 0.025), (0.1, 0.05)], tau, (0.01, 0, 0.42 + k * 0.05), 24, (0.06 * k, 0.08, 0))
     rohr([(0.1, -0.05, 0.45), (0.2, -0.2, 0.1), (0.15, -0.3, -0.35)], [0.025] * 3, tau, 2)
+
+
+def lichtleine():
+    """Zwei Pfosten, dazwischen ein Seil mit kleinen Öllampen."""
+    random.seed(71)
+    m, seil = holz(), stoff((0.16, 0.12, 0.08), rau=1)
+    for x in (-1.15, 1.15):
+        rohr([(x, 0, -0.1), (x + 0.03, 0, 0.9), (x * 0.97, 0, 1.75)], [0.06, 0.05, 0.045], m, 3)
+    punkte = [Vector((-1.12 + 2.24 * k / 8, 0, 1.68 - 0.36 * (1 - ((k - 4) / 4) ** 2))) for k in range(9)]
+    rohr(punkte, [0.013] * 9, seil, 2)
+    for k in (1, 3, 5, 7):
+        p = punkte[k] - Vector((0, 0, 0.14))
+        rohr([punkte[k], p], [0.007] * 2, seil, 1)
+        klumpen(p - Vector((0, 0, 0.05)), (0.055, 0.055, 0.075), _licht(4.5), 0.05, 3, k, 3)
+        drehkoerper([(0.01, 0.06), (0.07, 0.01), (0.065, 0)], eisen(), tuple(p), 12)
+
+
+def windlicht():
+    """Laterne, die einfach auf den Bohlen steht."""
+    e = eisen()
+    drehkoerper([(0.02, 0), (0.15, 0.01), (0.15, 0.05), (0.02, 0.06)], e, teile=16)
+    klumpen((0, 0, 0.19), (0.075, 0.075, 0.11), _licht(4), 0.08, 3)
+    drehkoerper([(0.16, 0.34), (0.11, 0.41), (0.03, 0.47), (0.02, 0.5)], e, teile=16)
+    for k in range(6):
+        a = k / 6 * math.tau
+        rohr([(math.cos(a) * 0.13, math.sin(a) * 0.13, z) for z in (0.04, 0.2, 0.35)], [0.012] * 3, e, 1)
+    rohr([(math.cos(a) * 0.09, 0, 0.5 + math.sin(a) * 0.09) for a in (k / 8 * math.pi for k in range(9))], [0.01] * 9, e, 1)
+
+
+def algen():
+    """Treibender Teppich aus Tang und kleinen Schwimmblättern."""
+    random.seed(73)
+    for k in range(38):
+        a, d = zufall(0, math.tau), random.random() ** 0.6 * 0.95
+        f = stoff((zufall(0.03, 0.06), zufall(0.07, 0.11), zufall(0.03, 0.05)), rau=0.4, nass=0.6, relief=0.4)
+        r = zufall(0.07, 0.17)
+        klumpen((math.cos(a) * d, math.sin(a) * d * 0.7, 0), (r, r * 0.9, 0.012), f, 0.12, 2, k, 3)
+
+
+def treibgut():
+    """Zerbrochene Bohlen und ein Fass, halb im Wasser."""
+    random.seed(79)
+    m = holz()
+    for k in range(4):
+        kasten((zufall(-0.4, 0.4), -0.3 + k * 0.22, 0.02), (zufall(0.8, 1.4), 0.17, 0.05), m, (0, zufall(-0.05, 0.05), zufall(-0.35, 0.5)), 0.01, 0.03)
+    drehkoerper([(0.02, -0.35), (0.2, -0.34), (0.25, 0), (0.2, 0.34), (0.02, 0.35)], m, (0.35, 0.4, 0.03), 20, (0.2, 1.5, 0.5))

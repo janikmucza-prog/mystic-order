@@ -18,7 +18,7 @@ export function lasseFallen(m) {
   legeGold(m, wuerfle(5, art.beuteChance ? 18 : 45));
 }
 
-function legeGold(m, gold) {
+export function legeGold(m, gold) {
   const x = istBoden(m.x + 0.35, m.y) ? m.x + 0.35 : m.x;
   zustand.beute.push({ x, y: m.y, n: gold + ' Gold', c: FARBE_GOLD, gold });
 }
