@@ -25,7 +25,7 @@ src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang, Schrittbilder
-src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), anschluss (wann)
+src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), umgebung (Tropfen, Wind, Stöhnen), orte (was wo zu hören ist), hintergrund (spielt es ab), anschluss (wann)
 src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Symbole
 src/ui/zeichen/      je Klasse eine Datei: die Zeichen ihrer Fähigkeiten
 tests/               Tests der Spielregeln
@@ -66,6 +66,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Stoff (Blut, Knochen, Salz) | `daten/stoffe.js` und Trefferklang in `klang/stoffe.js`; beim Gegner unter `stoff` nennen |
 | Stimme         | `klang/stimmen.js`, beim Gegner unter `stimme` nennen |
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
+| Hintergrundklang | je Levelthema in `klang/orte.js`, neuer Laut in `klang/umgebung.js`; danach `node werkzeuge/miss-klang.js` |
 | Gangart        | `grafik/figuren/gang.js` |
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |

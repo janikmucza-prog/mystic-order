@@ -31,7 +31,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in Pfahlheim
 - Speichern von selbst, je Figur und nur im jeweiligen Browser
 - Kampf mit Ausholen, Treffer in der Mitte des Schlags, Zucken, Taumeln, Blut und liegenden Gefallenen
-- Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, abschaltbar im Menü
+- Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, dazu ein leiser Hintergrund je Ort (Tropfen,
+  fernes Stöhnen, Wind, Wasser an den Pfählen), alles abschaltbar im Menü
 - Zehn Kampforte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
   Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
@@ -54,8 +55,7 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 Als Nächstes, in dieser Reihenfolge:
 
 1. Beute und Beutel ausbauen, Inventar neu gestalten, Gürtel für Tränke
-2. Hintergrundklang je Ort
-3. Große offene Marsch mit Wegsteinen
+2. Große offene Marsch mit Wegsteinen
 
 Außerdem:
 

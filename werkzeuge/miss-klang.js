@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 // Ziel je Gruppe: Lautheit der lautesten 50 Millisekunden oberhalb von 220 Hz
-const ZIEL = { treffer: 0.12, stimmen: 0.07, geraeusche: 0.07 };
+const ZIEL = { treffer: 0.12, stimmen: 0.07, geraeusche: 0.07, umgebung: 0.028 };
 const EINZELN = { schritt: 0.014, schwung: 0.045, gold: 0.05, fund: 0.035, trank: 0.05, tod: 0.12, getroffen: 0.08 };
 
 const server = createServer(async (q, a) => {
@@ -20,6 +20,7 @@ const gemessen = await seite.evaluate(async () => {
   const { TREFFER } = await lade('stoffe');
   const { STIMMEN } = await lade('stimmen');
   const { GERAEUSCHE } = await lade('geraeusche');
+  const { UMGEBUNG } = await lade('umgebung');
   const RATE = 24000;
   const miss = async (klang) => {
     const ctx = new OfflineAudioContext(1, RATE * 2, RATE);
@@ -46,6 +47,7 @@ const gemessen = await seite.evaluate(async () => {
     treffer: await gruppe(TREFFER, 0.6),
     stimmen: await gruppe(STIMMEN, { hoch: 1, tod: true }),
     geraeusche: await gruppe(GERAEUSCHE, 0.6),
+    umgebung: await gruppe(UMGEBUNG),
   };
 });
 await browser.close();

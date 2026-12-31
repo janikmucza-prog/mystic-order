@@ -9,6 +9,7 @@ import { GERAEUSCHE } from './geraeusche.js';
 import { TREFFER } from './stoffe.js';
 import { STIMMEN } from './stimmen.js';
 import { PEGEL } from './pegel.js';
+import { lausche } from './hintergrund.js';
 
 const VORLAUF = 0.13; // so lange vor dem Treffer beginnt das Zischen der Waffe
 const HOERWEITE = 11; // Felder
@@ -41,6 +42,9 @@ export function hoereSchritte() {
   strecke = 0;
   spieleGeraeusch('schritt', karte.thema === 'dorf');
 }
+
+// Je Bild aufgerufen: was am Ort im Hintergrund zu hören ist
+export const hoereOrt = (jetzt) => lausche(karte.thema, jetzt);
 
 export function starteKlang() {
   starteAusgabe();

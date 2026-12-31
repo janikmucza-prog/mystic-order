@@ -1,11 +1,12 @@
 // Bausteine für erzeugte Klänge, ohne Klangdateien. Kleine Lautsprecher geben unter 200 Hz kaum etwas wieder: Tiefes braucht Obertöne.
 // k: { ctx, aus, t }, also Tonwerk, Ausgang und Beginn in Sekunden.
 const LEISE = 0.0001;
-const rauschen = new WeakMap(); // Tonwerk -> eine Sekunde Rauschen
+const LANG = 7; // Sekunden Rauschen, lang genug, dass man die Wiederholung nicht heraushört
+const rauschen = new WeakMap(); // Tonwerk -> Rauschen
 
 function rauschband(ctx) {
   if (!rauschen.has(ctx)) {
-    const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const b = ctx.createBuffer(1, ctx.sampleRate * LANG, ctx.sampleRate);
     const d = b.getChannelData(0);
     for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
     rauschen.set(ctx, b);
@@ -68,4 +69,30 @@ export function toene(k, o) {
   else q.connect(h);
   q.start(t);
   q.stop(t + o.dauer + 0.02);
+}
+
+// Dauerndes Rauschen, das langsam an- und abschwillt: Wind, Wasser, ferne Brandung. Läuft, bis der Rückgabewert gestoppt wird.
+// wogen: [Sekunden je Welle, Anteil], zug: um so viel Hertz wandert der Filter dabei mit
+export function wehe(k, { laut, wogen: [dauer, anteil], zug = 0, ...o }) {
+  const { ctx, aus, t } = k;
+  const q = ctx.createBufferSource();
+  q.buffer = rauschband(ctx);
+  q.loop = true;
+  const f = filtere(ctx, t, { ...o, dauer: 0 });
+  const g = ctx.createGain();
+  g.gain.value = laut;
+  const welle = ctx.createOscillator();
+  welle.frequency.value = 1 / dauer;
+  for (const [ziel, weite] of [
+    [g.gain, laut * anteil],
+    [f.frequency, zug],
+  ]) {
+    const w = ctx.createGain();
+    w.gain.value = weite;
+    welle.connect(w).connect(ziel);
+  }
+  q.connect(f).connect(g).connect(aus);
+  q.start(t, Math.random() * LANG);
+  welle.start(t);
+  return [q, welle];
 }

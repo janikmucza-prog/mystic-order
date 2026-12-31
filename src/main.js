@@ -35,7 +35,7 @@ import { starteMenue } from './ui/menue.js';
 import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
 import { zeige, schliesse } from './ui/tafel.js';
 import { besuche } from './ui/besuch.js';
-import { starteKlang, hoereSchritte } from './klang/anschluss.js';
+import { starteKlang, hoereSchritte, hoereOrt } from './klang/anschluss.js';
 import { ladeTon } from './ui/ton.js';
 import { zeigeTod } from './ui/tod.js';
 
@@ -148,6 +148,7 @@ function bild(jetzt) {
   aktualisiereLeiste();
   aktualisiereBeutenamen();
   zeichne(jetzt / 1000);
+  hoereOrt(jetzt / 1000);
   aktualisiereUebersicht();
   requestAnimationFrame(bild);
 }
