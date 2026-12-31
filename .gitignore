@@ -2,3 +2,6 @@ node_modules/
 # Rohbilder, neu erzeugbar mit werkzeuge/erzeuge-bilder.js
 entwuerfe/bilder/
 __pycache__/
+# Zwischenstände der Figuren, neu erzeugbar mit werkzeuge/figuren/
+entwuerfe/figuren/netz/
+entwuerfe/figuren/probe/

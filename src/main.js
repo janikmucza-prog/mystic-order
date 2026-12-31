@@ -31,7 +31,7 @@ import { bei } from './kern/ereignisse.js';
 import { zeichne } from './grafik/szene.js';
 import { LIEGT } from './grafik/leichnam.js';
 import { passeFeinheitAn } from './grafik/feinheit.js';
-import { halteGangbilder } from './grafik/figuren/gangbilder.js';
+import { halteBoegen } from './grafik/figuren/bogen.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
@@ -112,12 +112,12 @@ bei('tod', () => {
   zeigeTod(zurKlassenwahl);
 });
 bei('level', () => {
-  halteGangbilder();
+  halteBoegen();
   zeigeOrt();
   zeigeTitel(karte.name);
   sichere();
 });
-halteGangbilder();
+halteBoegen();
 zeigeOrt();
 zeigeTitel(karte.name);
 if (zustand.einstieg)

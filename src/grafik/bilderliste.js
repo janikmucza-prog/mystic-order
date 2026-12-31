@@ -1,16 +1,12 @@
-// Welche Bilder das Spiel braucht: abgeleitet aus Themen, Objekten, Gegnern und dem gewählten Helden.
+// Welche Bilder das Spiel braucht: abgeleitet aus Themen, Objekten und dem gewählten Helden. Die Gegner lädt figuren/bogen.js je Level.
 import { THEMEN } from './themen/verzeichnis.js';
 import { masse } from './masse.js';
 import { texturnamen } from './texturen.js';
-import { ANSICHTEN } from './figuren/gemalt.js';
-import { gangpfade } from './figuren/gangbilder.js';
-import { GEGNER } from '../daten/gegner/verzeichnis.js';
+import { bogenpfad } from './figuren/bogen.js';
 
 export const bilderliste = (heldenbild) => [
   ...Object.values(THEMEN).flatMap((t) => texturnamen(t).map((n) => `texturen/${n}`)),
   ...Object.keys(masse.objekte).map((o) => `objekte/${o}`),
-  ...[heldenbild, ...Object.entries(GEGNER).map(([art, g]) => g.bild || art)].flatMap((f) =>
-    ANSICHTEN.map((a) => `figuren/${f}-${a}`),
-  ),
-  ...gangpfade(heldenbild),
+  bogenpfad(heldenbild),
+  'figuren/bildnis/kokon', // liegt als Falle auch ohne Gegner am Boden, siehe zonen.js
 ];

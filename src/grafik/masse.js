@@ -1,6 +1,6 @@
-// Maße aller Bilder: Größe, Standpunkt und Blickrichtung. Die Werkzeuge schreiben sie nach bilder/*/masse.json.
+// Maße aller Bilder: Größe, Standpunkt und Ausschnitte. Die Werkzeuge schreiben sie nach bilder/*/masse.json.
 export const masse = {
-  figuren: {}, // Figur -> { blick, Ansicht: [Breite, Höhe, Fußmitte, Anteil unter dem Standpunkt] } in Körperhöhen
+  figuren: {}, // Figur -> { hoehe in Bildpunkten, weite je Doppelschritt, ablaeufe: { steht, geht, schlag, zuckt, faellt } }, siehe figuren/bogen.js
   objekte: {}, // Objekt -> { hoehe in der Welt, unten, breite, fuss } als Anteil der Höhe
 };
 

@@ -1,51 +1,73 @@
-// Prüft Drehen und Körperhaltung der Figuren: ruhige Wechsel der Ansicht, Ausholen, Zucken, Stand.
+// Prüft Blickrichtung und Ablauf der Figuren: acht Richtungen ohne Zappeln, der Treffer auf seinem Bild, Zucken und Sturz.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { wende } from '../src/grafik/figuren/wende.js';
-import { pose } from '../src/grafik/figuren/pose.js';
+import { readFileSync } from 'node:fs';
+import { masse } from '../src/grafik/masse.js';
+import { drehe, richtungVon } from '../src/grafik/figuren/richtung.js';
+import { ablaufVon, sturz } from '../src/grafik/figuren/ablauf.js';
+import { TREFFPUNKT } from '../src/spiel/schlag.js';
 
-const lage = { vorn: [0.8, 0.6], richtung: [1, 0], lauf: 0, antritt: 0, ruht: 1, t: 0 };
+masse.figuren = JSON.parse(readFileSync('bilder/figuren/masse.json', 'utf8'));
 
-test('Beim Drehen wird die Figur erst schmal, dann wechselt das Bild', () => {
+test('Jede der acht Laufrichtungen hat ihr eigenes Bild', () => {
+  const alle = [
+    [1, 1],
+    [1, 0],
+    [1, -1],
+    [0, -1],
+    [-1, -1],
+    [-1, 0],
+    [-1, 1],
+    [0, 1],
+  ].map(richtungVon);
+  assert.deepEqual(alle, [0, 1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('Eine Kehrtwende geht zügig über die Richtungen dazwischen', () => {
   const b = {};
-  assert.equal(wende(b, [1, 0], 0.016), 1);
-  assert.deepEqual([b.rechts, b.weg], [true, false]);
-  const breiten = [];
-  let bei = null;
-  for (let k = 0; k < 14; k++) {
-    breiten.push(wende(b, [-1, 0], 0.016));
-    if (bei == null && !b.rechts) bei = k;
-  }
-  assert.ok(Math.min(...breiten) < 0.65 && breiten.at(-1) === 1);
-  assert.ok(bei >= 3 && bei <= 6, 'Wechsel in der Mitte der Drehung');
+  drehe(b, [1, 0], 0.016);
+  const folge = [];
+  for (let k = 0; k < 10; k++) folge.push(drehe(b, [-1, 0], 0.016));
+  assert.equal(folge.at(-1), 5);
+  assert.ok(new Set(folge).size >= 3, 'mit Zwischenbildern');
+  assert.ok(folge.indexOf(5) <= 7, 'nach gut einer Zehntelsekunde fertig');
 });
 
 test('Kleine Schwankungen um eine Grenze lassen die Figur nicht zappeln', () => {
   const b = {};
-  wende(b, [1, 0.8], 0.016);
-  const { rechts, weg } = b;
-  for (let k = 0; k < 60; k++) {
-    wende(b, k % 2 ? [1, 0.8] : [0.8, 1], 0.016);
-    assert.deepEqual([b.rechts, b.weg], [rechts, weg]);
-  }
+  const grenze = Math.PI / 8;
+  const auf = (w) => [Math.sin(w) + Math.cos(w), Math.cos(w) - Math.sin(w)];
+  const erst = drehe(b, auf(grenze - 0.05), 0.016);
+  for (let k = 0; k < 60; k++) assert.equal(drehe(b, auf(grenze + (k % 2 ? 0.08 : -0.08)), 0.016), erst);
 });
 
 test('Zum Schlag dreht sich die Figur sofort', () => {
   const b = {};
-  wende(b, [1, 0], 0.016);
-  assert.equal(wende(b, [-1, 0], 0.016, true), 1);
-  assert.equal(b.rechts, false);
+  drehe(b, [1, 0], 0.016);
+  assert.equal(drehe(b, [-1, 0], 0.016, true), 5);
 });
 
-test('Ausholen lehnt zurück, der Treffer wirft den Körper nach vorn', () => {
-  const bei = (q) => pose({ schlaegt: 0.54, atk: 0.54 * (1 - q) }, lage);
-  assert.ok(bei(0.35).lehnen[0] < -0.6 && bei(0.35).ausgeholt);
-  assert.ok(bei(0.6).lehnen[0] > 0.6 && !bei(0.6).ausgeholt);
+test('Der Treffer liegt bei jeder Schlagdauer auf seinem Bild', () => {
+  const { bilder, trifft } = masse.figuren.skelett.ablaeufe.schlag;
+  for (const dauer of [0.25, 0.54]) {
+    const bei = (q) => ablaufVon('skelett', { atk: dauer * (1 - q), schlaegt: dauer }, { phase: null, t: 0 });
+    assert.deepEqual(bei(0), { was: 'schlag', nr: 0 });
+    assert.equal(bei(TREFFPUNKT - 0.01).nr, trifft - 1);
+    assert.equal(bei(TREFFPUNKT + 0.01).nr, trifft);
+    assert.equal(bei(0.99).nr, bilder - 1);
+  }
 });
 
-test('Ein Treffer reißt den Oberkörper mit, im Stand wandert das Gewicht', () => {
-  const zuckt = pose({ ruck: { t: 0.06, weg: [1, 0], kraft: 1 } }, { ...lage, ruht: 0 });
-  assert.ok(zuckt.lehnen[0] > 0.7);
-  const hueften = [...Array(80)].map((_, k) => pose({}, { ...lage, t: k / 10 }).huefte);
-  assert.ok(Math.max(...hueften) > 0.02 && Math.min(...hueften) < -0.02);
+test('Ein frischer Treffer geht vor Laufen, danach läuft die Figur weiter', () => {
+  const o = { ruck: { t: 0.06, weg: [1, 0], kraft: 1 } };
+  assert.equal(ablaufVon('skelett', o, { phase: 0.5, t: 0 }).was, 'zuckt');
+  o.ruck.t = 0.5;
+  assert.equal(ablaufVon('skelett', o, { phase: 0.5, t: 0 }).was, 'geht');
+  assert.equal(ablaufVon('skelett', {}, { phase: null, t: 1 }).was, 'steht');
+});
+
+test('Der Sturz endet auf dem letzten Bild und bleibt dort', () => {
+  const { bilder } = masse.figuren.skelett.ablaeufe.faellt;
+  assert.equal(sturz('skelett', 0).nr, 0);
+  assert.equal(sturz('skelett', 9).nr, bilder - 1);
 });

@@ -162,7 +162,7 @@ function mine(g, r, t) {
 }
 
 function stock(g, r, t) {
-  const b = bild('figuren/kokon-vorn');
+  const b = bild('figuren/bildnis/kokon');
   oval(g, 0, 2, 42, 18, 'rgba(0,0,0,.55)');
   if (!b) return;
   const h = 118 + Math.sin(t * 4) * 3;

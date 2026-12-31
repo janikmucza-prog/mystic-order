@@ -1,4 +1,4 @@
-# Stellt gemalte Figuren und Objekte frei und schreibt ihre Maße für das Spiel nach bilder/figuren/masse.json.
+# Stellt gemalte Figuren und Objekte frei und schreibt ihre Maße für das Spiel nach entwuerfe/figuren/malerei/masse.json.
 # Aufruf: python3 werkzeuge/freistellen.py   (braucht rembg, Pillow, numpy, scipy)
 import json
 import os
@@ -58,16 +58,16 @@ def stelle_frei(sitzung, quelle, ziel, hoehe, schwebt=False):
 
 
 if __name__ == '__main__':
-    os.makedirs('bilder/figuren', exist_ok=True)
+    os.makedirs('entwuerfe/figuren/malerei', exist_ok=True)
     os.makedirs('bilder/objekte', exist_ok=True)
     sitzung = new_session('isnet-general-use')
     # Einträge anderer Werkzeuge (rendere.py) bleiben stehen
-    masse = json.load(open('bilder/figuren/masse.json')) if os.path.exists('bilder/figuren/masse.json') else {}
+    masse = json.load(open('entwuerfe/figuren/malerei/masse.json')) if os.path.exists('entwuerfe/figuren/malerei/masse.json') else {}
     objekte = json.load(open('bilder/objekte/masse.json')) if os.path.exists('bilder/objekte/masse.json') else {}
     for name, (vorn, hinten, schlag, blick, mehr, schwebt) in FIGUREN.items():
         masse[name] = {'blick': blick}
         for ansicht, nr, faktor in (('vorn', vorn, 1), ('hinten', hinten, 1), ('schlag', schlag, mehr)):
-            b, h, fuss = stelle_frei(sitzung, f'{ROH}{name}-{nr}.jpg', f'bilder/figuren/{name}-{ansicht}.webp', 340, schwebt)
+            b, h, fuss = stelle_frei(sitzung, f'{ROH}{name}-{nr}.jpg', f'entwuerfe/figuren/malerei/{name}-{ansicht}.webp', 340, schwebt)
             # Breite, Höhe und Fußmitte in Körperhöhen, damit alle Ansichten gleich groß wirken
             masse[name][ansicht] = [round(b / h * faktor, 3), faktor, round(fuss / h * faktor, 3)]
     for name in OBJEKTE:
@@ -75,6 +75,6 @@ if __name__ == '__main__':
         # Höhe in der Welt und Anteil unter dem Standpunkt sind Augenmaß und bleiben, wenn sie schon eingetragen sind
         alt = objekte.get(name, {'hoehe': 90, 'unten': 0.2})
         objekte[name] = {**alt, 'breite': round(b / h, 3), 'fuss': round(b / h / 2, 3)}
-    for datei, alle in (('bilder/figuren/masse.json', masse), ('bilder/objekte/masse.json', objekte)):
+    for datei, alle in (('entwuerfe/figuren/malerei/masse.json', masse), ('bilder/objekte/masse.json', objekte)):
         with open(datei, 'w') as f:
             f.write('{\n' + ',\n'.join(f'  "{k}": {json.dumps(alle[k])}' for k in sorted(alle)) + '\n}\n')

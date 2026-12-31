@@ -1,14 +1,16 @@
-// Gefallene: der letzte Hieb reißt die Figur zurück, sie stürzt, schlägt auf und bleibt flach am Boden liegen. Darunter eine Lache.
+// Gefallene: der letzte Hieb reißt die Figur zurück, sie stürzt, schlägt auf und bleibt am Boden liegen. Darunter eine Lache.
 import { iso, oval } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
 import { glanz } from './effekte.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { STOFFE } from '../daten/stoffe.js';
 import { figurVon } from './figuren/verzeichnis.js';
-import { zeichneStuerzend } from './figuren/gemalt.js';
+import { zeichneGemalt } from './figuren/gemalt.js';
+import { sturz } from './figuren/ablauf.js';
+import { richtungVon } from './figuren/richtung.js';
 
 export const LIEGT = 14; // Sekunden, die besiegte Gegner zu sehen sind
-const [REISST, AUFSCHLAG, RUHT] = [0.1, 0.56, 0.78]; // Sekunden: Kippen beginnt, Körper am Boden, letztes Nachfedern
+const [AUFSCHLAG, RUHT] = [0.56, 0.78]; // Sekunden: Körper am Boden, letztes Nachfedern
 
 const begrenzt = (v) => Math.max(0, Math.min(1, v));
 
@@ -44,23 +46,20 @@ export function zeichneLeichnam(g, { x, y, art, elite, her = [x, y], weg = [0, 0
   const flug = 1 - (1 - begrenzt(seit / AUFSCHLAG)) ** 2;
   const [px, py] = iso(her[0] + (x - her[0]) * flug, her[1] + (y - her[1]) * flug);
   const [quer, tief] = [weg[0] - weg[1], weg[0] + weg[1]];
-  const kippt = begrenzt((seit - REISST) / (AUFSCHLAG - REISST)) ** 1.7;
   // Hebt im Flug ab und federt nach dem Aufschlag einmal kurz nach
   const nach = seit > AUFSCHLAG ? Math.sin(begrenzt((seit - AUFSCHLAG) / (RUHT - AUFSCHLAG)) * Math.PI) * 5 : 0;
   const hoch = Math.sin(begrenzt(seit / AUFSCHLAG) * Math.PI) * 16 * wucht + nach * (0.3 + wucht * 0.7);
   const farbe = STOFFE[GEGNER[art]?.stoff || 'fleisch'].lache;
   g.globalAlpha = begrenzt((LIEGT - seit) / 3);
   zeichneLache(g, { x: px, y: py, seit, gross, farbe, quer, tief, wucht });
-  zeichneStuerzend(g, figur, px, py - hoch * gross, {
-    kippt,
-    seite: Math.abs(quer) > 0.1 ? Math.sign(quer) : art === 'held' || rnd(x, y) > 0.5 ? 1 : -1,
-    // Der Oberkörper fliegt dem Rest voraus
-    bieg: kippt < 1 && {
-      lehnen: [quer * 1.2 * (1 - kippt) * begrenzt(seit / 0.05), tief * (1 - kippt)],
-      hocke: 0.12 * begrenzt(seit / REISST) * (1 - kippt),
-    },
+  // Er schaut zu dem, der ihn traf, und stürzt von ihm weg
+  const lage = {
+    ...sturz(figur.bild, seit / AUFSCHLAG),
+    blick: weg[0] || weg[1] ? richtungVon([-weg[0], -weg[1]]) : Math.floor(rnd(x, y) * 8),
     toenung: wucht && seit < 0.03 ? 'blitz' : '',
-  });
+    ton: figur.ton,
+  };
+  zeichneGemalt(g, figur.bild, figur.hoehe, lage, px, py - hoch * gross);
   zeichneStaub(g, px, py, seit, gross);
   g.globalAlpha = 1;
 }

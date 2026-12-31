@@ -1,4 +1,4 @@
-// Prüft Laufen und Wegsuche: kein Stocken an Wegpunkten, Tippen neben den Weg, Schrittbilder für jede Figur.
+// Prüft Laufen und Wegsuche: kein Stocken an Wegpunkten, Tippen neben den Weg, ein Bilderbogen für jede Figur.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -41,12 +41,22 @@ test('Tippen neben den Weg führt zur nächsten erreichbaren Stelle', () => {
   assert.ok(wegInDieNaehe(held, -20, held.y).at(-1)[0] < held.x);
 });
 
-test('Jede laufende oder schwebende Figur hat Schrittbilder mit Maßen', () => {
+test('Jede Figur hat einen Bilderbogen mit allen Abläufen, laufende in acht Richtungen', () => {
   const masse = JSON.parse(readFileSync('bilder/figuren/masse.json', 'utf8'));
-  const gegner = Object.entries(GEGNER).filter(([, g]) => g.gang !== 'pochen');
-  for (const name of ['ritter', ...klassen.map((k) => k.id), ...gegner.map(([art, g]) => g.bild || art)])
-    for (const a of ['vorn', 'hinten']) {
-      assert.ok(existsSync(`bilder/figuren/${name}-geht-${a}.webp`), `${name} ${a}`);
-      assert.equal(masse[name].geht[a]?.length, 4, `${name} ${a}`);
+  const gegner = Object.entries(GEGNER).map(([art, g]) => [g.bild || art, g.gang]);
+  for (const [name, gang] of [['ritter'], ...klassen.map((k) => [k.id]), ...gegner]) {
+    assert.ok(existsSync(`bilder/figuren/${name}.webp`), name);
+    const { hoehe, weite, ablaeufe } = masse[name];
+    assert.ok(hoehe > 100 && weite > 0, name);
+    for (const was of ['steht', 'geht', 'schlag', 'zuckt', 'faellt']) {
+      const { bilder, felder } = ablaeufe[was];
+      const richtungen = felder.length / bilder;
+      assert.ok(gang === 'pochen' || was === 'faellt' ? richtungen >= 1 : richtungen === 8, `${name} ${was}`);
+      assert.ok(
+        felder.every((f) => f.length === 6 && f[2] > 0 && f[3] > 0),
+        `${name} ${was}`,
+      );
     }
+    assert.ok(ablaeufe.schlag.trifft < ablaeufe.schlag.bilder, name);
+  }
 });

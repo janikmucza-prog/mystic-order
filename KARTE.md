@@ -24,14 +24,14 @@ src/spiel/umwelt/    je Gefahr eines Ortes eine Datei: Flut, Bruch, Fallen, Gewi
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
-src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang, Schrittbilder
+src/grafik/figuren/  Figuren aus Bilderbögen: Richtung (acht), Ablauf (Stand, Schritt, Schlag, Zucken, Sturz), Bogen, Haltung, Gang
 src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), umgebung (Tropfen, Wind, Stöhnen), orte (was wo zu hören ist), hintergrund (spielt es ab), anschluss (wann)
 src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Symbole
 src/ui/zeichen/      je Klasse eine Datei: die Zeichen ihrer Fähigkeiten
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
-werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, gerendert mit rendere.py und rendere-gang.py
-werkzeuge/gehen/     Schrittbilder aus gemalten Figuren: Gelenke, Lauf, Zerlegen, Verbiegen; gestartet mit gehe.py
+werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, Objekte gerendert mit rendere.py
+werkzeuge/figuren/   Bilderbögen der Figuren in acht Richtungen: aus der Malerei wird ein Körper mit Gelenken; siehe LIESMICH.md dort
 ```
 
 ## Wer darf wen kennen
@@ -57,7 +57,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Eigenschaft für Funde | `daten/gegenstaende.js` (`ZUSAETZE`), Wert aus `daten/boni.js`        |
 | Einzigartiges Stück | `daten/einzigartig.js`                                                  |
 | Namen seltener Funde | `daten/namen.js`                                                       |
-| Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilder in `bilder/figuren/`, Maße in `masse.json` |
+| Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilderbogen in `bilder/figuren/` und Maße in `masse.json` (macht `werkzeuge/figuren/baue.py`), Kopf fürs Gefäß in `bilder/figuren/bildnis/` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
 | Eingang (Höhle, Gruft, Loch) | `daten/eingaenge.js`, Modell in `werkzeuge/modelle/hoehlen.py`, Licht in `LEUCHTEN`; am Ausgang im Level unter `bild` nennen |
@@ -73,9 +73,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
 | Hintergrundklang | je Levelthema in `klang/orte.js`, neuer Laut in `klang/umgebung.js`; danach `node werkzeuge/miss-klang.js` |
 | Gangart        | `grafik/figuren/gang.js` |
-| Drehen und Wechsel der Ansicht | `grafik/figuren/wende.js` |
-| Körperhaltung im Stand, Lauf, Schlag und nach Treffern | Ablauf in `grafik/figuren/pose.js`, das Biegen der Bilder in `grafik/figuren/biegen.js`; der Sturz in `grafik/leichnam.js` |
-| Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, Umhang (`weht`), Schild und Hände (`pendel`) in `werkzeuge/gehen/schwingen.py`, dann `gehe.py <name>` |
+| Blickrichtung, Tempo beim Umdrehen | `grafik/figuren/richtung.js` |
+| Welches Bild wann zu sehen ist (Stand, Schritt, Schlag, Zucken, Sturz) | `grafik/figuren/ablauf.js`; die Lage der Bilder im Bogen kennt `grafik/figuren/bogen.js`; Flug und Aufschlag Gefallener in `grafik/leichnam.js` |
+| Bewegung einer Figur | Gelenke in `werkzeuge/figuren/figuren.py`, Schläge in `hiebe.py`, Laufart in `gang.py`, dann `baue.py <name>` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
 | Zeichen auf der Übersichtskarte | `ui/uebersicht.js`; was aufgedeckt ist, weiß `spiel/erkundung.js` |

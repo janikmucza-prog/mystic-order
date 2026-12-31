@@ -94,8 +94,9 @@ Die Objekte und Wesen aus `werkzeuge/modelle/verzeichnis.py` sind Modelle, keine
 1. `werkzeuge/erzeuge-bilder.js` malt das Vorderbild. Das beste wird auf höchstens 500 Punkte verkleinert unter
    `entwuerfe/bilder/vorlage/<name>.png` abgelegt.
 2. Mit `--ansichten` entstehen daraus Rücken und Angriff derselben Figur.
-3. `werkzeuge/freistellen.py` schneidet Figuren und Objekte aus und schreibt `bilder/figuren/`, `bilder/objekte/` und
+3. `werkzeuge/freistellen.py` schneidet Figuren und Objekte aus und schreibt `entwuerfe/figuren/malerei/`, `bilder/objekte/` und
    die `masse.json` daneben (Blickrichtung, Größen, Fußpunkt).
 4. `werkzeuge/kachele.py` macht Boden und Mauern nahtlos (`bilder/texturen/`).
 
-Links und rechts sind gespiegelt, das Gehen entsteht in `src/grafik/figuren/gemalt.js` und `gang.js` aus dem stehenden Bild.
+Aus Vorder- und Rückansicht macht `werkzeuge/figuren/` einen Körper und daraus den Bilderbogen in acht Richtungen mit allen
+Bewegungen. Gespiegelt oder nachträglich verbogen wird nichts. Wie das geht, steht in `werkzeuge/figuren/LIESMICH.md`.

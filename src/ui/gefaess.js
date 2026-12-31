@@ -10,7 +10,7 @@ import { el, knopf } from './bausteine.js';
 import { oeffne, schliesse, istOffen, kopfzeile } from './tafel.js';
 
 const [bannen, wesen, oben] = ['bannen', 'wesen', 'gefaess'].map((id) => document.getElementById(id));
-const bild = (art) => `bilder/figuren/${GEGNER[art].bild || art}-vorn.webp`;
+const bild = (art) => `bilder/figuren/bildnis/${GEGNER[art].bild || art}.webp`;
 const boni = (gabe) =>
   Object.entries(gabe)
     .map(([k, v]) => `+${v}${BONI[k][1] ? ' ' + BONI[k][1] : ''} ${BONI[k][0]}`)

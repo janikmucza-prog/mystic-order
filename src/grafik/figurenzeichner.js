@@ -108,7 +108,7 @@ export function zeichneFigur(g, o, art, t) {
   zeichneRinge(g, o, istHeld, x, y, r);
   const tauche = figur.gang === 'schweben' ? 0 : wasserBei(zustand.umwelt.gezeiten, o.x, o.y) * 16;
   const bild = { ...lage, toenung: toenung(o), ton: figur.ton || '', tauche };
-  zeichneGemalt(g, figur.bild, figur.hoehe, bild, x + lage.vor[0], y + lage.vor[1]);
+  zeichneGemalt(g, figur.bild, figur.hoehe, bild, x, y);
   if (tauche > 3) zeichneRing(g, x, y + 2, 'rgba(190,225,215,.5)', r * (0.7 + ((t * 0.6 + o.x) % 1) * 0.5), 1.2);
   if (!istHeld && sicht.zeigt(x, y)) zeichneLeben(g, o, figur, x, y);
 }

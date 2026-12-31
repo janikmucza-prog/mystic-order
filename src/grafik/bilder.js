@@ -1,4 +1,4 @@
-// Lädt gemalte Bilder und gibt sie unter ihrem Pfad heraus, zum Beispiel 'figuren/skelett-vorn'.
+// Lädt gemalte Bilder und gibt sie unter ihrem Pfad heraus, zum Beispiel 'figuren/skelett'.
 const geladen = new Map();
 
 export const bild = (pfad) => geladen.get(pfad);

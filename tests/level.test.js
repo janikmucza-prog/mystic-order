@@ -15,7 +15,6 @@ import { weg } from '../src/spiel/wegsuche.js';
 import { wirke } from '../src/spiel/faehigkeit.js';
 import { VERHALTEN } from '../src/spiel/verhalten/verzeichnis.js';
 import { UMWELT } from '../src/spiel/umwelt/verzeichnis.js';
-import { klassen } from '../src/daten/klassen/verzeichnis.js';
 
 const masse = JSON.parse(readFileSync('bilder/figuren/masse.json', 'utf8'));
 const objektmasse = JSON.parse(readFileSync('bilder/objekte/masse.json', 'utf8'));
@@ -86,13 +85,10 @@ test('Ein Level merkt sich besiegte Gegner und liegende Beute', () => {
   assert.equal(zustand.beute.length, beute);
 });
 
-test('Jeder Gegner und jeder Held hat Bilder, Maße und ein Verhalten', () => {
-  const namen = [...Object.entries(GEGNER).map(([id, g]) => g.bild || id), ...klassen.map((k) => k.id), 'ritter'];
-  for (const n of namen)
-    for (const a of ['vorn', 'hinten', 'schlag']) {
-      assert.ok(existsSync(`bilder/figuren/${n}-${a}.webp`), `${n}-${a}`);
-      assert.ok(masse[n][a].length >= 3);
-    }
+test('Jeder Gegner hat ein Bildnis, eine Größe und ein Verhalten', () => {
+  // Die Bilderbögen prüft bewegung.test.js, hier geht es um das Bildnis im Gefäß
+  for (const [id, g] of Object.entries(GEGNER))
+    assert.ok(existsSync(`bilder/figuren/bildnis/${g.bild || id}.webp`), id);
   Object.values(GEGNER).forEach((g) => assert.ok(VERHALTEN[g.verhalten] && g.hoehe && g.gang));
 });
 

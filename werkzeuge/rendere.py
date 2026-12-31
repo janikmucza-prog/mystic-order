@@ -1,6 +1,6 @@
 # Rendert die Modelle aus werkzeuge/modelle/ mit Blender in den Winkel des Spiels.
 # Aufruf im Projektordner: python3 werkzeuge/rendere.py [name ...]   (braucht das Paket bpy, dazu Pillow und numpy)
-# Objekte landen in bilder/objekte/, Wesen in bilder/figuren/. Die Maße kommen in die masse.json daneben.
+# Objekte landen in bilder/objekte/, Wesen in entwuerfe/figuren/malerei/ (danach werkzeuge/figuren/). Die Maße kommen in die masse.json daneben.
 import json
 import os
 import sys
@@ -24,7 +24,7 @@ def rendere_wesen(name, baue, weite, mitte):
     for ansicht, drehung in (('vorn', 20), ('hinten', 250), ('schlag', 20)):
         buehne.leere()
         baue(ansicht == 'schlag')
-        m = buehne.rendere(f'bilder/figuren/{name}-{ansicht}.webp', weite, mitte, drehe=drehung)
+        m = buehne.rendere(f'entwuerfe/figuren/malerei/{name}-{ansicht}.webp', weite, mitte, drehe=drehung)
         koerper = koerper or m['hoehe']
         # In Körperhöhen: Breite, Höhe, Fußmitte, Anteil unter dem Standpunkt
         q = m['hoehe'] / koerper
@@ -41,4 +41,4 @@ if __name__ == '__main__':
             merke('bilder/objekte/masse.json', name, buehne.rendere(f'bilder/objekte/{name}.webp', weite, mitte))
     for name, werte in WESEN.items():
         if not nur or name in nur:
-            merke('bilder/figuren/masse.json', name, rendere_wesen(name, *werte))
+            merke('entwuerfe/figuren/malerei/masse.json', name, rendere_wesen(name, *werte))
