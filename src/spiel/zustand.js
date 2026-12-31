@@ -44,6 +44,7 @@ export const zustand = {
   umwelt: {}, // Stand der Gefahren des Ortes, siehe spiel/umwelt/
   pfad: [],
   ziel: null, // angegriffener Gegner
+  visier: null, // mit gezogenem Finger gezielter Gegner, gilt für die nächste Fähigkeit
   wunsch: null, // angetippte Beute
   besuch: null, // angesprochene Person, { x, y, id }
   vorgemerkt: null, // Fähigkeit, die nach dem laufenden Schlag folgt

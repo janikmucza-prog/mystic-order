@@ -89,6 +89,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Frage                            | Datei                |
 | -------------------------------- | -------------------- |
 | Schaden, Verteidigung, Höchstwerte | `spiel/werte.js`     |
+| Zielen mit gezogenem Finger, wen es trifft | `ui/zielen.js`, `zielBei` in `spiel/ziele.js` |
+| Steuerkreuz, Pause, Einstellungen, Leistungstest | `ui/steuerkreuz.js`, `ui/pause.js`, `ui/einstellungen.js`, `ui/leistung.js` |
 | Bannen: wer reif ist, wie lange die Kette zieht | `spiel/bannen.js` |
 | Gebundene Wesen, Groll, Losreißen, Freilassen | `spiel/gefaess.js`, ihre Boni in `spiel/gaben.js`, ihre Taten in `spiel/taten.js` |
 | Zufallsgegenstände, Chancen je Seltenheit | `spiel/gegenstand.js` |

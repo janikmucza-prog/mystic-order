@@ -33,6 +33,11 @@ import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
 import { starteUebersicht, aktualisiereUebersicht } from './ui/uebersicht.js';
+import { starteZielen, folgeZiel } from './ui/zielen.js';
+import { starteEinstellungen } from './ui/einstellungen.js';
+import { starteSteuerkreuz, folgeDaumen } from './ui/steuerkreuz.js';
+import { starteMesser, missBild } from './ui/leistung.js';
+import { startePause } from './ui/pause.js';
 import { starteGefaess, aktualisiereGefaess } from './ui/gefaess.js';
 import { zeigeTitel, zeigeMoment } from './ui/titel.js';
 import { starteMenue, aktualisiereMenueknopf } from './ui/menue.js';
@@ -61,6 +66,11 @@ const zurKlassenwahl = () => {
 ladeTon(speicher);
 starteKlang();
 starteLeiste();
+starteZielen();
+starteEinstellungen(speicher);
+starteSteuerkreuz();
+starteMesser();
+startePause(zurKlassenwahl);
 starteMenue(() => gesichert);
 starteKoennen();
 starteEingabe();
@@ -160,7 +170,10 @@ function bild(jetzt) {
   const dt = zustand.pause ? 0 : dehneZeit(vergangen);
   vorher = jetzt;
   passeFeinheitAn(jetzt);
+  missBild(jetzt);
   folgeFinger(jetzt);
+  folgeDaumen();
+  folgeZiel(jetzt);
   if (!zustand.pause && !halteInne(dt)) {
     if (!zustand.tot) rechne(dt);
     lasseVergehen(dt);

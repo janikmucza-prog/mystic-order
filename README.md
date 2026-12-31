@@ -50,6 +50,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   gegen den Helden wendet. Wer es freilässt, behält für immer einen Teil seiner Gabe
 - Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
   besonderer Eigenschaft und guter Beute
+- Steuerung für den Finger: antippen, liegen lassen, Fähigkeiten durch Ziehen auf ein Ziel richten, Pausentaste, auf
+  Wunsch ein Steuerkreuz am Daumen. Ein Leistungstest in der Pause misst, wie flüssig das Gerät läuft
 - Übersichtskarte über dem Spielbild, die sich beim Laufen aufdeckt und je Ort gemerkt wird
 - Beute in vier Stufen: normal, magisch, selten und einzigartig, mit 20 zufälligen Eigenschaften und 16 einzigartigen
   Stücken. Jede Stufe klingt anders, wenn sie fällt, Seltenes leuchtet als Lichtsäule

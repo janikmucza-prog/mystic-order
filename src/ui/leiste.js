@@ -1,4 +1,4 @@
-// Leiste unten: Kugeln, Erfahrung, Fähigkeitsknöpfe. Was auf den Plätzen liegt, steht in spiel/leiste.js.
+// Leiste unten: Kugeln, Erfahrung, Fähigkeitsknöpfe. Was auf den Plätzen liegt, steht in spiel/leiste.js, was der Finger darauf tut, in ui/zielen.js.
 import { zustand } from '../spiel/zustand.js';
 import { werte, noetigeErfahrung } from '../spiel/werte.js';
 import { wirktTrank } from '../spiel/trank.js';
@@ -67,12 +67,4 @@ export function belegeLeiste() {
 export function starteLeiste() {
   belegeLeiste();
   male($('[data-s="trank"] canvas'), 'trank');
-  document.querySelectorAll('.sk').forEach((b) =>
-    b.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      if (!b.dataset.s) return;
-      if (zustand.held.schlaegt) zustand.vorgemerkt = b.dataset.s;
-      else benutzeFaehigkeit(b.dataset.s);
-    }),
-  );
 }

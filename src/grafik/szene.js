@@ -17,6 +17,7 @@ import { zeichneFlamme, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
 import { zeichneStrahl } from './strahl.js';
 import { zeichneBann } from './bann.js';
+import { zeichneVisier } from './visier.js';
 import { zeichneAufstieg, zeichneSieg } from './lichtmoment.js';
 import { zeichneZonen, stehendeZonen } from './zonen.js';
 import { zeichneSpritzer } from './spritzer.js';
@@ -162,6 +163,7 @@ export function zeichne(t) {
     zeichneZonen(g, t, 'luft');
     zeichneLuft(g, sicht, t, alleLichter, thema);
     zeichneBann(g, t);
+    zeichneVisier(g, t);
     for (const f of effekte) (ZEICHNER[f.k] || zeichneEffekt)(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());

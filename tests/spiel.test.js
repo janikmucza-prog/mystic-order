@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import './arena.js';
-import { zustand } from '../src/spiel/zustand.js';
+import { zustand, neuerGegner } from '../src/spiel/zustand.js';
+import { zielIn, zielBei, schrittIn } from '../src/spiel/ziele.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { werte } from '../src/spiel/werte.js';
 import * as inventar from '../src/spiel/inventar.js';
@@ -58,4 +59,20 @@ test('Feuerring kostet Mana und hat eine Abklingzeit', () => {
 
 test('Die Wegsuche endet am Ziel', () => {
   assert.deepEqual(weg(zustand.held, 9.5, 8.5).at(-1), [9.5, 8.5]);
+});
+
+test('Zielen: getroffen wird, wer dem Punkt am nächsten steht, nicht wer dem Helden am nächsten ist', () => {
+  Object.assign(zustand.held, { x: 5, y: 9 });
+  const [nah, fern] = [neuerGegner([6.5, 9, 'skelett']), neuerGegner([9, 9, 'skelett'])];
+  zustand.gegner = [nah, fern];
+  assert.equal(zielIn(6), nah);
+  zustand.visier = zielBei({ x: 9.3, y: 8.5 }, 6);
+  assert.equal(zielIn(6), fern);
+  zustand.visier = null;
+});
+
+test('Steuerkreuz: An der Wand gleitet der Held entlang, statt hängen zu bleiben', () => {
+  Object.assign(zustand.held, { x: 2.3, y: 6 });
+  const p = schrittIn(-1, 0.6);
+  assert.ok(p && p.y > 6.3);
 });

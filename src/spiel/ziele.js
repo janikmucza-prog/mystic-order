@@ -13,9 +13,18 @@ export const sichtbar = (radius) =>
 
 export const naechsterGegner = (radius) => sichtbar(radius)[0] || null;
 
-// Das angetippte Ziel, wenn es erreichbar ist, sonst der nächste sichtbare Gegner
+const UMKREIS = 3; // Felder um den gezielten Punkt, in denen noch jemand gemeint sein kann
+
+// Wen man trifft, wenn man auf einen Punkt zielt
+export function zielBei(ort, radius) {
+  const alle = sichtbar(radius).filter((m) => abstand(m, ort) < UMKREIS);
+  return alle.sort((a, b) => abstand(a, ort) - abstand(b, ort))[0] ?? null;
+}
+
+// Das gezielte oder angetippte Ziel, wenn es erreichbar ist, sonst der nächste sichtbare Gegner
 export function zielIn(radius) {
   const alle = sichtbar(radius);
+  if (alle.includes(zustand.visier)) return zustand.visier;
   return alle.includes(zustand.ziel) ? zustand.ziel : alle[0];
 }
 
@@ -39,6 +48,20 @@ export function endpunkt(a, b, laenge) {
     p = q;
   }
   return p;
+}
+
+const SCHRITT = 0.8; // Felder, die das Steuerkreuz vorausschaut
+
+// Ein Stück in die Richtung (dx, dy). Geht es dort nicht weiter, gleitet der Held an der Wand entlang
+export function schrittIn(dx, dy) {
+  const { held } = zustand;
+  const w = Math.atan2(dy, dx);
+  for (const schief of [0, 0.5, -0.5, 1, -1]) {
+    const zu = { x: held.x + Math.cos(w + schief), y: held.y + Math.sin(w + schief) };
+    const p = endpunkt(held, zu, SCHRITT);
+    if (abstand(p, held) > 0.3) return p;
+  }
+  return null;
 }
 
 // Alle, die höchstens breite Felder neben der Strecke von a nach b stehen

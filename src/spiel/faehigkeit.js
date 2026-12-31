@@ -54,6 +54,7 @@ export function wirke(name, jetzt = Date.now()) {
   const f = FAEHIGKEITEN[name];
   if (abklingen[name] > jetzt || zustand.pause || zustand.tot || (f.schlag && zustand.held.schlaegt)) return 0;
   const ziel = f.reichweite && zielIn(f.reichweite);
+  zustand.visier = null;
   const grund = hindernis(f, ziel);
   if (grund) {
     sage(grund);
