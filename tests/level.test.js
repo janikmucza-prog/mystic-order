@@ -21,43 +21,52 @@ const masse = JSON.parse(readFileSync('bilder/figuren/masse.json', 'utf8'));
 const objektmasse = JSON.parse(readFileSync('bilder/objekte/masse.json', 'utf8'));
 starteSpiel({ klasse: 'dornenjaeger', name: 'Vael' });
 
+function pruefeOrt(id) {
+  const l = karte;
+  const [x, y] = l.start;
+  const frei = l.objekte.filter((o) => !o[3]); // die übrigen versperren ihren Platz mit Absicht
+  const orte = [
+    ...l.gegner,
+    ...l.rudel,
+    ...l.elite,
+    ...l.beute,
+    ...l.schaetze,
+    ...l.fackeln,
+    ...frei,
+    ...l.fallen,
+    ...l.dornen,
+    ...l.ausgaenge.map((a) => a.ort),
+    ...l.leute,
+  ];
+  if (l.sicher) orte.push(l.ruhe, l.portal.ort, l.portal.an);
+  for (const o of orte) assert.ok(istBoden(o[0], o[1]) && weg({ x, y }, o[0], o[1]).length, `${id}: ${o}`);
+  [...l.gegner, ...l.rudel, ...l.elite].forEach((g) => assert.ok(GEGNER[g[2]], g[2]));
+  l.beute.forEach((b) => assert.ok(GRUND[b[2]], b[2]));
+  const objekte = [...l.objekte, ...l.kulisse].map((o) => o[2]);
+  objekte.push(...l.leute.map((p) => LEUTE[p[2]].bild));
+  objekte.push(...l.ausgaenge.map((a) => a.bild || 'treppe'));
+  objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o}.webp`) && objektmasse[o], o));
+  l.umwelt.forEach((u) => assert.ok(UMWELT[u], u));
+}
+
 test('In jedem Level ist alles vom Start aus erreichbar', () => {
-  for (const [id, l] of Object.entries(LEVEL)) {
+  for (const id of Object.keys(LEVEL)) {
     ladeKarte(id);
-    const [x, y] = l.start;
-    const frei = l.objekte.filter((o) => !o[3]); // die übrigen versperren ihren Platz mit Absicht
-    const dazu = [...(l.fallen || []), ...(l.dornen || [])];
-    const orte = [
-      ...l.gegner,
-      ...(l.rudel || []),
-      ...(l.elite || []),
-      ...l.beute,
-      ...l.fackeln,
-      ...frei,
-      ...dazu,
-      ...l.ausgaenge.map((a) => a.ort),
-      ...(l.leute || []),
-    ];
-    if (l.sicher) orte.push(l.ruhe, l.portal.ort, l.portal.an);
-    for (const o of orte) assert.ok(istBoden(o[0], o[1]) && weg({ x, y }, o[0], o[1]).length, `${id}: ${o}`);
-    l.gegner.forEach((g) => assert.ok(GEGNER[g[2]], g[2]));
-    l.beute.forEach((b) => assert.ok(GRUND[b[2]], b[2]));
-    const objekte = [...l.objekte, ...(l.kulisse || [])].map((o) => o[2]);
-    objekte.push(...(l.leute || []).map((p) => LEUTE[p[2]].bild));
-    objekte.push(...l.ausgaenge.map((a) => a.bild || 'treppe'));
-    objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o}.webp`) && objektmasse[o], o));
-    (l.umwelt || []).forEach((u) => assert.ok(UMWELT[u], u));
+    pruefeOrt(id);
   }
 });
 
 test('Ausgänge führen auf freien Boden und nicht sofort weiter', () => {
-  for (const [id, l] of Object.entries(LEVEL))
-    for (const a of l.ausgaenge) {
+  for (const id of Object.keys(LEVEL)) {
+    ladeKarte(id);
+    for (const a of karte.ausgaenge) {
       ladeKarte(a.nach);
-      assert.ok(istBoden(...a.an), `${id} nach ${a.nach}`);
-      for (const b of LEVEL[a.nach].ausgaenge)
-        assert.ok(Math.hypot(b.ort[0] - a.an[0], b.ort[1] - a.an[1]) > 1, `${id} nach ${a.nach}`);
+      const an = a.an || karte.start;
+      assert.ok(istBoden(...an), `${id} nach ${a.nach}`);
+      for (const b of karte.ausgaenge)
+        assert.ok(Math.hypot(b.ort[0] - an[0], b.ort[1] - an[1]) > 1, `${id} nach ${a.nach}`);
     }
+  }
 });
 
 test('Ein Level merkt sich besiegte Gegner und liegende Beute', () => {

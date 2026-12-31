@@ -1,5 +1,5 @@
 // Schatztruhen: springen auf, wenn der Held herantritt, und bleiben danach offen.
-import { zustand, sage } from './zustand.js';
+import { zustand } from './zustand.js';
 import { besonderer, erzeuge } from './gegenstand.js';
 import { lege, legeGold } from './beute.js';
 import { karte, istBoden } from './karte.js';
@@ -29,6 +29,5 @@ export function pruefeSchaetze() {
   if (!s) return;
   s.offen = true;
   leere(s);
-  sage('Truhe geöffnet');
   melde('schatz', s);
 }

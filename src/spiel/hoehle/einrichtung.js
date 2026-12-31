@@ -37,7 +37,8 @@ export function richteEin(z, plan, platz) {
 
   // Was an der Mauer hängt, sitzt genau an der Wandlinie. An der linken Wand ist das Bild gespiegelt.
   function haenge(raum, art) {
-    const { mauer, sichtbar } = platz;
+    const { sichtbar, niedrig } = platz;
+    const mauer = (i, j) => platz.mauer(i, j) && !niedrig(i, j); // an niedrigen Mauern hinge es in der Luft
     const gerade = (i, j, a, b) => sichtbar(i + a, j + b) && mauer(i + a - b, j + b - a);
     const plaetze = platz.felderIn(raum).flatMap(([i, j]) => {
       const [oben, links] = [mauer(i, j - 1), mauer(i - 1, j)];

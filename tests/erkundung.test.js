@@ -25,7 +25,7 @@ test('Beim Laufen deckt sich nur auf, was in der Nähe und begehbar ist', () => 
 
 test('Jedes Level merkt sich seine Karte, auch im Spielstand', () => {
   zustand.erkundet = {};
-  betrete('aschegruft');
+  betrete('krustenpfad');
   erkunde();
   const feld = nummer(Math.floor(zustand.held.x), Math.floor(zustand.held.y));
   const vorher = [...gesehen()].sort((a, b) => a - b);
@@ -35,12 +35,15 @@ test('Jedes Level merkt sich seine Karte, auch im Spielstand', () => {
   assert.ok(JSON.stringify(stand.erkundet).length < 1500);
   zustand.erkundet = {};
   stelleHer(stand);
-  betrete('aschegruft');
+  betrete('krustenpfad');
   assert.ok(gesehen().has(feld));
   assert.deepEqual(
     [...gesehen()].sort((a, b) => a - b),
     vorher,
   );
+  betrete('aschegruft');
+  erkunde();
+  assert.ok(gesehen().size > 5 && !packe().erkundet.aschegruft, 'sieht beim nächsten Spiel anders aus');
   stelleHer({ fassung: 1 });
   assert.deepEqual(zustand.erkundet, {}, 'alte Spielstände ohne Karte');
 });

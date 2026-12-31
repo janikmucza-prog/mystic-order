@@ -4,6 +4,7 @@ import { ISO_B, ISO_H, iso, backe } from '../kern/leinwand.js';
 import { THEMEN } from './themen/verzeichnis.js';
 import { texturenVon } from './texturen.js';
 import { maleBoden } from './boden.js';
+import { istNiedrig } from '../spiel/grundriss.js';
 import { maleMauer } from './mauer.js';
 import { wandlinie } from './wandlinie.js';
 import { maleInseln } from './insel.js';
@@ -17,9 +18,7 @@ let welt = { id: null };
 
 const nebenBoden = (f, i, j) => [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => f[j + a]?.[i + b]));
 
-// Wände vor einem Raum bleiben niedrig, damit sie nichts verdecken
-const istNiedrig = (f, i, j) => !f[j]?.[i] && !!(f[j - 1]?.[i] || f[j]?.[i - 1] || f[j - 1]?.[i - 1]);
-const UEBER = 40; // Punkte, die eine schräge Wand über ihr Feld hinausragen darf
+const UEBER = { fels: 24, mauer: 4 }; // Punkte, die eine Wand seitlich über ihr Feld hinausragen darf
 
 // Die Bilder entstehen erst, wenn ein Wandfeld in Sicht kommt (holeWand), sonst reicht der Speicher auf dem iPad nicht
 function baueMauern(f, wie) {
@@ -32,12 +31,16 @@ function baueMauern(f, wie) {
       const niedrig = istNiedrig(f, i, j);
       const innen = !(f[j + 1]?.[i] || f[j]?.[i + 1] || niedrig);
       const [x, y] = iso(i, j);
-      const hoch = (niedrig ? 20 : wie.hoehe * 1.15) + UEBER / 2;
-      const kasten = { x: x - ISO_B / 2 - UEBER, y: y - hoch, w: ISO_B + 2 * UEBER, h: ISO_H + hoch + UEBER / 2 };
+      const gemauert = wie.gemauert(i, j);
+      const rand = UEBER[gemauert ? 'mauer' : 'fels'];
+      const hoch = (niedrig ? 18 : wie.hoehe * 1.12) + rand / 2;
       // Eine Seite ist zu sehen, wo davor Boden oder eine niedrigere Wand liegt
       const frei = (a, b) => f[b]?.[a] || niedrig || istNiedrig(f, a, b);
       const offen = { rechts: frei(i + 1, j), unten: frei(i, j + 1) };
-      const feld = { i, j, niedrig, innen, offen, gemauert: wie.gemauert(i, j) };
+      // Sonst bleibt nur die Oberseite, das Bild reicht dann nicht bis zum Boden
+      const fuss = offen.rechts || offen.unten ? 0 : wie.hoehe * 0.42;
+      const kasten = { x: x - ISO_B / 2 - rand, y: y - hoch, w: ISO_B + 2 * rand, h: ISO_H + hoch + rand / 2 - fuss };
+      const feld = { i, j, niedrig, innen, offen, gemauert };
       const male = (g) => {
         g.translate(-kasten.x, -kasten.y);
         maleMauer(g, feld, wie);
@@ -49,13 +52,18 @@ function baueMauern(f, wie) {
 
 const HOECHSTENS = 240; // so viele Wandbilder bleiben gleichzeitig im Speicher
 let fertige = [];
+let zaehler = 0;
 
 // Bild eines Wandfelds, bei Bedarf gemalt. Lange nicht gezeigte machen Platz.
 export function holeWand(w) {
+  w.zuletzt = ++zaehler;
   if (w.bild) return w.bild;
   w.bild = backe(w.w, w.h, w.male);
   fertige.push(w);
-  if (fertige.length > HOECHSTENS) vergiss(fertige.splice(0, HOECHSTENS / 4));
+  if (fertige.length > HOECHSTENS) {
+    fertige.sort((a, b) => a.zuletzt - b.zuletzt);
+    vergiss(fertige.splice(0, HOECHSTENS / 4));
+  }
   return w.bild;
 }
 const vergiss = (liste) =>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { LEVEL } from '../src/daten/level/verzeichnis.js';
 import { rechneSchlag } from '../src/spiel/schlag.js';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
-import { karte } from '../src/spiel/karte.js';
+import { karte, ladeKarte } from '../src/spiel/karte.js';
 import { betrete, offeneAusgaenge } from '../src/spiel/level.js';
 import { rechneUmwelt } from '../src/spiel/umwelt.js';
 import { wasserBei } from '../src/spiel/umwelt/gezeiten.js';
@@ -30,7 +30,10 @@ const alles = (dt) => (bewegeGegner(dt), bewegeGeschosse(dt));
 
 test('Jeder Ort ist von den Brackwiesen aus zu erreichen und führt zurück', () => {
   const da = new Set(['brackwiesen']);
-  for (const id of da) LEVEL[id].ausgaenge.forEach((a) => da.add(a.nach));
+  for (const id of da) {
+    ladeKarte(id);
+    karte.ausgaenge.forEach((a) => da.add(a.nach));
+  }
   assert.equal(da.size, Object.keys(LEVEL).length);
 });
 

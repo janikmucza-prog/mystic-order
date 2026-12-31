@@ -59,6 +59,7 @@ export function starteKlang() {
   bei('tod', () => spieleGeraeusch('tod'));
   bei('stufe', () => spieleGeraeusch('stufe'));
   bei('aufgehoben', (l) => spieleGeraeusch(l.gold ? 'gold' : 'fund'));
+  bei('schatz', () => spieleGeraeusch('schatz'));
   bei('getrunken', () => spieleGeraeusch('trank'));
   bei('portal', () => karte.sicher || spieleGeraeusch('portal'));
 }

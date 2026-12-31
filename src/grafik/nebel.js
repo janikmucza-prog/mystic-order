@@ -1,8 +1,7 @@
-// Ziehende Dunstschwaden über der Landschaft, wenn das Thema Nebel hat.
+// Ziehende Dunstschwaden über der Landschaft, wenn das Thema Nebel hat: { farbe, kraft, schwaden (Anzahl, sonst 12) }.
 import { rnd } from '../kern/mathe.js';
 import { rund } from './effekte.js';
 
-const SCHWADEN = 12;
 const bilder = {};
 const schwade = (farbe) =>
   (bilder[farbe] ||= rund([
@@ -16,7 +15,7 @@ export function zeichneNebel(g, sicht, t, nebel) {
   const [W, H] = [sicht.W + 900, sicht.H + 500];
   const um = (v, n) => ((v % n) + n) % n;
   g.globalAlpha = nebel.kraft;
-  for (let k = 0; k < SCHWADEN; k++) {
+  for (let k = 0; k < (nebel.schwaden || 12); k++) {
     const b = 500 + rnd(k, 3) * 400;
     // Hängt an der Welt, damit der Dunst beim Laufen nicht mitgezogen wird
     const x = um(rnd(k, 1) * W + sicht.cx + t * (8 + rnd(k, 4) * 10), W) - 450;

@@ -35,6 +35,10 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Zehn Kampforte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
   Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
+- Die Aschegruft wird bei jedem Spiel neu aus Teilstücken gebaut: Höhlen, Kammern, geknickte Gänge und Sackgassen
+  mit drei Schatztruhen. Ihre aufgedeckte Karte wird darum nicht gespeichert
+- Licht aus Feuerschalen, Wandfackeln, Kerzen, Laternen, Leuchtpilzen, Glutrissen und kalten Deckenrissen,
+  dazu Staub, Funken, Ascheflocken, Dunst und Glühwürmchen
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
 - Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
   besonderer Eigenschaft und guter Beute
@@ -50,7 +54,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 Als Nächstes, in dieser Reihenfolge:
 
 1. Beute und Beutel ausbauen, Inventar neu gestalten, Gürtel für Tränke
-2. Große offene Marsch mit Wegsteinen
+2. Hintergrundklang je Ort
+3. Große offene Marsch mit Wegsteinen
 
 Außerdem:
 

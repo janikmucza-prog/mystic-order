@@ -1,6 +1,7 @@
 // Siedlung, Tod, Handel, Truhe, Portal und Spielstand.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import './arena.js';
 import { zustand } from '../src/spiel/zustand.js';
 import { karte } from '../src/spiel/karte.js';
 import { starteSpiel } from '../src/spiel/start.js';
@@ -84,7 +85,7 @@ test('Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in der Si
   verletzeHeld(1e6);
   assert.ok(!zustand.tot.heim && leichenHier().length === 1);
   erwache();
-  betrete('aschegruft');
+  betrete('arena');
   zustand.angelegt.helm = erzeuge('helm');
   verletzeHeld(1e6);
   assert.ok(zustand.tot.heim && leichenHier()[0].angelegt.helm);

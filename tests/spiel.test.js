@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import './arena.js';
 import { zustand } from '../src/spiel/zustand.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { werte } from '../src/spiel/werte.js';
@@ -12,7 +13,7 @@ import { betrete } from '../src/spiel/level.js';
 import { weg } from '../src/spiel/wegsuche.js';
 
 starteSpiel();
-betrete('aschegruft');
+betrete('arena');
 
 test('Anlegen tauscht die Waffe und erhöht den Schaden', () => {
   const vorher = werte().dmg[1];

@@ -22,10 +22,6 @@ export const pfahlheim = {
   ],
   fackeln: [
     [9, 13],
-    [17, 9],
-    [6, 9],
-    [15, 20],
-    [23, 16],
     [17, 16],
   ],
   objekte: [
@@ -38,6 +34,14 @@ export const pfahlheim = {
     [9.7, 21.2, 'reuse'],
     [10.4, 22.4, 'fass'],
     [9.6, 9.7, 'laterne'],
+    [15.2, 9.5, 'lichtleine'],
+    [17.4, 10.2, 'windlicht'],
+    [6.4, 9.5, 'windlicht'],
+    [6.6, 14.4, 'haengelaterne'],
+    [9.4, 20.4, 'haengelaterne'],
+    [15.5, 20.4, 'windlicht'],
+    [23.4, 16.4, 'laterne'],
+    [20.4, 8.5, 'kerzenreihe'],
     [20.5, 16.5, 'kreuze'],
   ],
   kulisse: [
@@ -48,6 +52,11 @@ export const pfahlheim = {
     [25.5, 5, 'mast'],
     [13, 24.2, 'faehrboot'],
     [18.3, 20.5, 'wrack'],
+    [7.6, 17.2, 'treibgut'],
+    [19.2, 13.6, 'algen'],
+    [17.4, 24.6, 'algen'],
+    [8.2, 7.6, 'algen'],
+    [24.6, 21.4, 'treibgut'],
   ],
   leute: [
     [5.7, 11, 'heilerin'],

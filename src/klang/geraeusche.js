@@ -32,6 +32,14 @@ export const GERAEUSCHE = {
       toene(k, { von: von * 1.52, dauer: 0.08, laut: 0.05, spaeter: n * 0.042, anstieg: 0.001 });
     }
   },
+  // Deckel knarrt auf, dann klimpert es
+  schatz(k) {
+    for (let n = 0; n < 5; n++) rausche(k, { von: 330 + n * 60, q: 9, dauer: 0.07, laut: 0.5, spaeter: n * 0.075 });
+    rausche(k, { von: 260, nach: 90, q: 1, dauer: 0.16, laut: 0.7, spaeter: 0.42 });
+    [980, 1310, 1760].forEach((von, n) =>
+      toene(k, { welle: 'triangle', von, dauer: 0.3, laut: 0.07, spaeter: 0.5 + n * 0.09 }),
+    );
+  },
   fund(k) {
     rausche(k, { von: 1100, nach: 500, q: 2, dauer: 0.08, laut: 0.35 });
     toene(k, { welle: 'triangle', von: 1250, dauer: 0.16, laut: 0.07, spaeter: 0.03 });

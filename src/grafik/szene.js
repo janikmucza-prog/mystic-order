@@ -10,6 +10,7 @@ import { zeichneTiefe } from './tiefe.js';
 import { zeichneTeilchen } from './teilchen.js';
 import { zeichneUmwelt, umweltDinge, umweltLicht } from './umwelt/verzeichnis.js';
 import { offeneAusgaenge } from '../spiel/level.js';
+import { zeichneWasser } from './wasser.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFlamme, zeichneEffekt } from './effekte.js';
@@ -123,6 +124,7 @@ export function zeichne(t) {
   g.fillStyle = '#07060a';
   g.fillRect(0, 0, sicht.W, sicht.H);
   zeichneTiefe(g, sicht, t, welt);
+  inWelt(() => zeichneWasser(g, sicht, t, thema, lichter, karte.groesse));
   zeichneNebel(g, sicht, t, thema.wassernebel); // liegt auf dem Wasser, unter den Stegen
   inWelt(() => {
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);

@@ -38,7 +38,7 @@ test('Jedes Rudel hat 5 bis 8 Tiere auf begehbarem Boden, in jedem Kampfort auß
       });
       for (const m of alle) assert.ok(istBoden(m.x, m.y), id);
     }
-    for (const [, , art, zug, name] of l.elite) assert.ok(GEGNER[art] && ELITE[zug] && name, id);
+    for (const [, , art, zug, name] of karte.elite) assert.ok(GEGNER[art] && ELITE[zug] && name, id);
   }
 });
 

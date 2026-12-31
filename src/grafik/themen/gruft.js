@@ -13,7 +13,7 @@ export const gruft = {
   flecken: ['dunkel', 'riss'],
   dunkel: 'rgba(3,3,6,.94)',
   glut: '255,122,24',
-  nebel: { farbe: '138,146,164', kraft: 0.075 },
+  nebel: { farbe: '138,146,164', kraft: 0.095, schwaden: 7 },
   staub: true, // Staub im Schein der Lichter
   teilchen: 'asche',
 };

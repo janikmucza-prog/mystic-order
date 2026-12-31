@@ -30,3 +30,7 @@ function feld(x, y, l) {
 
 export const grundriss = (l) =>
   Array.from({ length: l.groesse }, (_, j) => Array.from({ length: l.groesse }, (_, i) => feld(i + 0.5, j + 0.5, l)));
+
+// Wände vor einem Raum bleiben niedrig, damit sie nichts verdecken
+export const istNiedrig = (felder, i, j) =>
+  !felder[j]?.[i] && !!(felder[j - 1]?.[i] || felder[j]?.[i - 1] || felder[j - 1]?.[i - 1]);

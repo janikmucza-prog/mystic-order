@@ -16,8 +16,10 @@ src/daten/koennen/   je Klasse ein Ordner, darin je Fähigkeitenbaum eine Datei 
 src/daten/gegner/    je Gegner eine Datei
 src/daten/leute.js   Bewohner der Siedlung: was sie sagen, verkaufen und tun
 src/daten/level/     je Level eine Datei: Gelände, Objekte, Gegner, Beute, Gefahren, Ausgänge
+src/daten/teilstuecke/ Bausteine der Höhlen: Räume, Dekogruppen, wer und was darin wartet
 src/spiel/           Regeln und Spielstand, ohne Bildschirm
 src/spiel/verhalten/ je Verhaltensweise der Gegner eine Datei
+src/spiel/hoehle/    baut Höhlen bei jedem Spiel neu: plan (Räume, Gänge), gelaende (graben), platzwart (freier Platz), einrichtung, bewohner
 src/spiel/umwelt/    je Gefahr eines Ortes eine Datei: Flut, Bruch, Fallen, Gewitter, Leuchtfeuer, Herzschlag
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
@@ -54,10 +56,13 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilder in `bilder/figuren/`, Maße in `masse.json` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
+| Gebaute Höhle  | Level mit `bauplan` wie `daten/level/aschegruft.js`; neuer Raum in `daten/teilstuecke/gruft.js`, neue Dekogruppe in `daten/teilstuecke/gruppen.js` |
 | Geländeform    | `spiel/grundriss.js` |
 | Gefahr         | eigene Datei in `spiel/umwelt/` und in `grafik/umwelt/`, je dort in `verzeichnis.js`; im Level unter `umwelt` nennen |
 | Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Mischböden unter `dazu` (`grafik/uebergang.js`), Wetter in `grafik/teilchen.js` |
-| Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
+| Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht, Flamme und Lichtsäule in `LEUCHTEN` in `grafik/objekte.js` |
+| Luft (Staub, Funken, Glühwürmchen) | `grafik/luft.js`; Schwebendes vor dem Bild in `grafik/teilchen.js`, Dunst in `grafik/nebel.js` |
+| Wasser, Bohlen | `grafik/wasser.js`, `grafik/bohlen.js`; im Thema einschalten |
 | Stoff (Blut, Knochen, Salz) | `daten/stoffe.js` und Trefferklang in `klang/stoffe.js`; beim Gegner unter `stoff` nennen |
 | Stimme         | `klang/stimmen.js`, beim Gegner unter `stimme` nennen |
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
@@ -90,6 +95,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gift, Fluch, Stärkung über Zeit  | `spiel/wirkung.js`   |
 | Flug und Treffer von Geschossen  | `spiel/geschosse.js` |
 | Wer gespielt wird, Startwerte    | `spiel/held.js`      |
+| Schatztruhen                     | `spiel/schatz.js`    |
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
 | Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
 | Ausholen, Treffpunkt, Schlagdauer | `spiel/schlag.js` |
@@ -109,4 +115,5 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gefahren eines Ortes             | `spiel/umwelt.js` und `spiel/umwelt/` |
 | Stärke nach Schwierigkeitsgrad   | `spiel/werte.js` (`staerkeVon`) |
 | Levelwechsel                     | `spiel/level.js`     |
+| Verlauf und Höhe der Wände       | `grafik/wandlinie.js`, gemalt in `grafik/mauer.js` |
 | Welt zu Bildschirm               | `grafik/sicht.js`    |

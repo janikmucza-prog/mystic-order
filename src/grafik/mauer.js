@@ -86,7 +86,7 @@ export function maleMauer(g, { i, j, niedrig, innen, gemauert, offen }, { hoehe,
   const unten = mitHoehe(i, j + 1, i + 1, j + 1);
   const links = mitHoehe(i, j, i, j + 1);
   const textur = gemauert ? texturen.mauer : texturen.fels || texturen.mauer;
-  const wie = { niedrig, belag: thema.schimmel && !niedrig && schimmel(i, j) };
+  const wie = { niedrig, belag: thema.schimmel && !niedrig ? schimmel(i, j) : null };
   const seite = ([a, ha], [b, hb], u) => maleSeite(g, a, b, ha, hb, textur, u, wie);
   for (const k of [0, 1]) {
     if (offen.unten) seite(unten[k], unten[k + 1], ((i * 128) % 512) + k * 64);

@@ -1,7 +1,7 @@
 // Verteilt Gegner, Schatztruhen und Beute auf die Räume einer Höhle.
 export function bevoelkere(z, plan, platz, [art, zug, name]) {
   const alles = { rudel: [], gegner: [], schaetze: [], beute: [] };
-  const mitte = (raum) => platz.suche([raum.x, raum.y], raum.r * 0.5, 0.5) || [raum.x, raum.y];
+  const mitte = (raum) => platz.suche([raum.x, raum.y], raum.r * 0.5, 0.5) || platz.naechstes(raum);
   const hinten = (raum) => {
     const p =
       platz.suche([raum.x, raum.y], raum.r * 0.8, 0.7) || platz.suche([raum.x, raum.y], raum.r, 0.4) || mitte(raum);

@@ -1,5 +1,6 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import './arena.js';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { werte } from '../src/spiel/werte.js';
@@ -34,7 +35,7 @@ const spiele = (klasse) => {
   });
   Object.assign(zustand, { ziel: null, pfad: [], stufe: 1, erfahrung: 0, held: { x: 6, y: 6, atk: 0 } });
   starteSpiel({ klasse, name: 'Vael' });
-  betrete('aschegruft');
+  betrete('arena');
 };
 const flieg = () => {
   for (let k = 0; k < 60; k++) {

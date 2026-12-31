@@ -2,6 +2,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import './arena.js';
 import { klassen, BAUMSTUFEN } from '../src/daten/klassen/verzeichnis.js';
 import { FAEHIGKEITEN } from '../src/daten/faehigkeiten.js';
 import { BONI, ZAHLEN } from '../src/daten/boni.js';
@@ -32,7 +33,7 @@ function spiele(klasse, stufe = 1) {
   zustand.bezwungen = new Set();
   starteSpiel({ klasse, name: 'Vael' });
   zustand.stufe = stufe;
-  betrete('aschegruft');
+  betrete('arena');
 }
 const laufe = (sekunden) => {
   for (let t = 0; t < sekunden; t += 0.05) {

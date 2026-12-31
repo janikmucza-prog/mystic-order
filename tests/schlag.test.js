@@ -1,6 +1,7 @@
 // Prüft den Ablauf der Schläge: Treffer in der Mitte, Stehenbleiben, Taumeln, Verfolgen, einzelne Gegnerschläge.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import './arena.js';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { betrete } from '../src/spiel/level.js';
@@ -20,7 +21,7 @@ const gegner = (x, y, art = 'skelett', hp = 1000) => {
 beforeEach(() => {
   uhr += 1e6;
   starteSpiel();
-  betrete('aschegruft');
+  betrete('arena');
   Object.assign(zustand, { tot: null, beutel: [], ziel: null, leben: werte().maxLeben });
   Object.assign(zustand.held, { x: 6, y: 6 });
 });

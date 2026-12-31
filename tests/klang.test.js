@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import './arena.js';
 import { GEGNER } from '../src/daten/gegner/verzeichnis.js';
 import { STOFFE } from '../src/daten/stoffe.js';
 import { TREFFER } from '../src/klang/stoffe.js';
@@ -32,7 +33,7 @@ test('Jedes Geschoss und jeder Zauber der Helden hat ein Geräusch', () => {
 
 test('Jeder Treffer lässt zucken und wird gemeldet, Gift nicht', () => {
   starteSpiel();
-  betrete('aschegruft');
+  betrete('arena');
   Object.assign(zustand.held, { x: 6, y: 6 });
   const m = Object.assign(neuerGegner([8, 6, 'skelett']), { hp: 1000, max: 1000, wach: true });
   zustand.gegner = [m];

@@ -1,5 +1,5 @@
 // Weiß beim Einrichten einer Höhle, wo noch Platz ist, und achtet darauf, dass jeder Winkel erreichbar bleibt.
-import { BODEN, VERSTELLT } from '../grundriss.js';
+import { BODEN, VERSTELLT, istNiedrig } from '../grundriss.js';
 import { erreichbar } from './gelaende.js';
 
 export const ABSTAND = 0.85; // Felder zwischen zwei Dingen
@@ -18,6 +18,7 @@ export function platzwart(z, { felder, gemauert }, start) {
     boden,
     frei,
     mauer: (i, j) => !!gemauert[j]?.[i] && !felder[j][i],
+    niedrig: (i, j) => istNiedrig(felder, i, j),
     belege: (x, y, r = ABSTAND) => belegt.push([x, y, r]),
 
     // Alle begehbaren Felder eines Raums
@@ -26,6 +27,13 @@ export function platzwart(z, { felder, gemauert }, start) {
       for (let j = Math.floor(y - r); j <= y + r; j++)
         for (let i = Math.floor(x - r); i <= x + r; i++) if (boden(i, j)) liste.push([i, j]);
       return liste;
+    },
+
+    // Das begehbare Feld, das der Raummitte am nächsten liegt
+    naechstes({ x, y, r }) {
+      const weit = ([i, j]) => Math.hypot(i + 0.5 - x, j + 0.5 - y);
+      const [i, j] = this.felderIn({ x, y, r: r + 2 }).reduce((a, b) => (weit(b) < weit(a) ? b : a));
+      return [i + 0.5, j + 0.5];
     },
 
     // Freier Platz im Umkreis, zuerst genau am Anker

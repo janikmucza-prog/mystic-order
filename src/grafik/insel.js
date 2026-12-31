@@ -5,6 +5,8 @@ import { STEG } from '../spiel/grundriss.js';
 import { flach, zellenVon, maleFlecken, maleSpuren } from './boden.js';
 import { maleUebergaenge } from './uebergang.js';
 import { weich as punkt } from './flecken.js';
+import { maleBohlen } from './bohlen.js';
+import { maleWasserflecken } from './wasser.js';
 
 const FEIN = 32; // Punkte je Feld in der Schablone
 
@@ -39,7 +41,8 @@ function schablone(felder, zellen, weich) {
 }
 
 // Oberfläche aller Inseln, freigestellt
-function oberflaeche(w, h, k, { felder, spuren }, thema, texturen) {
+function oberflaeche(w, h, k, karte, thema, texturen) {
+  const { felder, spuren } = karte;
   const zellen = zellenVon(felder);
   const n = felder.length * 128;
   return backe(
@@ -50,6 +53,7 @@ function oberflaeche(w, h, k, { felder, spuren }, thema, texturen) {
       flach(g);
       g.fillStyle = g.createPattern(texturen.boden, 'repeat');
       g.fillRect(0, 0, n, n);
+      if (thema.bohlen) maleBohlen(g, karte, zellen, texturen.boden);
       maleUebergaenge(g, felder, thema, texturen.dazu);
       maleFlecken(g, zellen, thema);
       maleSpuren(g, spuren);
@@ -84,6 +88,7 @@ export function maleInseln(w, h, k, karte, thema, texturen) {
     w,
     h,
     (g) => {
+      if (thema.wasser) maleWasserflecken(g, w, h, thema.wasser.flecken);
       if (thema.umland) maleUmland(g, w, karte.felder.length, thema, texturen.boden);
       for (let y = dicke; y > 0; y -= 2) g.drawImage(seite, 0, y, w, h);
       g.drawImage(oben, 0, 0, w, h);
