@@ -122,6 +122,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Sterben, Leichname, Erwachen     | `spiel/tod.js`       |
 | Speichern und Laden              | `spiel/spielstand.js`, Figurenliste in `spiel/klassenwahl.js` |
 | Preise und Ware                  | `spiel/handel.js`    |
+| Einstieg: worauf die Hand neuen Spielern zeigt | `spiel/einstieg.js`, gezeichnet von `ui/einstieg.js` |
 | Wegsteine und Reisen, Auflösen im Licht | `spiel/wegstein.js`, `spiel/uebergang.js`, gemalt in `grafik/wegstein.js`, `grafik/reiselicht.js` |
 | Weltkarte | `ui/weltkarte.js`, Lage der Orte in `daten/weltkarte.js` |
 | Höhere Schwierigkeitsgrade (Fluten) | `daten/fluten.js`, `spiel/flut.js`, Wahl in `ui/fluten.js` |

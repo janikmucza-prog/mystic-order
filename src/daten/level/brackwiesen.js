@@ -73,6 +73,7 @@ export const brackwiesen = {
     [11, 23, 'baum-3'],
   ],
   gegner: [
+    [11, 8.3, 'krustling'], // allein: der erste Kampf im Spiel
     [22.5, 9.5, 'netzfischer'],
     [25.5, 14, 'schlickkriecher'],
     [25.5, 17.5, 'netzfischer'],

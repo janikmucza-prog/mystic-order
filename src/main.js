@@ -42,6 +42,7 @@ import { starteSteuerkreuz, folgeDaumen } from './ui/steuerkreuz.js';
 import { starteMesser, missBild } from './ui/leistung.js';
 import { startePause } from './ui/pause.js';
 import { starteGefaess, aktualisiereGefaess } from './ui/gefaess.js';
+import { starteEinstieg, aktualisiereEinstieg } from './ui/einstieg.js';
 import { zeigeTitel, zeigeMoment } from './ui/titel.js';
 import { starteMenue, aktualisiereMenueknopf } from './ui/menue.js';
 import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
@@ -80,6 +81,7 @@ starteKoennen();
 starteEingabe();
 starteBeutenamen();
 starteGefaess();
+starteEinstieg();
 starteUebersicht();
 bei('geaendert', () => {
   aktualisiereLeiste();
@@ -118,6 +120,8 @@ bei('level', () => {
 halteGangbilder();
 zeigeOrt();
 zeigeTitel(karte.name);
+if (zustand.einstieg)
+  zeigeMoment('Etwas singt im Wasser', 'Niemand hier spricht darüber. Du bist gekommen, um zu fragen', '');
 sichere();
 if (zustand.tot) zeigeTod(zurKlassenwahl);
 
@@ -194,6 +198,7 @@ function bild(jetzt) {
   aktualisiereLeiste();
   aktualisiereBeutenamen();
   aktualisiereGefaess();
+  aktualisiereEinstieg(jetzt);
   zeichne(jetzt / 1000);
   hoereOrt(jetzt / 1000);
   aktualisiereUebersicht();

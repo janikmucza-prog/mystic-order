@@ -52,3 +52,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .mitkreuz #wesen,.mitkreuz #bannen{left:auto;right:16px}.mitkreuz #wesen{bottom:calc(clamp(118px,17vw,160px) + 74px)}.mitkreuz #bannen{bottom:calc(clamp(118px,17vw,160px) + 182px)}
 #messer{position:fixed;left:12px;top:58px;padding:3px 8px;background:#000a;font:13px ui-monospace,monospace;color:#bfe3a8;pointer-events:none}
 @media(max-width:700px){#messer{top:104px}#pause{min-width:44px;padding:8px 10px}}
+#hand{position:fixed;left:0;top:0;z-index:3;pointer-events:none;width:0;height:0}#hand[hidden]{display:none}
+#hand svg{position:absolute;left:-22px;top:4px;width:48px;height:60px;fill:#f2e4c0;stroke:#1a120a;stroke-width:2.5;filter:drop-shadow(0 3px 5px #000);animation:tippe 1.1s ease-in-out infinite}
+#hand i{position:absolute;left:-30px;top:-30px;width:56px;height:56px;border:3px solid #ffe09a;border-radius:50%;box-shadow:0 0 16px #ffc85a;animation:welle 1.1s ease-out infinite}
+#hand b{position:absolute;top:70px;left:-110px;width:220px;text-align:center;font-size:18px;color:#ffedb8;text-shadow:0 1px 3px #000,0 0 10px #000,0 0 16px #000}
+#hand.oben svg{top:-64px;transform-origin:50% 0;scale:1 -1}#hand.oben b{top:-94px}#hand.rechts b{left:auto;right:-50px;text-align:right}#hand.links b{left:-50px;text-align:left}
+@keyframes tippe{0%,100%{translate:5px 12px}45%{translate:0 0}}@keyframes welle{0%,35%{opacity:0;transform:scale(.3)}45%{opacity:1}100%{opacity:0;transform:scale(1.15)}}

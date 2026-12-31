@@ -59,6 +59,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   antippt
 - Wegsteine in sieben Gebieten: Einmal betreten, erwachen sie, danach reist man über die Weltkarte von Stein zu Stein.
   Tore reißen sichtbar auf und verschlingen den Helden, statt ihn sofort zu versetzen
+- Einstieg ohne Texttafeln: Eine Hand zeigt neuen Figuren im richtigen Augenblick, wohin sie tippen, vom ersten Schritt
+  über Kampf, Trank und Fund bis zum Bannen. Der erste Gegner lässt immer ein magisches Stück fallen, das passt
 - Drei Fluten als Schwierigkeitsgrade: Ebbe, Flut, Sturmflut. Der Sieg über das Herz der Lauge öffnet die nächste,
   mit stärkeren Gegnern, besserer Beute und neuen Fähigkeitspunkten
 - Reiseliste in der Pause, um jeden Ort direkt anzusehen (nur für den Entwurf)

@@ -31,6 +31,7 @@ export function anlegen(it) {
   }
   if (alt && ort) ruecke(zustand.beutel, BEUTEL, alt, ...ort);
   zustand.angelegt[platz] = it;
+  melde('angelegt', it);
   geaendert();
 }
 

@@ -7,6 +7,7 @@ import { waehleHeld, startwaffen } from './held.js';
 import { betrete } from './level.js';
 import { stelleHer } from './spielstand.js';
 import { bringeLeichenHeim } from './tod.js';
+import { beginneEinstieg } from './einstieg.js';
 import { wuerfle } from '../kern/mathe.js';
 import { SIEDLUNG } from '../daten/level/verzeichnis.js';
 
@@ -24,7 +25,10 @@ export function starteSpiel(figur, stand = null) {
   else if (stand) {
     stelleHer(stand);
     bringeLeichenHeim();
-  } else statteAus();
+  } else {
+    statteAus();
+    beginneEinstieg();
+  }
   betrete(SIEDLUNG);
   heileGanz();
 }

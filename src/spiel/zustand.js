@@ -78,6 +78,7 @@ export const zustand = {
   truhe: [],
   leichen: [], // { level, x, y, angelegt }, siehe spiel/tod.js
   tot: null, // { ort, verloren, heim }, solange der Held gefallen ist
+  einstieg: null, // { gelernt, anfang }, nur bei neuen Figuren, siehe spiel/einstieg.js
   uebergang: null, // laufende Reise durch Tor oder Wegstein, siehe spiel/uebergang.js
   wegsteine: new Set(), // wache Wegsteine als 'flut-level', siehe spiel/wegstein.js
   flut: 0, // Schwierigkeitsgrad, Platz in daten/fluten.js

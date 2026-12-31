@@ -48,6 +48,7 @@ export function packe() {
     leichen: zustand.leichen.map((l) => ({ angelegt: jePlatz(l.angelegt, packeEin) })),
     entdeckt: [...zustand.entdeckt],
     wegsteine: [...zustand.wegsteine],
+    gelernt: zustand.einstieg && [...zustand.einstieg.gelernt],
     erkundet: packeErkundung(),
     rang: { ...zustand.rang },
     koennenpunkte: zustand.koennenpunkte,
@@ -94,6 +95,7 @@ export function stelleHer(stand) {
   stelleKoennenHer(stand);
   stelleWesenHer(stand);
   zustand.entdeckt = new Set((stand.entdeckt || []).filter((id) => LEVEL[id]));
+  zustand.einstieg = stand.gelernt ? { gelernt: new Set(stand.gelernt) } : null;
   zustand.wegsteine = new Set(stand.wegsteine ?? steineAus(zustand.entdeckt));
 }
 
