@@ -9,6 +9,7 @@ import { lasseWirken } from './spiel/wirkung.js';
 import { bewegeHeld, erhole } from './spiel/bewegung.js';
 import { bewegeGegner } from './spiel/gegner.js';
 import { pruefeAusgang } from './spiel/level.js';
+import { rechneUmwelt } from './spiel/umwelt.js';
 import { karte } from './spiel/karte.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
@@ -52,6 +53,7 @@ function rechne(dt) {
   lasseWirken(dt);
   bewegeGeschosse(dt);
   bewegeGegner(dt);
+  rechneUmwelt(dt);
   erhole(dt);
   sammleEin();
   if (zustand.marke) zustand.marke.t -= dt * 1.4;

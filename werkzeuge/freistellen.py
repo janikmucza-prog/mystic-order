@@ -61,7 +61,9 @@ if __name__ == '__main__':
     os.makedirs('bilder/figuren', exist_ok=True)
     os.makedirs('bilder/objekte', exist_ok=True)
     sitzung = new_session('isnet-general-use')
-    masse = {}
+    # Einträge anderer Werkzeuge (rendere.py) bleiben stehen
+    masse = json.load(open('bilder/figuren/masse.json')) if os.path.exists('bilder/figuren/masse.json') else {}
+    objekte = json.load(open('bilder/objekte/masse.json')) if os.path.exists('bilder/objekte/masse.json') else {}
     for name, (vorn, hinten, schlag, blick, mehr, schwebt) in FIGUREN.items():
         masse[name] = {'blick': blick}
         for ansicht, nr, faktor in (('vorn', vorn, 1), ('hinten', hinten, 1), ('schlag', schlag, mehr)):
@@ -70,6 +72,9 @@ if __name__ == '__main__':
             masse[name][ansicht] = [round(b / h * faktor, 3), faktor, round(fuss / h * faktor, 3)]
     for name in OBJEKTE:
         b, h, fuss = stelle_frei(sitzung, f'{ROH}{name}-1.jpg', f'bilder/objekte/{name}.webp', 300)
-        masse[name] = {'vorn': [round(b / h, 3), 1, round(fuss / h, 3)]}
-    with open('bilder/figuren/masse.json', 'w') as f:
-        f.write('{\n' + ',\n'.join(f'  "{k}": {json.dumps(v)}' for k, v in masse.items()) + '\n}\n')
+        # Höhe in der Welt und Anteil unter dem Standpunkt sind Augenmaß und bleiben, wenn sie schon eingetragen sind
+        alt = objekte.get(name, {'hoehe': 90, 'unten': 0.2})
+        objekte[name] = {**alt, 'breite': round(b / h, 3), 'fuss': round(b / h / 2, 3)}
+    for datei, alle in (('bilder/figuren/masse.json', masse), ('bilder/objekte/masse.json', objekte)):
+        with open(datei, 'w') as f:
+            f.write('{\n' + ',\n'.join(f'  "{k}": {json.dumps(alle[k])}' for k in sorted(alle)) + '\n}\n')

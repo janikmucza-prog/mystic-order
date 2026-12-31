@@ -2,6 +2,8 @@
 import { zustand, neuerGegner } from './zustand.js';
 import { karte, ladeKarte } from './karte.js';
 import { lege } from './beute.js';
+import { staerkeVon } from './werte.js';
+import { beginneUmwelt } from './umwelt.js';
 import { erzeuge } from './gegenstand.js';
 import { melde } from '../kern/ereignisse.js';
 
@@ -12,18 +14,22 @@ export function betrete(id, ort) {
   ladeKarte(id);
   const alt = besucht.get(id);
   // Ein leergeräumtes Level ist bei der Rückkehr wieder bevölkert
-  zustand.gegner = alt?.gegner.length ? alt.gegner : karte.gegner.map(neuerGegner);
+  zustand.gegner = alt?.gegner.length ? alt.gegner : karte.gegner.map((g) => neuerGegner(g, staerkeVon(karte.grad)));
   zustand.beute = alt?.beute ?? [];
   if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
   const [x, y] = ort ?? karte.start;
-  Object.assign(zustand.held, { x, y });
+  Object.assign(zustand.held, { x, y, fest: 0, langsam: 0 });
+  beginneUmwelt();
   Object.assign(zustand, { pfad: [], ziel: null, wunsch: null, marke: null, geschosse: [], effekte: [], texte: [] });
   melde('level');
 }
 
+// Manche Ausgänge öffnen sich erst, wenn ein bestimmter Gegner besiegt ist
+export const offeneAusgaenge = () => karte.ausgaenge.filter((a) => !zustand.gegner.some((m) => m.art === a.nachSieg));
+
 // Steht der Held auf einem Ausgang, geht es weiter
 export function pruefeAusgang() {
   const { x, y } = zustand.held;
-  const a = karte.ausgaenge.find((e) => Math.hypot(e.ort[0] - x, e.ort[1] - y) < 0.6);
+  const a = offeneAusgaenge().find((e) => Math.hypot(e.ort[0] - x, e.ort[1] - y) < 0.6);
   if (a) betrete(a.nach, a.an);
 }

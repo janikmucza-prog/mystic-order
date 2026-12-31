@@ -28,7 +28,20 @@ export function weg(von, tx, ty) {
   if (!(e + '' in vorher)) return [];
   const punkte = [[tx, ty]];
   for (let p = vorher[e]; p && vorher[p]; p = vorher[p]) punkte.unshift([p[0] + 0.5, p[1] + 0.5]);
-  return punkte;
+  return glaette(von, punkte);
+}
+
+// Lässt Wegpunkte aus, die man in gerader Linie überspringen kann, sonst liefe der Held in Treppenstufen
+function glaette(von, punkte) {
+  const kurz = [];
+  let hier = von;
+  for (let k = 0; k < punkte.length; k++) {
+    const [x, y] = punkte[k + 1] ?? [];
+    if (k + 1 < punkte.length && freieSicht(hier, { x, y })) continue;
+    kurz.push(punkte[k]);
+    hier = { x: punkte[k][0], y: punkte[k][1] };
+  }
+  return kurz;
 }
 
 // Liegt zwischen a und b nur Boden?
@@ -55,7 +68,8 @@ export function fluchtpunkt(von, gegner, weite) {
 export function bewegeHeld(dt) {
   const { held, pfad } = zustand;
   held.langsam -= dt;
-  if (!pfad.length) return;
+  held.fest -= dt;
+  if (!pfad.length || held.fest > 0) return;
   const [px, py] = pfad[0];
   const dx = px - held.x;
   const dy = py - held.y;

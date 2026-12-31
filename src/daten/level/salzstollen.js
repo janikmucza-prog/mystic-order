@@ -1,7 +1,8 @@
-// Salzstollen: das Bergwerk des Konvents unter der Salzmarsch, enge Gänge zwischen Abbaukammern.
+// Salzstollen: das Bergwerk des Konvents unter der Salzmarsch, enge Gänge zwischen Abbaukammern, am Ende ein Schatz.
 export const salzstollen = {
   name: 'Salzstollen',
   thema: 'stollen',
+  grad: 3,
   groesse: 26,
   start: [4.5, 5.5],
   raeume: [
@@ -64,9 +65,8 @@ export const salzstollen = {
   beute: [
     [3.5, 12.5, 'ring', 2],
     [16.2, 2.8, 'harnisch', 1],
+    [22.5, 22.5, 'platte', 2],
+    [21.5, 22.8, 'ring', 2],
   ],
-  ausgaenge: [
-    { ort: [2.6, 2.6], nach: 'brackwiesen', an: [26.5, 16.5] },
-    { ort: [22.5, 22.5], nach: 'laugenkammer', an: [4.5, 8.5] },
-  ],
+  ausgaenge: [{ ort: [2.6, 2.6], nach: 'ertrunkenerhof', an: [6.5, 18] }],
 };

@@ -1,7 +1,7 @@
 // Setzt eine Figur an ihren Platz: Schatten, Ringe, gemaltes Bild, Name und Lebensbalken.
 import { zustand } from '../spiel/zustand.js';
 import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
-import { WELLE } from '../spiel/verhalten/boss.js';
+import { wasserBei } from '../spiel/umwelt/gezeiten.js';
 import { ISO_B, iso, oval } from '../kern/leinwand.js';
 import { rund } from './effekte.js';
 import { figurVon } from './figuren/verzeichnis.js';
@@ -13,11 +13,13 @@ const schatten = rund([
   [0.5, 'rgba(0,0,0,.5)'],
   [1, 'rgba(0,0,0,0)'],
 ]);
-const FELD = ISO_B * Math.SQRT1_2; // Radius eines Feldes auf dem Bildschirm
+export const FELD = ISO_B * Math.SQRT1_2; // Radius eines Feldes auf dem Bildschirm
+
+const GROSS = ['boss', 'herz']; // Endgegner bekommen einen breiten Lebensbalken
 
 const toenung = (o) => (o.hit > 0 ? 'treffer' : o.cold > 0 ? 'kalt' : o.gift ? 'gift' : o.fluch > 0 ? 'fluch' : '');
 
-function zeichneRing(g, x, y, farbe, r, breite = 1.8) {
+export function zeichneRing(g, x, y, farbe, r, breite = 1.8) {
   g.strokeStyle = farbe;
   g.lineWidth = breite;
   g.beginPath();
@@ -33,16 +35,24 @@ function zeichneRinge(g, o, istHeld, x, y, r) {
   if (istHeld && o.langsam > 0) zeichneRing(g, x, y, '#7d9a86', r - 4, 3);
 }
 
-// Warnung vor der Flutwelle: der Kreis füllt sich, bis sie losbricht
+// Warnung vor einem Flächenangriff: der Kreis füllt sich, bis er losbricht
 function zeichneAnsage(g, o, x, y) {
-  const r = WELLE * FELD;
+  const r = o.weite * FELD;
   oval(g, x, y, r, r / 2, 'rgba(60,170,150,.14)');
-  oval(g, x, y, r * (1 - o.ansage), (r / 2) * (1 - o.ansage), 'rgba(110,230,205,.3)');
+  const voll = Math.max(0, 1 - o.ansage);
+  oval(g, x, y, r * voll, (r / 2) * voll, 'rgba(110,230,205,.3)');
   zeichneRing(g, x, y, '#9fe8d6', r, 2.5);
 }
 
+// Druckwelle des Herzens: ein Ring, der über den Boden läuft
+function zeichneWelle(g, o, x, y) {
+  const r = o.welle * FELD;
+  zeichneRing(g, x, y, 'rgba(255,90,40,.9)', r, 7);
+  zeichneRing(g, x, y, 'rgba(255,200,150,.7)', Math.max(1, r - 12), 3);
+}
+
 function zeichneLeben(g, o, figur, x, y) {
-  const b = figur.verhalten === 'boss' ? 150 : 42;
+  const b = GROSS.includes(figur.verhalten) ? 150 : 42;
   const oben = y - figur.hoehe - 12;
   if (zustand.ziel === o || b > 42) {
     g.textAlign = 'center';
@@ -64,10 +74,14 @@ export function zeichneFigur(g, o, art, t) {
   const istHeld = art === 'held';
   const r = Math.max(20, figur.hoehe * 0.24);
   const lage = haltung(o, istHeld, figur, t);
+  if (o.welle != null) zeichneWelle(g, o, x, y);
   if (o.ansage > 0) zeichneAnsage(g, o, x, y);
   g.drawImage(schatten, x - r * 1.5, y - r * 0.7, r * 3, r * 1.4);
   zeichneRinge(g, o, istHeld, x, y, r);
-  zeichneGemalt(g, figur.bild, figur.hoehe, { ...lage, toenung: toenung(o) }, x + lage.vor[0], y + lage.vor[1]);
+  const tauche = figur.gang === 'schweben' ? 0 : wasserBei(zustand.umwelt.gezeiten, o.x, o.y) * 16;
+  const bild = { ...lage, toenung: toenung(o), ton: figur.ton || '', tauche };
+  zeichneGemalt(g, figur.bild, figur.hoehe, bild, x + lage.vor[0], y + lage.vor[1]);
+  if (tauche > 3) zeichneRing(g, x, y + 2, 'rgba(190,225,215,.5)', r * (0.7 + ((t * 0.6 + o.x) % 1) * 0.5), 1.2);
   if (!istHeld) zeichneLeben(g, o, figur, x, y);
 }
 

@@ -13,3 +13,4 @@ h3{margin:10px 0 8px;font-variant:small-caps;letter-spacing:.12em;color:#c9b27a}
 
 .doll:not([style='']) .slot{background-color:#0007}
 #panel{background:linear-gradient(#0003,#000b),url(../bilder/texturen/mauer-halle.webp) 0 0/256px}
+.reise{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1056px;margin:12px auto}.reise h3{flex:1 0 100%;margin:0}.reise .act{min-height:44px}.reise .act:disabled{opacity:.45}

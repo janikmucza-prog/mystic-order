@@ -2,6 +2,7 @@
 export const aschegruft = {
   name: 'Aschegruft',
   thema: 'gruft',
+  grad: 2,
   groesse: 22,
   start: [6, 6],
   raeume: [
@@ -57,5 +58,5 @@ export const aschegruft = {
     [4.5, 18.5, 'amulett', 1],
     [7.5, 4.5, 'helm', 1],
   ],
-  ausgaenge: [{ ort: [2.7, 8.7], nach: 'brackwiesen', an: [5.5, 19.5] }],
+  ausgaenge: [{ ort: [2.7, 8.7], nach: 'brackwiesen', an: [9, 26.5] }],
 };

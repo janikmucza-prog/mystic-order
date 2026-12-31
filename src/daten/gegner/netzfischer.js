@@ -9,4 +9,6 @@ export const netzfischer = {
   goldChance: 0.6,
   hoehe: 124,
   gang: 'beine',
+  wurf: 'netz',
+  bremst: 1.2,
 };

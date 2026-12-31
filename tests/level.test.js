@@ -13,20 +13,27 @@ import { bewegeGeschosse } from '../src/spiel/geschosse.js';
 import { weg } from '../src/spiel/bewegung.js';
 import { wirke } from '../src/spiel/kampf.js';
 import { VERHALTEN } from '../src/spiel/verhalten/verzeichnis.js';
+import { UMWELT } from '../src/spiel/umwelt/verzeichnis.js';
 import { klassen } from '../src/daten/klassen/verzeichnis.js';
 
 const masse = JSON.parse(readFileSync('bilder/figuren/masse.json', 'utf8'));
+const objektmasse = JSON.parse(readFileSync('bilder/objekte/masse.json', 'utf8'));
 starteSpiel({ klasse: 'dornenjaeger', name: 'Vael' });
 
 test('In jedem Level ist alles vom Start aus erreichbar', () => {
   for (const [id, l] of Object.entries(LEVEL)) {
     ladeKarte(id);
     const [x, y] = l.start;
-    const orte = [...l.gegner, ...l.beute, ...l.fackeln, ...l.objekte, ...l.ausgaenge.map((a) => a.ort)];
+    const frei = l.objekte.filter((o) => !o[3]); // die übrigen versperren ihren Platz mit Absicht
+    const dazu = [...(l.fallen || []), ...(l.dornen || [])];
+    const orte = [...l.gegner, ...l.beute, ...l.fackeln, ...frei, ...dazu, ...l.ausgaenge.map((a) => a.ort)];
     for (const o of orte) assert.ok(istBoden(o[0], o[1]) && weg({ x, y }, o[0], o[1]).length, `${id}: ${o}`);
     l.gegner.forEach((g) => assert.ok(GEGNER[g[2]], g[2]));
     l.beute.forEach((b) => assert.ok(GRUND[b[2]], b[2]));
-    l.objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o[2]}.webp`), o[2]));
+    const objekte = [...l.objekte, ...(l.kulisse || [])].map((o) => o[2]);
+    objekte.push(...l.ausgaenge.map((a) => a.bild || 'treppe'));
+    objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o}.webp`) && objektmasse[o], o));
+    (l.umwelt || []).forEach((u) => assert.ok(UMWELT[u], u));
   }
 });
 
@@ -45,10 +52,10 @@ test('Ein Level merkt sich besiegte Gegner und liegende Beute', () => {
   const vorher = zustand.gegner.length;
   zustand.gegner.pop();
   const beute = zustand.beute.length;
-  Object.assign(zustand.held, { x: 26.5, y: 14.5 });
+  Object.assign(zustand.held, { x: 29.6, y: 25.2 });
   pruefeAusgang();
-  assert.equal(karte.id, 'salzstollen');
-  Object.assign(zustand.held, { x: 2.6, y: 2.6 });
+  assert.equal(karte.id, 'krustenpfad');
+  Object.assign(zustand.held, { x: 4.6, y: 5.2 });
   pruefeAusgang();
   assert.equal(karte.id, 'brackwiesen');
   assert.equal(zustand.gegner.length, vorher - 1);
@@ -60,15 +67,15 @@ test('Jeder Gegner und jeder Held hat Bilder, Maße und ein Verhalten', () => {
   for (const n of namen)
     for (const a of ['vorn', 'hinten', 'schlag']) {
       assert.ok(existsSync(`bilder/figuren/${n}-${a}.webp`), `${n}-${a}`);
-      assert.equal(masse[n][a].length, 3);
+      assert.ok(masse[n][a].length >= 3);
     }
   Object.values(GEGNER).forEach((g) => assert.ok(VERHALTEN[g.verhalten] && g.hoehe && g.gang));
 });
 
 const szene = (art, x) => {
   betrete('laugenkammer');
-  Object.assign(zustand.held, { x: 8.5, y: 8.5, langsam: 0 });
-  const m = neuerGegner([8.5 + x, 8.5, art]);
+  Object.assign(zustand.held, { x: 12.5, y: 12, langsam: 0 });
+  const m = neuerGegner([12.5 + x, 12, art]);
   zustand.gegner = [m];
   zustand.leben = 50;
   return m;
@@ -85,23 +92,23 @@ test('Netzfischer hält Abstand, trifft aus der Ferne und bremst', () => {
   const m = szene('netzfischer', 1.5);
   let gebremst = false;
   laufe(4, () => (gebremst ||= zustand.held.langsam > 0));
-  assert.ok(m.x > 10.2);
+  assert.ok(m.x > 14.2);
   assert.ok(gebremst && zustand.leben < 50);
 });
 
 test('Schlickkriecher ist erst anvisierbar, wenn er auftaucht', () => {
   const m = szene('schlickkriecher', 3.5);
   laufe(1);
-  assert.equal(m.x, 12);
+  assert.equal(m.x, 16);
   assert.equal(wirke('doppelbolzen', 5e9), 0);
-  zustand.held.x = 10.5;
+  zustand.held.x = 14.5;
   laufe(0.2);
   assert.ok(m.aufgetaucht && wirke('doppelbolzen', 6e9) > 0);
 });
 
 test('Siegelbinder heilt und ruft, aber nicht endlos', () => {
   szene('siegelbinder', 4);
-  const v = neuerGegner([12, 9, 'salzbrecher']);
+  const v = neuerGegner([16, 12.5, 'salzbrecher']);
   v.hp = 10;
   v.fest = 1e9;
   zustand.gegner.push(v);
@@ -115,7 +122,7 @@ test('Mutter Lauge warnt vor der Welle, wer weggeht bleibt unverletzt', () => {
   m.takt = 0;
   laufe(0.1);
   assert.ok(m.ansage > 0.8);
-  zustand.held.x = 4;
+  zustand.held.x = 8;
   laufe(1.1);
   assert.equal(zustand.leben, 50);
 });

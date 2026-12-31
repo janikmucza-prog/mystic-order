@@ -3,7 +3,7 @@ import { nahkampf } from './nahkampf.js';
 
 const PAUSE = 5;
 const ANSAGE = 1; // Sekunden Warnung vor der Welle
-export const WELLE = 3; // Reichweite in Feldern
+const WELLE = 3; // Reichweite in Feldern
 
 export function boss(m, art, k) {
   if (m.hp < m.max / 2 && !m.gerufenHat) {
@@ -20,6 +20,6 @@ export function boss(m, art, k) {
     return;
   }
   m.takt -= k.dt;
-  if (m.takt <= 0 && k.abstand < WELLE) m.ansage = ANSAGE;
+  if (m.takt <= 0 && k.abstand < WELLE) Object.assign(m, { ansage: ANSAGE, weite: WELLE });
   else nahkampf(m, art, k);
 }

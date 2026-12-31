@@ -4,6 +4,7 @@ import { werte, noetigeErfahrung } from '../spiel/werte.js';
 import { leiste, klassenname } from '../spiel/held.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
+import { reise } from './reise.js';
 import { el, knopf, fach, beschreibung, titel } from './bausteine.js';
 
 const tafel = document.getElementById('panel');
@@ -123,7 +124,7 @@ export function zeigeMenue() {
   kopf.append(knopf('Schließen', 'act', schliesse));
   const spalten = el('div', 'cols');
   spalten.append(charakter(), beutel());
-  tafel.append(kopf, spalten);
+  tafel.append(kopf, spalten, reise(schliesse));
 }
 
 export function starteMenue() {

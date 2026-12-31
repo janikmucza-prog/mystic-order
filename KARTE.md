@@ -13,15 +13,18 @@ src/kern/            Werkzeuge ohne Spielwissen: Rechnen, Ereignisse, Zeichenhil
 src/daten/           reine Werte: Gegenstände, Fähigkeiten
 src/daten/klassen/   je Klasse eine Datei: Werte, Fertigkeitsbäume, Startfähigkeiten, Größe und Gang
 src/daten/gegner/    je Gegner eine Datei
-src/daten/level/     je Level eine Datei: Räume, Objekte, Gegner, Beute, Ausgänge
+src/daten/level/     je Level eine Datei: Gelände, Objekte, Gegner, Beute, Gefahren, Ausgänge
 src/spiel/           Regeln und Spielstand, ohne Bildschirm
 src/spiel/verhalten/ je Verhaltensweise der Gegner eine Datei
+src/spiel/umwelt/    je Gefahr eines Ortes eine Datei: Flut, Bruch, Fallen, Gewitter, Leuchtfeuer, Herzschlag
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
+src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang
 src/ui/              Leiste, Menü, Eingabe, Symbole
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
+werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, gerendert mit rendere.py
 ```
 
 ## Wer darf wen kennen
@@ -45,8 +48,10 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilder in `bilder/figuren/`, Maße in `masse.json` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
-| Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js` |
-| Objekt         | Bild in `bilder/objekte/`, Größe in `grafik/objekte.js` |
+| Geländeform    | `spiel/grundriss.js` |
+| Gefahr         | eigene Datei in `spiel/umwelt/` und in `grafik/umwelt/`, je dort in `verzeichnis.js`; im Level unter `umwelt` nennen |
+| Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Wetter in `grafik/teilchen.js` |
+| Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
 | Gangart        | `grafik/figuren/gang.js` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
 | Fähigkeit      | `leiste` der Klasse in `daten/klassen/`, Zeichen in `ui/klassensymbole.js`; neue Wirkung im Anschluss in `spiel/kampf.js` |
@@ -66,6 +71,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
 | Wegsuche und Bewegung des Helden | `spiel/bewegung.js`  |
 | Bewegung und Angriffe der Gegner | `spiel/gegner.js`    |
-| Wo Boden ist                     | `spiel/karte.js`     |
+| Wo Boden ist                     | `spiel/karte.js`, Formen in `spiel/grundriss.js` |
+| Gefahren eines Ortes             | `spiel/umwelt.js` und `spiel/umwelt/` |
+| Stärke nach Schwierigkeitsgrad   | `spiel/werte.js` (`staerkeVon`) |
 | Levelwechsel                     | `spiel/level.js`     |
 | Welt zu Bildschirm               | `grafik/sicht.js`    |

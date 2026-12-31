@@ -22,7 +22,7 @@ export function schade(m, menge) {
   if (!m.gerufen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
   zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
-  gibErfahrung(GEGNER[m.art].erfahrung);
+  gibErfahrung(Math.round(GEGNER[m.art].erfahrung * m.kraft));
   melde('geaendert');
 }
 
@@ -55,12 +55,12 @@ function zielIn(radius) {
   return alle.includes(zustand.ziel) ? zustand.ziel : alle[0];
 }
 
+// Abstand des Helden zum Körper eines Gegners: große Gegner erreicht man schon an ihrem Rand
+const koerperabstand = (m) => abstand(m, zustand.held) - ((GEGNER[m.art].nah || 1) - 1);
+
 // Steht das angetippte Ziel so, dass der Grundangriff trifft?
 export const kannAngreifen = (f) =>
-  !!zustand.ziel &&
-  (f.reichweite
-    ? sichtbar(f.reichweite).includes(zustand.ziel)
-    : abstand(zustand.ziel, zustand.held) < (GEGNER[zustand.ziel.art].nah || 1) + 0.2);
+  !!zustand.ziel && (f.reichweite ? sichtbar(f.reichweite).includes(zustand.ziel) : koerperabstand(zustand.ziel) < 1.2);
 
 // Der Anschluss k, mit dem Fähigkeiten in daten/ auf das Spiel wirken
 function anschluss(ziel) {
@@ -72,7 +72,7 @@ function anschluss(ziel) {
     ziel,
     waffe: () => wuerfle(...w.dmg),
     zauber: (anteil) => wuerfle(...w.zauber) * anteil,
-    naheGegner: (r) => zustand.gegner.filter((m) => abstand(m, held) < r),
+    naheGegner: (r) => zustand.gegner.filter((m) => koerperabstand(m) < r),
     naechste: (anzahl, r) => sichtbar(r).slice(0, anzahl),
     umZiel: (r) => zustand.gegner.filter((m) => abstand(m, ziel) < r),
     schaden: schade,

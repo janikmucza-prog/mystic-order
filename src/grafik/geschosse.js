@@ -8,6 +8,8 @@ const FARBE = {
   dampf: '235,225,205',
   funke: '165,150,255',
   schwarm: '190,160,60',
+  lauge: '90,230,190',
+  blut: '220,40,30',
   larve: '205,200,150',
 };
 const FORM = {

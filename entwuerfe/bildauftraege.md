@@ -83,13 +83,19 @@ Format 512×512.
 | `boden-marsch.png` | salt marsh ground, dark wet mud, cracked white salt crust, sparse dull grey green grass tufts |
 | `mauer-marsch.png` | palisade wall of old weathered vertical wooden posts, salt stains, moss |
 
+## Aus Blender statt aus der Bild-KI
+
+Die Objekte und Wesen aus `werkzeuge/modelle/verzeichnis.py` sind Modelle, keine Bildaufträge:
+`python werkzeuge/rendere.py <name>` (braucht das Paket `bpy`) schreibt Bild und Maße.
+`python werkzeuge/male-boden.py <name>` rechnet die Böden Kruste, Strand, Wald, Leib und die Sole.
+
 ## Einbau
 
 1. `werkzeuge/erzeuge-bilder.js` malt das Vorderbild. Das beste wird auf höchstens 500 Punkte verkleinert unter
    `entwuerfe/bilder/vorlage/<name>.png` abgelegt.
 2. Mit `--ansichten` entstehen daraus Rücken und Angriff derselben Figur.
 3. `werkzeuge/freistellen.py` schneidet Figuren und Objekte aus und schreibt `bilder/figuren/`, `bilder/objekte/` und
-   `bilder/figuren/masse.json` (Blickrichtung, Größen, Fußpunkt).
+   die `masse.json` daneben (Blickrichtung, Größen, Fußpunkt).
 4. `werkzeuge/kachele.py` macht Boden und Mauern nahtlos (`bilder/texturen/`).
 
 Links und rechts sind gespiegelt, das Gehen entsteht in `src/grafik/figuren/gemalt.js` und `gang.js` aus dem stehenden Bild.

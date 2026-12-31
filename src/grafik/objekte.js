@@ -1,22 +1,36 @@
-// Gemalte Gegenstände der Landschaft. Neues Objekt: Bild nach bilder/objekte/, hier Größe und Standpunkt eintragen.
+// Gegenstände der Landschaft. Neues Objekt: Modell oder Bild nach bilder/objekte/, Maße in masse.json, Licht hier.
 import { bild } from './bilder.js';
+import { masse } from './masse.js';
 
-// hoehe in Bildpunkten der Welt, unten: Anteil der Höhe, der vor dem Standpunkt liegt
-export const OBJEKTE = {
-  fass: { hoehe: 56, unten: 0.18 },
-  saeule: { hoehe: 124, unten: 0.17 },
-  salzhaufen: { hoehe: 88, unten: 0.17 },
-  reuse: { hoehe: 92, unten: 0.25 },
-  wrack: { hoehe: 88, unten: 0.4 },
-  siegelstein: { hoehe: 100, unten: 0.1 },
-  treppe: { hoehe: 92, unten: 0.42 },
-  fackel: { hoehe: 60, unten: 0.07 },
+// Objekte, die leuchten: Farbe, Radius, Höhe der Flamme über dem Boden (Bildpunkte der Welt)
+export const LEUCHTEN = {
+  fackel: { farbe: '255,140,50', r: 170, hoch: 50 },
+  laterne: { farbe: '110,235,130', r: 150, hoch: 84, seite: 32 },
+  kerzen: { farbe: '255,170,80', r: 130, hoch: 30 },
+  altar: { farbe: '255,170,80', r: 140, hoch: 70 },
+  leuchtfeuer: { farbe: '255,225,160', r: 260, hoch: 105 },
+  knolle: { farbe: '255,70,25', r: 125, hoch: 20 },
+  pfahlhaus: { farbe: '255,150,60', r: 120, hoch: 80 },
 };
 
-export function zeichneObjekt(g, art, x, y) {
+// wie: { spiegel, gross } für abwechslungsreiche Ränder, deckung 0 bis 1
+export function zeichneObjekt(g, art, x, y, wie = {}) {
   const b = bild(`objekte/${art}`);
   if (!b) return;
-  const { hoehe, unten } = OBJEKTE[art];
-  const breite = (hoehe * b.width) / b.height;
-  g.drawImage(b, x - breite / 2, y - hoehe * (1 - unten), breite, hoehe);
+  const m = masse.objekte[art];
+  const h = m.hoehe * (wie.gross || 1);
+  g.save();
+  g.translate(x, y);
+  if (wie.spiegel) g.scale(-1, 1);
+  if (wie.deckung != null) g.globalAlpha = wie.deckung;
+  g.drawImage(b, -m.fuss * h, -h * (1 - m.unten), m.breite * h, h);
+  g.restore();
+}
+
+// Verdeckt ein hohes Objekt an (x, y) die Figur an (fx, fy)?
+export function verdeckt(art, x, y, fx, fy, gross = 1) {
+  const m = masse.objekte[art];
+  const h = m.hoehe * gross;
+  if (h < 80 || y <= fy) return false;
+  return Math.abs(fx - x) < Math.max(30, m.breite * h * 0.45) && fy - 60 > y - h && fy - 40 < y;
 }

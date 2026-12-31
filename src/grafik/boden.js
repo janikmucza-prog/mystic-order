@@ -1,4 +1,4 @@
-// Malt den Boden eines Levels auf die flache Karte: Textur, Schatten am Mauerfuß, Spuren.
+// Malt den Boden eines Levels zwischen Mauern: Textur, Schatten am Mauerfuß, Spuren.
 import { ISO_B, ISO_H } from '../kern/leinwand.js';
 import { FLECKEN } from './flecken.js';
 
@@ -22,16 +22,24 @@ function maleKanten(g, felder, i, j) {
   }
 }
 
+// Ab hier zählt die flache Karte, ein Feld ist 128 Punkte groß
+export const flach = (g) => g.transform(ISO_B / 2 / 128, ISO_H / 2 / 128, -ISO_B / 2 / 128, ISO_H / 2 / 128, 0, 0);
+export const zellenVon = (felder) => felder.flatMap((zeile, j) => zeile.flatMap((f, i) => (f ? [[i, j]] : [])));
+
+export function maleFlecken(g, zellen, thema) {
+  for (const name of thema.flecken) zellen.forEach(([i, j]) => FLECKEN[name](g, i * 128, j * 128, i, j));
+}
+
 export function maleBoden(g, felder, thema, textur) {
-  const zellen = felder.flatMap((zeile, j) => zeile.flatMap((f, i) => (f ? [[i, j]] : [])));
+  const zellen = zellenVon(felder);
   g.save();
-  g.transform(ISO_B / 2 / 128, ISO_H / 2 / 128, -ISO_B / 2 / 128, ISO_H / 2 / 128, 0, 0);
+  flach(g);
   g.beginPath();
   zellen.forEach(([i, j]) => g.rect(i * 128 - 1, j * 128 - 1, 130, 130));
   g.fillStyle = g.createPattern(textur, 'repeat');
   g.fill();
   g.clip();
   zellen.forEach(([i, j]) => maleKanten(g, felder, i, j));
-  for (const name of thema.flecken) zellen.forEach(([i, j]) => FLECKEN[name](g, i * 128, j * 128, i, j));
+  maleFlecken(g, zellen, thema);
   g.restore();
 }

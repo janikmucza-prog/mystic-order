@@ -1,12 +1,13 @@
 // Der gesamte veränderliche Spielstand. Es gibt ihn genau einmal.
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 
-export const neuerGegner = ([x, y, art]) => ({
+export const neuerGegner = ([x, y, art], kraft = 1) => ({
   x,
   y,
   art,
-  hp: GEGNER[art].leben,
-  max: GEGNER[art].leben,
+  kraft, // vervielfacht Leben, Schaden und Erfahrung, siehe staerkeVon in werte.js
+  hp: Math.round(GEGNER[art].leben * kraft),
+  max: Math.round(GEGNER[art].leben * kraft),
   hit: 0,
   cold: 0, // Sekunden gebremst
   fest: 0, // Sekunden Stillstand
@@ -21,12 +22,13 @@ export const zustand = {
   klasse: null, // null: der Ritter
   name: 'Held',
   hardcore: false,
-  held: { x: 0, y: 0, atk: 0, langsam: 0 },
+  held: { x: 0, y: 0, atk: 0, langsam: 0, fest: 0 },
   gegner: [],
   beute: [],
   geschosse: [],
   effekte: [],
   texte: [],
+  umwelt: {}, // Stand der Gefahren des Ortes, siehe spiel/umwelt/
   pfad: [],
   ziel: null, // angegriffener Gegner
   wunsch: null, // angetippte Beute

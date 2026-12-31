@@ -1,5 +1,6 @@
 // Zeichnet eine gemalte Figur: Ansicht, Spiegelung, Tönung und Beinbewegung. Gleicher Anschluss für Helden und Gegner.
 import { bild } from '../bilder.js';
+import { masse } from '../masse.js';
 import { backe } from '../../kern/leinwand.js';
 
 export const ANSICHTEN = ['vorn', 'hinten', 'schlag'];
@@ -12,18 +13,14 @@ const TOENUNG = {
   fluch: 'rgba(130,60,190,.42)',
 };
 
-let masse = {}; // Figur -> { blick, Ansicht: [Breite, Höhe, Fußmitte] in Körperhöhen }
-export async function ladeMasse() {
-  masse = await (await fetch('bilder/figuren/masse.json')).json();
-}
-export const blickseite = (name) => masse[name]?.blick ?? 1;
+export const blickseite = (name) => masse.figuren[name]?.blick ?? 1;
 
 const getoente = new Map();
-function hole(name, ansicht, toenung) {
+function hole(name, ansicht, toenung, ton) {
   const pfad = `figuren/${name}-${ansicht}`;
   const b = bild(pfad);
-  if (!b || !toenung) return b;
-  const key = pfad + toenung;
+  if (!b || (!toenung && !ton)) return b;
+  const key = pfad + toenung + ton;
   if (!getoente.has(key))
     getoente.set(
       key,
@@ -32,6 +29,14 @@ function hole(name, ansicht, toenung) {
         b.height,
         (g) => {
           g.drawImage(b, 0, 0);
+          if (ton) {
+            g.globalCompositeOperation = 'multiply';
+            g.fillStyle = ton;
+            g.fillRect(0, 0, b.width, b.height);
+            g.globalCompositeOperation = 'destination-in';
+            g.drawImage(b, 0, 0);
+          }
+          if (!toenung) return;
           g.globalCompositeOperation = 'source-atop';
           g.fillStyle = TOENUNG[toenung];
           g.fillRect(0, 0, b.width, b.height);
@@ -56,13 +61,20 @@ function zeichneBeine(g, b, x, y, w, h, fuss, schritt) {
   }
 }
 
-// lage: { ansicht, gespiegelt, toenung, hub, neigung, schritt, atem }
+// lage: { ansicht, gespiegelt, toenung, ton, hub, neigung, schritt, atem, tauche (Bildpunkte unter Wasser) }
 export function zeichneGemalt(g, name, hoehe, lage, x, y) {
-  const b = hole(name, lage.ansicht, lage.toenung);
-  if (!b || !masse[name]) return;
-  const [breite, hoch, fuss] = masse[name][lage.ansicht].map((v) => v * hoehe);
+  const b = hole(name, lage.ansicht, lage.toenung, lage.ton);
+  const m = masse.figuren[name]?.[lage.ansicht];
+  if (!b || !m) return;
+  const [breite, hoch, fuss] = m.map((v) => v * hoehe);
+  const unten = (m[3] ?? 0.04) * hoehe; // so weit reicht das Bild unter den Standpunkt
   g.save();
-  g.translate(x, y + hoehe * 0.04 - lage.hub);
+  if (lage.tauche) {
+    g.beginPath();
+    g.rect(x - 200, y - 400, 400, 400 + unten);
+    g.clip();
+  }
+  g.translate(x, y + unten - lage.hub + (lage.tauche || 0));
   g.scale(lage.gespiegelt ? -1 : 1, lage.atem);
   g.rotate(lage.neigung);
   if (lage.schritt) zeichneBeine(g, b, -fuss, -hoch, breite, hoch, fuss, lage.schritt);

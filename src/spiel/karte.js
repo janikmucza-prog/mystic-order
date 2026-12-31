@@ -1,14 +1,15 @@
-// Das betretene Level als Kachelkarte. Einzige Stelle, die weiß, wo Boden ist.
+// Das betretene Level als Kachelkarte. Einzige Stelle, die weiß, wo man gehen kann.
 import { LEVEL } from '../daten/level/verzeichnis.js';
+import { grundriss, BODEN, STEG } from './grundriss.js';
 
 export const karte = { id: null, felder: [] }; // dazu alle Felder des Levels aus daten/level/
 
+// Reste des vorigen Levels verschwinden, damit weggelassene Felder wirklich leer sind
+const LEERES_LEVEL = { grad: 1, fackeln: [], kulisse: [], senken: [], fallen: [], dornen: [], umwelt: [], mitte: null };
+
 export function ladeKarte(id) {
-  const l = LEVEL[id];
-  const felder = Array.from({ length: l.groesse }, () => Array(l.groesse).fill(0));
-  for (const [x, y, b, h] of l.raeume) for (let j = y; j < y + h; j++) felder[j].fill(1, x, x + b);
-  for (const [x, y] of l.bloecke) felder[y][x] = 0;
-  Object.assign(karte, l, { id, felder });
+  Object.assign(karte, LEERES_LEVEL, LEVEL[id], { id, felder: grundriss(LEVEL[id]) });
 }
 
-export const istBoden = (x, y) => karte.felder[Math.floor(y)]?.[Math.floor(x)] === 1;
+export const feldBei = (x, y) => karte.felder[Math.floor(y)]?.[Math.floor(x)];
+export const istBoden = (x, y) => feldBei(x, y) === BODEN || feldBei(x, y) === STEG;

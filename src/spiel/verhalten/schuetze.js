@@ -1,4 +1,4 @@
-// Schütze: hält Abstand und wirft bei freier Sicht bremsende Netze.
+// Schütze: hält Abstand und schießt bei freier Sicht. wurf nennt das Geschoss, bremst die Sekunden, die es verlangsamt.
 const PAUSE = 2.2;
 
 export function schuetze(m, art, k) {
@@ -9,5 +9,5 @@ export function schuetze(m, art, k) {
   if (m.takt > 0 || !frei || m.cold > 0) return;
   m.takt = PAUSE;
   m.atk = 0.4;
-  k.wirf('netz', art.schaden, (held) => (held.langsam = 1.2));
+  k.wirf(art.wurf, art.schaden, art.bremst && ((held) => (held.langsam = art.bremst)));
 }

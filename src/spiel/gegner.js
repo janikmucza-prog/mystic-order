@@ -29,9 +29,14 @@ function anschluss(m, art, dt) {
     verbuendete: (r) => zustand.gegner.filter((o) => o !== m && abstand(o, m) < r),
     rufe(name) {
       const [x, y] = [m.x + Math.random() - 0.5, m.y + Math.random() - 0.5];
-      if (istBoden(x, y)) zustand.gegner.push(Object.assign(neuerGegner([x, y, name]), { wach: true, gerufen: true }));
+      if (istBoden(x, y))
+        zustand.gegner.push(Object.assign(neuerGegner([x, y, name], m.kraft), { wach: true, gerufen: true }));
     },
     effekt: (k) => zustand.effekte.push({ k, x: m.x, y: m.y, t: 0 }),
+    vergehe() {
+      zustand.gegner = zustand.gegner.filter((o) => o !== m);
+      if (zustand.ziel === m) zustand.ziel = null;
+    },
     held,
   };
 }
@@ -42,8 +47,8 @@ export function bewegeGegner(dt) {
     m.cold -= dt;
     m.atk -= dt;
     if (m.fest > 0) continue;
-    const art = GEGNER[m.art];
+    const art = { ...GEGNER[m.art], schaden: GEGNER[m.art].schaden * m.kraft };
     const k = anschluss(m, art, dt);
-    if (k.abstand < (m.wach ? 9 : art.sinne || 4.5)) VERHALTEN[art.verhalten](m, art, k);
+    if (k.abstand < Math.max(m.wach ? 9 : 0, art.sinne || 4.5)) VERHALTEN[art.verhalten](m, art, k);
   }
 }

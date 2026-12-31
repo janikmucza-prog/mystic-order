@@ -1,8 +1,18 @@
 // Anmeldung der Levelthemen. Neues Thema: eigene Datei schreiben, hier eintragen, im Level unter thema nennen.
-// Felder: boden, mauer (Bilder in bilder/texturen/), mauerhoehe, flecken (grafik/flecken.js), dunkel (Farbe der Dunkelheit),
-//   glut (Fackelschein 'r,g,b'), nebel { farbe, kraft } (darf fehlen)
+// Gelände: entweder mauer (Bild) und mauerhoehe, oder insel { weich (runde Ränder), dicke, rand (Farbe der Seite) }.
+//   tiefe { textur, ton, tempo }: was unter Inseln liegt. umland (0 bis 1): dunkler Boden auch neben den Wegen.
+//   saum { hinten, vorn (Objekte am Rand), dichte, weit }. steg: Farbe über Stegen.
+// Stimmung: boden (Bild in bilder/texturen/), flecken (grafik/flecken.js), dunkel (Farbe der Dunkelheit), heldlicht (Radius),
+//   glut (Fackelschein 'r,g,b'), nebel { farbe, kraft }, teilchen (grafik/teilchen.js)
 import { marsch } from './marsch.js';
-import { stollen } from './stollen.js';
 import { gruft } from './gruft.js';
+import { kruste } from './kruste.js';
+import { hof } from './hof.js';
+import { stollen } from './stollen.js';
+import { wald } from './wald.js';
+import { strand } from './strand.js';
+import { turm } from './turm.js';
+import { lauge } from './lauge.js';
+import { leib } from './leib.js';
 
-export const THEMEN = { marsch, stollen, gruft };
+export const THEMEN = { marsch, gruft, kruste, hof, stollen, wald, strand, turm, lauge, leib };

@@ -1,10 +1,10 @@
-// Dunkelheit mit Lichtkreisen um Held, Fackeln und Zauber.
+// Dunkelheit mit Lichtkreisen um Held, Leuchten und Zauber, dazu Lichtkegel und Aufhellung durch die Umwelt.
 import { iso } from '../kern/leinwand.js';
-import { karte } from '../spiel/karte.js';
 import { rund } from './effekte.js';
 
 const dunkel = document.createElement('canvas');
 const d = dunkel.getContext('2d');
+const FEIN = 4; // die Dunkelheit wird viermal gröber gezeichnet
 const loch = rund([
   [0, '#000'],
   [0.45, '#000c'],
@@ -17,35 +17,65 @@ const schein = (farbe) =>
     [1, `rgba(${farbe},0)`],
   ]));
 
-export function zeichneLicht(g, sicht, t, held, effekte, thema) {
-  const { W, H, Z, cx, cy } = sicht;
-  const LW = Math.ceil(W / 4);
-  const LH = Math.ceil(H / 4);
-  if (dunkel.width !== LW || dunkel.height !== LH) Object.assign(dunkel, { width: LW, height: LH });
+const flackern = (l, t) => 1 + Math.sin(t * 9 + l.x * l.y) * 0.05;
+
+// Vieleck eines Strahls auf dem Boden, k: { x, y, winkel, oeffnung, weite, farbe }
+function kegelpfad(g, k) {
+  const um = 0.6; // am Rand weicher: der Pfad wird mehrfach mit wachsender Öffnung gefüllt
+  for (const breite of [um, 0.85, 1.1]) {
+    g.beginPath();
+    g.moveTo(...iso(k.x, k.y));
+    for (const s of [-1, -0.5, 0, 0.5, 1]) {
+      const a = k.winkel + s * k.oeffnung * breite;
+      g.lineTo(...iso(k.x + Math.cos(a) * k.weite, k.y + Math.sin(a) * k.weite));
+    }
+    g.fill();
+  }
+}
+
+function zeichneDunkelheit(sicht, t, bild) {
+  const { held, effekte, thema, lichter, umwelt } = bild;
+  const { Z, cx, cy } = sicht;
+  d.setTransform(1, 0, 0, 1, 0, 0);
   d.globalCompositeOperation = 'source-over';
-  d.clearRect(0, 0, LW, LH);
+  d.clearRect(0, 0, dunkel.width, dunkel.height);
+  d.globalAlpha = 1 - umwelt.hell * 0.8;
   d.fillStyle = thema.dunkel;
-  d.fillRect(0, 0, LW, LH);
+  d.fillRect(0, 0, dunkel.width, dunkel.height);
+  d.globalAlpha = 1;
   d.globalCompositeOperation = 'destination-out';
-  const kreis = (wx, wy, r) => {
+  d.setTransform(Z / FEIN, 0, 0, Z / FEIN, cx / FEIN, cy / FEIN);
+  const kreis = (wx, wy, r, hoch = 24, seite = 0) => {
     const [x, y] = iso(wx, wy);
-    const sx = (cx + x * Z) / 4;
-    const sy = (cy + (y - 24) * Z) / 4;
-    const R = (r * Z) / 4;
-    d.drawImage(loch, sx - R, sy - R, 2 * R, 2 * R);
+    d.drawImage(loch, x + seite - r, y - hoch - r, 2 * r, 2 * r);
   };
-  kreis(held.x, held.y, 310);
-  karte.fackeln.forEach(([i, j]) => kreis(i + 0.5, j + 0.5, 170 + Math.sin(t * 9 + i * j) * 9));
-  effekte.forEach((f) => kreis(f.x, f.y, 360 * (1 - f.t)));
-  g.drawImage(dunkel, 0, 0, LW * 4, LH * 4);
+  kreis(held.x, held.y, thema.heldlicht || 310);
+  for (const l of lichter)
+    if (sicht.sieht(...iso(l.x, l.y))) kreis(l.x, l.y, l.r * flackern(l, t), l.hoch / 2, l.seite);
+  for (const f of effekte) kreis(f.x, f.y, 360 * (1 - f.t));
+  d.fillStyle = 'rgba(0,0,0,.6)';
+  for (const k of umwelt.kegel) kegelpfad(d, k);
+}
+
+export function zeichneLicht(g, sicht, t, bild) {
+  const LW = Math.ceil(sicht.W / FEIN);
+  const LH = Math.ceil(sicht.H / FEIN);
+  if (dunkel.width !== LW || dunkel.height !== LH) Object.assign(dunkel, { width: LW, height: LH });
+  zeichneDunkelheit(sicht, t, bild);
+  g.drawImage(dunkel, 0, 0, LW * FEIN, LH * FEIN);
 
   g.save();
-  g.translate(cx, cy);
-  g.scale(Z, Z);
+  g.translate(sicht.cx, sicht.cy);
+  g.scale(sicht.Z, sicht.Z);
   g.globalCompositeOperation = 'lighter';
-  karte.fackeln.forEach(([i, j]) => {
-    const [x, y] = iso(i + 0.5, j + 0.5);
-    if (sicht.sieht(x, y)) g.drawImage(schein(thema.glut), x - 80, y - 114, 160, 160);
-  });
+  for (const l of bild.lichter) {
+    const [x, y] = iso(l.x, l.y);
+    const r = l.r * 0.5;
+    if (sicht.sieht(x, y)) g.drawImage(schein(l.farbe), x + (l.seite || 0) - r, y - l.hoch * 0.7 - r, 2 * r, 2 * r);
+  }
+  for (const k of bild.umwelt.kegel) {
+    g.fillStyle = `rgba(${k.farbe},.075)`;
+    kegelpfad(g, k);
+  }
   g.restore();
 }

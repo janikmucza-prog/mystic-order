@@ -33,3 +33,6 @@ export function begrenze() {
   zustand.leben = Math.min(zustand.leben, w.maxLeben);
   zustand.mana = Math.min(zustand.mana, w.maxMana);
 }
+
+// Wie viel stärker Gegner und Gefahren in einem Level des Schwierigkeitsgrads sind
+export const staerkeVon = (grad) => 1 + (grad - 1) * 0.3;

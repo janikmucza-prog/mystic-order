@@ -38,6 +38,9 @@ const ART = {
   spiegel: funkeln('190,210,235', 280, 60, 13),
   schwere: funkeln('130,100,235', 170, 80, 22),
   omen: funkeln('160,80,210', 340, 90, 16),
+  bruch: funkeln('110,240,205', 55, 30, 13),
+  blitz: funkeln('150,175,255', 95, 40, 20),
+  kaltlicht: funkeln('90,255,200', 125, 90, 22),
   siegel: funkeln('235,195,110', 150, 60, 14),
   sole: funkeln('110,220,195', 200, 120, 20),
   feuer: {
@@ -98,14 +101,20 @@ export function zeichneEffekt(g, f, x, y) {
   g.globalCompositeOperation = 'source-over';
 }
 
-export function zeichneFackel(g, x, y, t, i, j) {
+export function zeichneFackel(g, x, y, t, i, j, farbe) {
   zeichneObjekt(g, 'fackel', x, y);
   g.globalCompositeOperation = 'lighter';
   for (let k = 0; k < 9; k++) {
     const p = (t * 1.5 + k / 9 + i * 0.37) % 1;
     const r = 13 * (1 - p) + 3;
     g.globalAlpha = 1 - p * p;
-    g.drawImage(ART.feuer.bild, x + Math.sin(t * 7 + k * 2.1 + j) * 5 * p - r, y - 45 - p * 30 - r, 2 * r, 2 * r);
+    g.drawImage(
+      farbe ? glanz(farbe) : ART.feuer.bild,
+      x + Math.sin(t * 7 + k * 2.1 + j) * 5 * p - r,
+      y - 45 - p * 30 - r,
+      2 * r,
+      2 * r,
+    );
   }
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';

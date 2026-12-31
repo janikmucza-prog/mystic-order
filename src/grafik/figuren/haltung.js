@@ -37,11 +37,11 @@ export function haltung(o, istHeld, figur, t) {
   return {
     ansicht,
     gespiegelt: b.rechts !== blickseite(figur.bild) > 0,
-    hub: gang.hub * b.lauf,
+    hub: gang.hub * b.lauf + (gang.schwebe || 0) + (o.sprung ? Math.sin(o.sprung.t * Math.PI) * 46 : 0),
     // Von hinten gibt es kein Angriffsbild, da lehnt sich die Figur in den Schlag
     neigung: gang.neigung * b.lauf + (schlaegt && b.weg ? 0.16 : 0),
     schritt: schlaegt || b.lauf < 0.05 ? 0 : gang.schritt * b.lauf,
-    atem: 1 + Math.sin(t * 2.2 + b.strecke) * 0.008 * (1 - b.lauf),
+    atem: 1 + Math.sin(t * 2.2 + b.strecke) * 0.008 * (1 - b.lauf) + (gang.puls || 0),
     vor: schlaegt ? [(b.rechts ? 1 : -1) * 6, b.weg ? -3 : 3] : [0, 0],
   };
 }

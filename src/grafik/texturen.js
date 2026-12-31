@@ -17,4 +17,29 @@ const kachel = (name, groesse) =>
     1,
   );
 
-export const texturenVon = (thema) => ({ boden: kachel(thema.boden, 1024), mauer: kachel(thema.mauer, 512) });
+export const texturnamen = (thema) => [thema.boden, thema.mauer, thema.tiefe?.textur].filter(Boolean);
+
+// Die Fläche unter den Inseln, in der Farbe des Themas
+function gefaerbt({ textur, ton, rot }) {
+  const cv = kachel(textur, 1024);
+  const g = cv.getContext('2d');
+  // Blut statt Lauge: erst entfärben, sonst bliebe vom grünen Bild nichts übrig
+  if (rot) {
+    g.globalCompositeOperation = 'saturation';
+    g.fillStyle = '#808080';
+    g.fillRect(0, 0, 1024, 1024);
+    g.globalCompositeOperation = 'color-dodge';
+    g.fillStyle = '#707070';
+    g.fillRect(0, 0, 1024, 1024);
+  }
+  g.globalCompositeOperation = 'multiply';
+  g.fillStyle = ton;
+  g.fillRect(0, 0, 1024, 1024);
+  return cv;
+}
+
+export const texturenVon = (thema) => ({
+  boden: kachel(thema.boden, 1024),
+  mauer: thema.mauer && kachel(thema.mauer, 512),
+  tiefe: thema.tiefe && gefaerbt(thema.tiefe),
+});

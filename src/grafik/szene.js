@@ -4,7 +4,11 @@ import { iso } from '../kern/leinwand.js';
 import { karte } from '../spiel/karte.js';
 import { stift as g, sicht } from './sicht.js';
 import { aktuelleWelt } from './welt.js';
-import { zeichneObjekt } from './objekte.js';
+import { zeichneObjekt, verdeckt } from './objekte.js';
+import { zeichneTiefe } from './tiefe.js';
+import { zeichneTeilchen } from './teilchen.js';
+import { zeichneUmwelt, umweltDinge, umweltLicht } from './umwelt/verzeichnis.js';
+import { offeneAusgaenge } from '../spiel/level.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
@@ -23,7 +27,7 @@ function zeichneMarke() {
   g.stroke();
 }
 
-function zeichneNachTiefe(t, mauern) {
+function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   const liste = [];
   const { held, gegner } = zustand;
   for (const w of mauern)
@@ -31,12 +35,21 @@ function zeichneNachTiefe(t, mauern) {
   liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
+  // Rote und gelbe Flammen nutzen das Feuerbild, andere Farben ihren eigenen Schein
+  const flamme = thema.glut.startsWith('255') ? null : thema.glut;
   for (const [i, j] of karte.fackeln)
-    liste.push([i + j + 1.2, () => zeichneFackel(g, ...iso(i + 0.5, j + 0.5), t, i, j)]);
-  for (const [i, j, art] of karte.objekte) liste.push([i + j, () => zeichneObjekt(g, art, ...iso(i, j))]);
-  // Der Rand der Treppe liegt am Boden, darum etwas weiter hinten
-  for (const { ort } of karte.ausgaenge)
-    liste.push([ort[0] + ort[1] - 0.8, () => zeichneObjekt(g, 'treppe', ...iso(...ort))]);
+    liste.push([i + j + 1.2, () => zeichneFackel(g, ...iso(i + 0.5, j + 0.5), t, i, j, flamme)]);
+  const [hx, hy] = iso(held.x, held.y);
+  for (const { x: i, y: j, art, wie } of [...dinge, ...umweltDinge()]) {
+    const [x, y] = iso(i, j);
+    if (!sicht.sieht(x, y - 50)) continue;
+    // Bäume und Masten vor dem Helden werden durchsichtig
+    const deckung = verdeckt(art, x, y, hx, hy, wie.gross) ? 0.5 : 1;
+    liste.push([i + j, () => zeichneObjekt(g, art, x, y, { ...wie, deckung })]);
+  }
+  // Treppen liegen am Boden, darum etwas weiter hinten
+  for (const { ort, bild = 'treppe' } of offeneAusgaenge())
+    liste.push([ort[0] + ort[1] - 0.8, () => zeichneObjekt(g, bild, ...iso(...ort))]);
   liste.sort((a, b) => a[0] - b[0]).forEach((e) => e[1]());
 }
 
@@ -50,21 +63,27 @@ function inWelt(male) {
 
 export function zeichne(t) {
   sicht.folge();
-  const { boden, mauern, thema } = aktuelleWelt();
+  const welt = aktuelleWelt();
+  const { boden, thema, lichter } = welt;
   g.imageSmoothingQuality = 'high';
   g.fillStyle = '#07060a';
   g.fillRect(0, 0, sicht.W, sicht.H);
   inWelt(() => {
+    zeichneTiefe(g, sicht, t, welt);
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);
+    zeichneUmwelt('boden', g, t);
     zeichneMarke();
-    zeichneNachTiefe(t, mauern);
+    zeichneNachTiefe(t, welt);
   });
   zeichneNebel(g, sicht, t, thema.nebel);
-  zeichneLicht(g, sicht, t, zustand.held, zustand.effekte, thema);
+  const { held, effekte } = zustand;
+  zeichneLicht(g, sicht, t, { held, effekte, thema, lichter, umwelt: umweltLicht() });
+  zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {
-    for (const f of zustand.effekte) zeichneEffekt(g, f, ...iso(f.x, f.y));
+    zeichneUmwelt('luft', g, t);
+    for (const f of effekte) zeichneEffekt(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
-    zeichneWegweiser(g, karte.ausgaenge);
+    zeichneWegweiser(g, offeneAusgaenge());
     zeichneBeute(g, zustand.beute);
     zeichneTexte(g, zustand.texte);
   });
