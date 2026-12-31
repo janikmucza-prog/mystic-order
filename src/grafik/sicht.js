@@ -4,6 +4,7 @@ import { zustand } from '../spiel/zustand.js';
 
 export const flaeche = document.getElementById('c');
 export const stift = flaeche.getContext('2d');
+const ruhigesBild = matchMedia('(prefers-reduced-motion: reduce)');
 export const sicht = {
   W: 0,
   H: 0,
@@ -25,6 +26,15 @@ export const sicht = {
     const [x, y] = iso(zustand.held.x, zustand.held.y);
     this.cx = this.W / 2 - x * this.Z;
     this.cy = (this.H - 80) / 2 - y * this.Z;
+    this.bebe(zustand.beben);
+  },
+  // Kurzer Stoß in Schlagrichtung, der schnell ausschwingt
+  bebe(beben) {
+    if (!beben || ruhigesBild.matches) return;
+    const { t, staerke, weg } = beben;
+    const s = staerke * Math.exp(-t * 13) * Math.cos(t * 62);
+    this.cx += (weg[0] - weg[1]) * s;
+    this.cy += ((weg[0] + weg[1]) / 2) * s + Math.sin(t * 81) * s * 0.4;
   },
   zurWelt(sx, sy) {
     return [(sx - this.cx) / this.Z, (sy - this.cy) / this.Z];

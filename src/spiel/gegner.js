@@ -26,8 +26,8 @@ function anschluss(m, art, dt, held) {
     dt,
     abstand: l,
     entfernung: () => abstand(m, held), // jetzt gerade, für den Augenblick eines Treffers
-    holeAus(dauer, tu) {
-      holeAus(m, dauer, tu);
+    holeAus(dauer, tu, fern) {
+      holeAus(m, dauer, tu, fern);
       if (Math.random() < RUFT) melde('gegnerschlag', m);
     },
     nah: art.nah || 1,

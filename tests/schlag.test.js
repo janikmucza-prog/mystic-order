@@ -8,6 +8,8 @@ import { betrete } from '../src/spiel/level.js';
 import { werte } from '../src/spiel/werte.js';
 import { wirke } from '../src/spiel/faehigkeit.js';
 import { schade } from '../src/spiel/kampf.js';
+import { halteInne } from '../src/spiel/wucht.js';
+import { istBoden } from '../src/spiel/karte.js';
 import { rechneSchlag } from '../src/spiel/schlag.js';
 import { bewegeHeld, verfolge } from '../src/spiel/bewegung.js';
 import { bewegeGegner } from '../src/spiel/gegner.js';
@@ -22,23 +24,23 @@ beforeEach(() => {
   uhr += 1e6;
   starteSpiel();
   betrete('arena');
-  Object.assign(zustand, { tot: null, beutel: [], ziel: null, leben: werte().maxLeben });
+  Object.assign(zustand, { tot: null, beutel: [], ziel: null, halt: 0, beben: null, leben: werte().maxLeben });
   Object.assign(zustand.held, { x: 6, y: 6 });
 });
 
 test('Der Schlag trifft erst nach dem Ausholen, und zwar einmal', () => {
   const m = gegner(7, 6);
-  assert.equal(wirke('hieb', uhr), 450);
+  assert.equal(wirke('hieb', uhr), 600);
   assert.equal(m.hp, 1000);
-  assert.equal(wirke('hieb', uhr + 450), 0, 'kein zweiter Schlag im laufenden');
-  rechneSchlag(zustand.held, 0.1);
+  assert.equal(wirke('hieb', uhr + 600), 0, 'kein zweiter Schlag im laufenden');
+  rechneSchlag(zustand.held, 0.2);
   assert.equal(m.hp, 1000);
   rechneSchlag(zustand.held, 0.1);
   const nachher = m.hp;
   assert.ok(nachher < 1000);
   rechneSchlag(zustand.held, 0.1);
   assert.equal(m.hp, nachher);
-  assert.equal(rechneSchlag(zustand.held, 0.1), false);
+  assert.equal(rechneSchlag(zustand.held, 0.2), false);
 });
 
 test('Beim Zuschlagen steht der Held, danach läuft er weiter', () => {
@@ -47,7 +49,7 @@ test('Beim Zuschlagen steht der Held, danach läuft er weiter', () => {
   zustand.pfad = [[5, 6]];
   bewegeHeld(0.1);
   assert.equal(zustand.held.x, 6);
-  for (let k = 0; k < 5; k++) rechneSchlag(zustand.held, 0.1);
+  for (let k = 0; k < 7; k++) rechneSchlag(zustand.held, 0.1);
   bewegeHeld(0.1);
   assert.ok(zustand.held.x < 6);
 });
@@ -66,7 +68,7 @@ test('Harte Treffer stoßen zurück und brechen den Schlag ab, leichte und Gift 
   schade(m, 20);
   schade(m, 200, true);
   assert.ok(!(m.taumelt > 0));
-  bewegeGegner(0.15); // zuckt noch
+  bewegeGegner(0.18); // zuckt noch
   bewegeGegner(0.05);
   assert.ok(m.hieb, 'holt aus');
   schade(m, 200);
@@ -106,4 +108,48 @@ test('Besiegte Gegner bleiben liegen', () => {
   schade(m, 5000);
   assert.equal(zustand.gefallene.at(-1).art, 'skelett');
   assert.equal(zustand.gegner.length, 0);
+});
+
+test('Ein Hieb, der trifft, hält die Welt 55 bis 100 Millisekunden an, einer ins Leere nicht', () => {
+  gegner(7, 6);
+  wirke('hieb', uhr);
+  rechneSchlag(zustand.held, 0.35);
+  assert.ok(zustand.halt >= 0.055 && zustand.halt <= 0.1);
+  assert.ok(zustand.beben.staerke > 0);
+  let still = 0;
+  while (halteInne(0.01)) still++;
+  assert.ok(still >= 5 && still <= 10);
+  for (let k = 0; k < 40; k++) halteInne(0.01);
+  assert.equal(zustand.beben, null);
+  rechneSchlag(zustand.held, 1);
+  gegner(11, 11);
+  wirke('hieb', uhr + 1000);
+  rechneSchlag(zustand.held, 0.35);
+  assert.ok(!(zustand.halt > 0));
+});
+
+test('Jeder Treffer schiebt ein Stück zurück, Endgegner und Festgehaltene bleiben stehen', () => {
+  const nachTreffer = (art, mehr) => {
+    const m = Object.assign(gegner(7, 6, art), mehr);
+    schade(m, 20);
+    assert.ok(m.ruck, 'der Ruck ist zu sehen');
+    bewegeGegner(0.08);
+    return m;
+  };
+  const { x } = nachTreffer('skelett');
+  assert.ok(x > 7.02 && x < 7.15);
+  assert.ok(!nachTreffer('mutterlauge').stoss);
+  assert.equal(nachTreffer('skelett', { fest: 1 }).x, 7);
+});
+
+test('Gefallene fliegen vom Hieb weg und nie in die Wand, am Gift sacken sie zusammen', () => {
+  schade(gegner(7, 6), 5000);
+  const weit = zustand.gefallene.at(-1);
+  assert.ok(weit.x > 7.5 && weit.wucht > 0);
+  let wand = 7;
+  while (istBoden(wand + 0.1, 6)) wand += 0.1;
+  schade(gegner(wand, 6), 5000);
+  assert.ok(istBoden(zustand.gefallene.at(-1).x, 6));
+  schade(gegner(7, 6), 5000, true);
+  assert.deepEqual([zustand.gefallene.at(-1).x, zustand.gefallene.at(-1).wucht], [7, 0]);
 });

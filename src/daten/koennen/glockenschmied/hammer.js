@@ -14,7 +14,7 @@ export const hammer = {
       mana: 0,
       abklingzeit: 650,
       schlag: true,
-      macht: ['waffe', 1],
+      macht: ['waffe', 1.1],
       wirke: (k) => k.treffe(k.naheGegner(1.9)),
     },
     {

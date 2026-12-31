@@ -72,11 +72,12 @@ function sucheZiel(d) {
 function schlage(d) {
   d.ruhe = TAKT;
   const { ziel } = d;
-  holeAus(d, 0.5, () => {
+  const tu = () => {
     if (ziel.hp <= 0) return;
     if (d.fern) zustand.geschosse.push({ x: d.x, y: d.y, ziel, art: d.fern, menge: d.wurf(), winkel: 0 });
     else if (abstand(d, ziel) < NAH + 0.8) d.trifft(ziel, d.wurf());
-  });
+  };
+  holeAus(d, 0.54, tu, d.fern);
 }
 
 export function bewegeDiener(dt) {

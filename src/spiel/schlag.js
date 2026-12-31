@@ -1,12 +1,13 @@
 // Ablauf eines Schlags, gleich für Held und Gegner: ausholen, in der Mitte treffen, nachschwingen. So lange steht die Figur.
-const TREFFPUNKT = 0.5; // Anteil der Dauer, nach dem der Schlag trifft
+export const TREFFPUNKT = 0.55; // Anteil der Dauer, nach dem der Schlag trifft
 
 // Der Schlag füllt den größten Teil der Abklingzeit (Millisekunden), damit zwischen zwei Schlägen keine Lücke klafft
-export const schlagdauer = (abklingzeit) => Math.min(0.5, (abklingzeit / 1000) * 0.8);
+export const schlagdauer = (abklingzeit) => Math.min(0.6, (abklingzeit / 1000) * 0.9);
 
 // tu wird im Augenblick des Treffers gerufen. Gibt die Sekunden bis dahin zurück
-export function holeAus(o, dauer, tu) {
-  Object.assign(o, { atk: dauer, schlaegt: dauer, hieb: { rest: dauer * TREFFPUNKT, tu } });
+// fern: er schießt oder wirft, statt zuzuschlagen
+export function holeAus(o, dauer, tu, fern = false) {
+  Object.assign(o, { atk: dauer, schlaegt: dauer, fern, hieb: { rest: dauer * TREFFPUNKT, tu } });
   return dauer * TREFFPUNKT;
 }
 

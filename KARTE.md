@@ -68,6 +68,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
 | Hintergrundklang | je Levelthema in `klang/orte.js`, neuer Laut in `klang/umgebung.js`; danach `node werkzeuge/miss-klang.js` |
 | Gangart        | `grafik/figuren/gang.js` |
+| Körperhaltung im Schlag und nach Treffern | Ablauf in `grafik/figuren/pose.js`, das Biegen der Bilder in `grafik/figuren/biegen.js`; der Sturz in `grafik/leichnam.js` |
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
@@ -100,7 +101,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
 | Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
 | Ausholen, Treffpunkt, Schlagdauer | `spiel/schlag.js` |
-| Taumeln, Rückstoß, Zusammenzucken | `spiel/treffer.js`  |
+| Rückstoß, Zucken, Taumeln, wie weit Gefallene fliegen | `spiel/treffer.js`  |
+| Stillstand und Beben beim Einschlag | `spiel/wucht.js` |
 | Härte der Gegner je Grad         | `haerteVon` in `spiel/werte.js` |
 | Aufstellung, Größe der Rudel     | `spiel/aufstellung.js` |
 | Abstand der Gegner voneinander   | `spiel/gedraenge.js` |

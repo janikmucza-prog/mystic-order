@@ -2,6 +2,7 @@
 import { zustand } from '../../spiel/zustand.js';
 import { blickseite, schrittweite } from './gemalt.js';
 import { GANG } from './gang.js';
+import { pose } from './pose.js';
 import { ISO_B } from '../../kern/leinwand.js';
 
 const FELD = ISO_B * Math.SQRT1_2; // Bildpunkte je Feld
@@ -16,21 +17,6 @@ function wohin(o, istHeld, dx, dy, laeuft) {
   if (istHeld) return ziel ? [ziel.x - o.x, ziel.y - o.y] : null;
   return Math.hypot(held.x - o.x, held.y - o.y) < 6 ? [held.x - o.x, held.y - o.y] : null;
 }
-
-// Anteil des Schlags, der nach dem Treffer noch bleibt: 1 im Augenblick des Treffers, 0 am Ende
-const nachschwung = (o) => (o.schlaegt ? Math.max(0, Math.min(1, o.atk / (o.schlaegt / 2))) : 1);
-
-// Neigung nach vorn: beim Ausholen zurück, im Treffer nach vorn, beim Taumeln nach hinten.
-// Von hinten gibt es kein Angriffsbild, dort trägt die Neigung den ganzen Schlag.
-function neige(o, schlaegt, holtAus, weg) {
-  if (o.taumelt > 0) return -0.16;
-  if (o.zuckt > 0) return -0.09;
-  if (holtAus) return weg ? -0.14 : -0.1;
-  return schlaegt ? 0.2 * nachschwung(o) : 0;
-}
-
-// Bildpunkte, die sich die Figur in Blickrichtung schiebt
-const wucht = (o, schlaegt, holtAus) => (holtAus ? -4 : schlaegt ? 11 * nachschwung(o) : 0);
 
 export function haltung(o, istHeld, figur, t) {
   const b = gemerkt.get(o) || {
@@ -57,21 +43,22 @@ export function haltung(o, istHeld, figur, t) {
   Object.assign(b, { x: o.x, y: o.y });
   gemerkt.set(o, b);
 
-  const schlaegt = o.atk > 0;
-  const holtAus = !!o.hieb;
   const blick = blickseite(figur.bild);
   // Der Fuß am Boden bleibt liegen: so viel Strecke, wie die Figur in ihrer Größe je Doppelschritt schafft
   const runden = (b.strecke * FELD) / (schrittweite(figur.bild) * figur.hoehe) + b.versatz;
   const gang = GANG[figur.gang]({ runden, t: t + b.versatz * 9 });
-  // Das Schlagbild zeigt die erhobene Waffe, gehört also vor den Treffer
-  const ansicht = b.weg ? 'hinten' : schlaegt && (holtAus || !o.schlaegt) ? 'schlag' : 'vorn';
+  const schlaegt = o.atk > 0;
+  // Wohin die Figur schaut: Anteil zur Seite und in die Tiefe des Bildes
+  const vorn = [b.rechts ? 0.8 : -0.8, b.weg ? -0.6 : 0.6];
+  const { ausgeholt, vor = 0, ...bieg } = pose(o, vorn);
   return {
-    ansicht,
+    // Das Schlagbild zeigt die erhobene Waffe, von hinten gibt es keins
+    ansicht: b.weg ? 'hinten' : ausgeholt ? 'schlag' : 'vorn',
     gespiegelt: b.rechts !== blick > 0,
     hub: (gang.schwebe || 0) + (o.sprung ? Math.sin(o.sprung.t * Math.PI) * 46 : 0),
-    neigung: neige(o, schlaegt, holtAus, b.weg) * blick,
     phase: !schlaegt && (gang.immer || b.lauf > 0.3) ? gang.phase : null,
     atem: 1 + Math.sin(t * 2.2 + b.strecke) * 0.008 * (1 - b.lauf) + (gang.puls || 0),
-    vor: [(b.rechts ? 1 : -1) * wucht(o, schlaegt, holtAus), wucht(o, schlaegt, holtAus) * (b.weg ? -0.5 : 0.5)],
+    bieg,
+    vor: [vorn[0] * vor, (vorn[1] * vor) / 2],
   };
 }

@@ -47,10 +47,11 @@ test('Jeder Treffer lässt zucken und wird gemeldet, Gift nicht', () => {
   assert.equal(gehoert.length, 1);
   assert.equal(zustand.effekte.at(-1).stoff, 'knochen');
   bewegeGegner(0.05);
-  assert.equal(m.x, 8, 'steht im Zucken');
+  assert.ok(m.x > 8, 'weicht im Zucken zurück');
+  bewegeGegner(0.15);
+  const { x } = m;
   bewegeGegner(0.1);
-  bewegeGegner(0.1);
-  assert.ok(m.x < 8, 'läuft danach weiter');
+  assert.ok(m.x < x, 'läuft danach weiter');
   schade(m, 5000);
   assert.equal(gehoert.at(-1), 'skelett');
 });

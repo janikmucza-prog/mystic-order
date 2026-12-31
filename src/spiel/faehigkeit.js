@@ -3,6 +3,7 @@ import { zustand, sage } from './zustand.js';
 import { werte } from './werte.js';
 import { karte } from './karte.js';
 import { holeAus, schlagdauer } from './schlag.js';
+import { lande, vergissEinschlag } from './wucht.js';
 import { zielIn } from './ziele.js';
 import { gelernte, rang, manaVon } from './koennen.js';
 import { anschluss } from './anschluss.js';
@@ -24,7 +25,9 @@ function triff(f, ziel) {
   const neu = ziel && ziel.hp <= 0 ? zielIn(f.reichweite) : ziel;
   if (f.reichweite && !neu) return;
   if (istNah(f)) schwinge();
+  vergissEinschlag();
   f.wirke(anschluss(f, neu));
+  if (istNah(f)) lande();
 }
 
 const abklingen = {};
@@ -60,7 +63,7 @@ export function wirke(name, jetzt = Date.now()) {
   zustand.mana -= manaVon(f);
   if (f.art === 'aura') schalteAura(f);
   else if (f.schlag) {
-    const bis = holeAus(zustand.held, schlagdauer(dauer), () => triff(f, ziel));
+    const bis = holeAus(zustand.held, schlagdauer(dauer), () => triff(f, ziel), !istNah(f));
     melde('schlag', { nah: istNah(f), bis });
   } else f.wirke(anschluss(f, ziel));
   abklingen[name] = jetzt + dauer;

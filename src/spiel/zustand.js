@@ -14,6 +14,7 @@ export const neuerGegner = ([x, y, art, elite = null], kraft = 1) => ({
   max: volleLeben(art, elite, kraft),
   hit: 0,
   zuckt: 0, // Sekunden, die er nach einem Treffer stillsteht
+  ruck: null, // { t, weg, kraft }: wohin und wie stark ihn der letzte Treffer gerissen hat
   taumelt: 0, // Sekunden, die ein harter Treffer noch nachwirkt, siehe treffer.js
   standfest: 0, // Sekunden, in denen er nicht noch einmal taumelt
   ruhe: 0, // Sekunden bis zum nächsten Nahkampfschlag
@@ -33,7 +34,7 @@ export const zustand = {
   hardcore: false,
   held: { x: 0, y: 0, atk: 0, langsam: 0, fest: 0, hit: 0, standfest: 0 },
   gegner: [],
-  gefallene: [], // { x, y, art, t }, besiegte Gegner, die noch am Boden liegen
+  gefallene: [], // { x, y, art, t, her, weg, wucht }: besiegte Gegner und wohin der letzte Hieb sie wirft, siehe treffer.js
   beute: [],
   schaetze: [], // { x, y, guete, offen }, siehe schatz.js
   saat: 1, // entscheidet, wie die gebauten Höhlen in diesem Spiel aussehen
@@ -48,6 +49,8 @@ export const zustand = {
   vorgemerkt: null, // Fähigkeit, die nach dem laufenden Schlag folgt
   marke: null, // Ziel-Ring am Boden
   pause: false,
+  halt: 0, // Sekunden, die alles stillsteht, weil ein Hieb eingeschlagen ist, siehe wucht.js
+  beben: null, // { t, staerke, weg }, Erschütterung des Bildes
   stufe: 1,
   erfahrung: 0,
   punkte: 0,

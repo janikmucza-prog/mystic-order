@@ -4,6 +4,7 @@ import { starteSpiel } from './spiel/start.js';
 import { ausAnhang, figurenliste } from './spiel/klassenwahl.js';
 import { ablage, packe } from './spiel/spielstand.js';
 import { pruefeLeichen, istEndgueltig } from './spiel/tod.js';
+import { halteInne } from './spiel/wucht.js';
 import { pruefeSchaetze } from './spiel/schatz.js';
 import { pruefeBesuch } from './spiel/leute.js';
 import { browserspeicher } from './kern/speicher.js';
@@ -141,7 +142,7 @@ function bild(jetzt) {
   vorher = jetzt;
   passeFeinheitAn(jetzt);
   folgeFinger(jetzt);
-  if (!zustand.pause) {
+  if (!zustand.pause && !halteInne(dt)) {
     if (!zustand.tot) rechne(dt);
     lasseVergehen(dt);
   }

@@ -21,9 +21,9 @@ const RITTER = [
     name: 'Hieb',
     text: 'Trifft alle Gegner direkt um dich.',
     mana: 0,
-    abklingzeit: 450,
+    abklingzeit: 600,
     schlag: true,
-    wirke: (k) => k.naheGegner(1.8).forEach((m) => k.schaden(m, k.waffe())),
+    wirke: (k) => k.naheGegner(1.8).forEach((m) => k.schaden(m, k.waffe() * 1.33)),
   },
   {
     id: 'feuer',

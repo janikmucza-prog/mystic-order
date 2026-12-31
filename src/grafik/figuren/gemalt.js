@@ -3,11 +3,13 @@ import { bild } from '../bilder.js';
 import { masse } from '../masse.js';
 import { sicht } from '../sicht.js';
 import { gangbild } from './gangbilder.js';
+import { biege } from './biegen.js';
 
 export const ANSICHTEN = ['vorn', 'hinten', 'schlag'];
 const [BILDER, SPALTEN] = [16, 8]; // Aufteilung der Schrittraster aus werkzeuge/gehe.py
 const TOENUNG = {
-  treffer: 'rgba(255,170,140,.34)',
+  blitz: 'rgba(255,226,196,.4)', // im Augenblick des Einschlags
+  treffer: 'rgba(255,170,140,.3)',
   kalt: 'rgba(60,130,230,.45)',
   gift: 'rgba(110,170,40,.42)',
   fluch: 'rgba(130,60,190,.42)',
@@ -57,7 +59,8 @@ function faerbe(a, breite, hoch, toenung, ton) {
   return { b: farbtopf, sx: 0, sy: 0, sw: w, sh: h };
 }
 
-// lage: { ansicht, phase (0 bis 1 oder null im Stand), gespiegelt, toenung, ton, hub, neigung, atem, tauche (Bildpunkte unter Wasser) }
+// lage: { ansicht, phase (0 bis 1 oder null im Stand), gespiegelt, toenung, ton, hub, atem, tauche (Bildpunkte unter Wasser),
+//   bieg (wie der Körper gebogen ist, siehe biegen.js) }
 export function zeichneGemalt(g, name, hoehe, lage, x, y) {
   let a = ausschnitt(name, lage);
   if (!a) return;
@@ -72,7 +75,30 @@ export function zeichneGemalt(g, name, hoehe, lage, x, y) {
   }
   g.translate(x, y + unten - lage.hub + (lage.tauche || 0));
   g.scale(lage.gespiegelt ? -1 : 1, lage.atem);
-  g.rotate(lage.neigung);
-  g.drawImage(a.b, a.sx, a.sy, a.sw, a.sh, -fuss, -hoch, breite, hoch);
+  biege(g, a, { breite, hoch, fuss, hoehe }, lage.bieg, lage.gespiegelt ? -1 : 1);
+  g.restore();
+}
+
+const zwischen = (a, b, p) => a + (b - a) * p;
+
+// Eine fallende Figur. kippt: 0 aufrecht bis 1 flach am Boden, der Kopf zeigt am Ende nach hinten und zur seite (-1 oder 1)
+export function zeichneStuerzend(g, { bild: name, hoehe, ton }, x, y, { kippt: p, seite, bieg, toenung }) {
+  let a = ausschnitt(name, { ansicht: 'vorn' });
+  if (!a) return;
+  const [breite, hoch] = a.m.map((v) => v * hoehe);
+  if (toenung || ton) a = faerbe(a, breite, hoch, toenung, ton);
+  g.save();
+  g.translate(x, y);
+  // Bildachsen von aufrecht zu flach auf dem Boden
+  g.transform(
+    seite * zwischen(1, 0.61, p),
+    zwischen(0, 0.37, p),
+    seite * zwischen(0, -0.79, p),
+    zwischen(1, 0.37, p),
+    0,
+    0,
+  );
+  g.translate(0, zwischen(0, hoch / 2, p));
+  biege(g, a, { breite, hoch, fuss: breite / 2, hoehe }, bieg, seite);
   g.restore();
 }

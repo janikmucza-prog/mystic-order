@@ -19,7 +19,19 @@ export const FELD = ISO_B * Math.SQRT1_2; // Radius eines Feldes auf dem Bildsch
 
 const GROSS = ['boss', 'herz']; // Endgegner bekommen einen breiten Lebensbalken
 
-const toenung = (o) => (o.hit > 0 ? 'treffer' : o.cold > 0 ? 'kalt' : o.gift ? 'gift' : o.fluch > 0 ? 'fluch' : '');
+const BLITZ = 0.075; // Sekunden
+const toenung = (o) =>
+  o.ruck?.t < BLITZ
+    ? 'blitz'
+    : o.hit > 0
+      ? 'treffer'
+      : o.cold > 0
+        ? 'kalt'
+        : o.gift
+          ? 'gift'
+          : o.fluch > 0
+            ? 'fluch'
+            : '';
 
 export function zeichneRing(g, x, y, farbe, r, breite = 1.8) {
   g.strokeStyle = farbe;

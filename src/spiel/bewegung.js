@@ -1,4 +1,5 @@
 // Bewegung des Helden, Fluchtpunkte und Erholung.
+import { vergeheRuck } from './treffer.js';
 import { lasseTraenkeWirken } from './trank.js';
 import { zustand } from './zustand.js';
 import { werte } from './werte.js';
@@ -26,6 +27,7 @@ export function bewegeHeld(dt) {
   held.langsam -= dt;
   held.fest -= dt;
   held.hit -= dt;
+  vergeheRuck(held, dt);
   held.standfest -= dt;
   if (held.fest > 0 || held.schlaegt) return;
   let strecke = TEMPO * (1 + werte().boni.tempo / 100) * (held.langsam > 0 ? 0.5 : 1) * dt;

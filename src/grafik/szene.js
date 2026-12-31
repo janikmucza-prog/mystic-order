@@ -48,12 +48,14 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   for (const w of mauern)
     if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(holeWand(w), w.x, w.y, w.w, w.h)]);
   for (const l of zustand.gefallene)
-    if (sicht.sieht(...iso(l.x, l.y)))
-      liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), l.art, l.t, l.elite)]);
+    if (sicht.sieht(...iso(l.x, l.y))) liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, l, l.t)]);
   for (const l of leichenHier()) {
     const ort = iso(l.x, l.y);
     const seit = zustand.tot && l === leichenHier().at(-1) ? zustand.tot.t : 1;
-    liste.push([l.x + l.y - 0.5, () => (zeichneLeichnam(g, ...ort, 'held', seit), zeichneGlimmen(g, ...ort, t))]);
+    liste.push([
+      l.x + l.y - 0.5,
+      () => (zeichneLeichnam(g, { x: l.x, y: l.y, art: 'held' }, seit), zeichneGlimmen(g, ...ort, t)),
+    ]);
   }
   if (!zustand.tot) liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
   for (const m of gegner)

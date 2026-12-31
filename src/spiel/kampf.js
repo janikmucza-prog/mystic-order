@@ -3,7 +3,7 @@ import { zustand, sage } from './zustand.js';
 import { werte, heileGanz, noetigeErfahrung, haerteVon, FLUCH } from './werte.js';
 import { karte } from './karte.js';
 import { stirb } from './tod.js';
-import { erschuettere, spuere } from './treffer.js';
+import { erschuettere, spuere, wirfNieder } from './treffer.js';
 import { lasseFallen } from './beute.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { zugVon, ERFAHRUNG } from './elite.js';
@@ -43,9 +43,9 @@ export function schade(m, menge, schleichend = false) {
   belohne(m);
   if (!m.gerufen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
-  zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
-  if (GEGNER[m.art].gang === 'laufen')
-    zustand.gefallene = [...zustand.gefallene, { x: m.x, y: m.y, art: m.art, elite: m.elite, t: 0 }].slice(-LIEGEN);
+  // Wer Beine hat, stürzt und bleibt liegen, alles andere zerstiebt
+  if (GEGNER[m.art].gang !== 'laufen') zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
+  else zustand.gefallene = [...zustand.gefallene, wirfNieder(m)].slice(-LIEGEN);
   gibErfahrung(Math.round(GEGNER[m.art].erfahrung * m.kraft * (m.elite ? ERFAHRUNG : 1)));
   melde('geaendert');
 }
@@ -62,7 +62,7 @@ export function verletzeHeld(menge, von = null, nah = false) {
   zustand.mana -= mana;
   s -= mana;
   zustand.leben = Math.max(0, zustand.leben - s);
-  spuere(zustand.held, s, w.maxLeben);
+  spuere(zustand.held, s, w.maxLeben, von);
   if (!zustand.leben) stirb();
   return s / w.maxLeben;
 }

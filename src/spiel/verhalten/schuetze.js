@@ -8,5 +8,6 @@ export function schuetze(m, art, k) {
   m.takt -= k.dt;
   if (m.takt > 0 || !frei || m.cold > 0) return;
   m.takt = PAUSE;
-  k.holeAus(0.5, () => k.wirf(art.wurf, art.schaden, art.bremst && ((held) => (held.langsam = art.bremst))));
+  const wirf = () => k.wirf(art.wurf, art.schaden, art.bremst && ((held) => (held.langsam = art.bremst)));
+  k.holeAus(0.56, wirf, true);
 }
