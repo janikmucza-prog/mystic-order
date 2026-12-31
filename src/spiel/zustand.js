@@ -58,7 +58,7 @@ export const zustand = {
   beutel: [],
   truhe: [],
   leichen: [], // { level, x, y, angelegt }, siehe spiel/tod.js
-  tot: null, // { ort, verloren }, solange der Held gefallen ist
+  tot: null, // { ort, verloren, heim }, solange der Held gefallen ist
   portal: null, // offenes Rückkehrportal, siehe spiel/portal.js
   entdeckt: new Set(), // betretene Level
   leben: 0,

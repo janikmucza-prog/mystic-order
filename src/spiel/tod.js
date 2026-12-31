@@ -4,7 +4,7 @@ import { karte } from './karte.js';
 import { heileGanz } from './werte.js';
 import { BEUTEL_GROESSE } from './inventar.js';
 import { betrete } from './level.js';
-import { SIEDLUNG } from '../daten/level/verzeichnis.js';
+import { LEVEL, SIEDLUNG } from '../daten/level/verzeichnis.js';
 import { brichAb } from './schlag.js';
 import { melde } from '../kern/ereignisse.js';
 
@@ -17,10 +17,13 @@ export function stirb() {
   if (zustand.tot) return;
   const { held } = zustand;
   const verloren = Math.floor(zustand.gold * GOLDVERLUST);
+  // Wer fällt, bevor er seinen Leichnam geborgen hat, findet den alten danach in der Siedlung
+  const heim = zustand.leichen.some((l) => l.level !== SIEDLUNG);
+  bringeLeichenHeim();
   const angelegt = Object.fromEntries(Object.entries(zustand.angelegt).filter(([, it]) => it));
   if (Object.keys(angelegt).length) zustand.leichen.push({ level: karte.id, x: held.x, y: held.y, angelegt });
   Object.assign(zustand, {
-    tot: { ort: karte.name, verloren, t: 0 },
+    tot: { ort: karte.name, verloren, heim, t: 0 },
     angelegt: {},
     traenke: {},
     leben: 0,
@@ -42,8 +45,9 @@ export function erwache() {
   melde('geaendert');
 }
 
-// Beim Laden eines Spielstands liegen alle Leichname in der Siedlung, damit nichts verloren geht
-export function bringeLeichenHeim([x, y]) {
+// Nach dem Laden und nach einem weiteren Tod liegen die Leichname in der Siedlung, damit nichts verloren geht
+export function bringeLeichenHeim() {
+  const [x, y] = LEVEL[SIEDLUNG].ruhe;
   zustand.leichen.forEach((l, k) =>
     Object.assign(l, { level: SIEDLUNG, x: x + (k % 4) * 0.9, y: y - Math.floor(k / 4) * 0.9 }),
   );

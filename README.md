@@ -24,7 +24,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke, die Leben und Mana über vier Sekunden auffüllen
 - Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
 - Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
-- Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig
+- Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig.
+  Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in Pfahlheim
 - Speichern von selbst, je Figur und nur im jeweiligen Browser
 - Kampf mit Ausholen, Treffer in der Mitte des Schlags, Zucken, Taumeln, Blut und liegenden Gefallenen
 - Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, abschaltbar im Menü

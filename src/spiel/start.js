@@ -6,7 +6,7 @@ import { waehleHeld, startwaffen } from './held.js';
 import { betrete } from './level.js';
 import { stelleHer } from './spielstand.js';
 import { bringeLeichenHeim } from './tod.js';
-import { LEVEL, SIEDLUNG } from '../daten/level/verzeichnis.js';
+import { SIEDLUNG } from '../daten/level/verzeichnis.js';
 
 function statteAus() {
   for (const [platz, art] of Object.entries(startwaffen())) zustand.angelegt[platz] = erzeuge(art);
@@ -20,7 +20,7 @@ export function starteSpiel(figur, stand = null) {
     Object.assign(zustand, { stufe: stand.stufe, hardcore: true, tot: { ort: '', verloren: 0, t: 9 } });
   else if (stand) {
     stelleHer(stand);
-    bringeLeichenHeim(LEVEL[SIEDLUNG].ruhe);
+    bringeLeichenHeim();
   } else statteAus();
   betrete(SIEDLUNG);
   heileGanz();

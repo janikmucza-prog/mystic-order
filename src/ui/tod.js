@@ -7,10 +7,11 @@ const feld = document.getElementById('tod');
 
 function folgen() {
   if (istEndgueltig()) return `${zustand.name} hat Stufe ${zustand.stufe} erreicht. In Hardcore ist der Tod endgültig.`;
-  const { ort, verloren } = zustand.tot;
+  const { ort, verloren, heim } = zustand.tot;
   const teile = [];
   if (leichenHier().length)
     teile.push(`Deine angelegte Ausrüstung liegt bei deinem Leichnam (${ort}). Hol sie dir zurück.`);
+  if (heim) teile.push('Was du davor verloren hattest, liegt jetzt in Pfahlheim für dich bereit.');
   if (verloren) teile.push(`${verloren} Gold sind verloren.`);
   return teile.join(' ') || 'Du hast nichts verloren.';
 }

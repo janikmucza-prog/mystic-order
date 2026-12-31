@@ -77,6 +77,26 @@ test('Wer fällt, verliert ein Zehntel Gold, erwacht in Pfahlheim und holt sich 
   assert.equal(zustand.leichen.length, 0);
 });
 
+test('Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in der Siedlung', () => {
+  betrete('brackwiesen');
+  const waffe = zustand.angelegt.weapon;
+  verletzeHeld(1e6);
+  assert.ok(!zustand.tot.heim && leichenHier().length === 1);
+  erwache();
+  betrete('aschegruft');
+  zustand.angelegt.helm = erzeuge('helm');
+  verletzeHeld(1e6);
+  assert.ok(zustand.tot.heim && leichenHier()[0].angelegt.helm);
+  erwache();
+  const [l] = leichenHier();
+  assert.equal(l.angelegt.weapon, waffe);
+  gehe(l.x, l.y);
+  pruefeLeichen();
+  assert.equal(zustand.angelegt.weapon, waffe);
+  assert.equal(zustand.leichen.length, 1);
+  zustand.leichen = [];
+});
+
 test('Belegte Plätze: Ausrüstung vom Leichnam geht in den Beutel, bei vollem Beutel bleibt sie liegen', () => {
   betrete('brackwiesen');
   verletzeHeld(1e6);
