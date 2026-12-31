@@ -9,6 +9,6 @@ export const salzbrecher = {
   goldChance: 1,
   bonusBeute: true,
   hoehe: 128,
-  gang: 'beine',
+  gang: 'laufen',
   nah: 1.15,
 };

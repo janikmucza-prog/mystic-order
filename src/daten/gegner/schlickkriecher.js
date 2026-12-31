@@ -8,5 +8,5 @@ export const schlickkriecher = {
   schaden: 6,
   goldChance: 0.5,
   hoehe: 58,
-  gang: 'huschen',
+  gang: 'laufen',
 };

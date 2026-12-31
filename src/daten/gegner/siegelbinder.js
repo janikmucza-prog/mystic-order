@@ -9,6 +9,6 @@ export const siegelbinder = {
   goldChance: 1,
   bonusBeute: true,
   hoehe: 150,
-  gang: 'gewand',
+  gang: 'laufen',
   ruft: 'krustling',
 };

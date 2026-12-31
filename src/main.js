@@ -14,7 +14,9 @@ import { karte } from './spiel/karte.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
 import { zeichne } from './grafik/szene.js';
-import { starteEingabe } from './ui/eingabe.js';
+import { passeFeinheitAn } from './grafik/feinheit.js';
+import { halteGangbilder } from './grafik/figuren/gangbilder.js';
+import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { zeigeTitel } from './ui/titel.js';
 import { starteMenue, zeigeMenue, schliesse } from './ui/menue.js';
@@ -30,9 +32,11 @@ bei('geaendert', () => {
 });
 bei('portal', schliesse);
 bei('level', () => {
+  halteGangbilder();
   zeigeOrt();
   zeigeTitel(karte.name);
 });
+halteGangbilder();
 zeigeOrt();
 zeigeTitel(karte.name);
 
@@ -67,6 +71,8 @@ let vorher = performance.now();
 function bild(jetzt) {
   const dt = Math.max(0, Math.min(0.05, (jetzt - vorher) / 1000)); // der erste Schritt kann negativ sein
   vorher = jetzt;
+  passeFeinheitAn(jetzt);
+  folgeFinger(jetzt);
   if (!zustand.pause) rechne(dt);
   aktualisiereLeiste();
   zeichne(jetzt / 1000);

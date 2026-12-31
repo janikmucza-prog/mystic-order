@@ -10,6 +10,7 @@ export const sicht = {
   Z: 1,
   cx: 0,
   cy: 0,
+  feinheit: 1.5, // Bildpunkte je Punkt des Schirms, höchstens so viele wie das Gerät hat
   sieht(x, y) {
     const sx = this.cx + x * this.Z;
     const sy = this.cy + y * this.Z;
@@ -25,8 +26,8 @@ export const sicht = {
   },
 };
 
-function passeAn() {
-  const d = Math.min(devicePixelRatio || 1, 1.5);
+export function passeAn() {
+  const d = Math.min(devicePixelRatio || 1, sicht.feinheit);
   sicht.W = innerWidth;
   sicht.H = innerHeight;
   sicht.Z = Math.max(0.7, Math.min(sicht.W, sicht.H) / 700);

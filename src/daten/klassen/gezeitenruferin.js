@@ -11,7 +11,7 @@ export const gezeitenruferin = {
   haut: 3,
   tuch: 0,
   hoehe: 118, // Bildpunkte in der Welt
-  gang: 'gewand', // siehe grafik/figuren/gang.js
+  gang: 'laufen', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Flut',

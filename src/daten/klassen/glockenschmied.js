@@ -11,7 +11,7 @@ export const glockenschmied = {
   haut: 2,
   tuch: 3,
   hoehe: 126, // Bildpunkte in der Welt
-  gang: 'beine', // siehe grafik/figuren/gang.js
+  gang: 'laufen', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Hammer',

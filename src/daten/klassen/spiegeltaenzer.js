@@ -11,7 +11,7 @@ export const spiegeltaenzer = {
   haut: 0,
   tuch: 4,
   hoehe: 118, // Bildpunkte in der Welt
-  gang: 'beine', // siehe grafik/figuren/gang.js
+  gang: 'laufen', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Klingen',

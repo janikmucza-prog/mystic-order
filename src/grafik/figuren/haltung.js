@@ -1,9 +1,10 @@
 // Leitet aus der Bewegung einer Figur ab, wohin sie schaut, wie weit sie im Schritt ist und ob sie gerade zuschlägt.
 import { zustand } from '../../spiel/zustand.js';
-import { blickseite } from './gemalt.js';
+import { blickseite, schrittweite } from './gemalt.js';
 import { GANG } from './gang.js';
+import { ISO_B } from '../../kern/leinwand.js';
 
-const SCHRITTWEITE = 1.5; // Felder je Doppelschritt
+const FELD = ISO_B * Math.SQRT1_2; // Bildpunkte je Feld
 const gemerkt = new WeakMap(); // Figur -> letzte Haltung
 
 function wohin(o, istHeld, dx, dy, laeuft) {
@@ -15,7 +16,15 @@ function wohin(o, istHeld, dx, dy, laeuft) {
 }
 
 export function haltung(o, istHeld, figur, t) {
-  const b = gemerkt.get(o) || { x: o.x, y: o.y, strecke: 0, lauf: 0, rechts: true, weg: false };
+  const b = gemerkt.get(o) || {
+    x: o.x,
+    y: o.y,
+    strecke: 0,
+    lauf: 0,
+    rechts: true,
+    weg: false,
+    versatz: (o.x * 7.3 + o.y * 3.7) % 1,
+  };
   const [dx, dy] = [o.x - b.x, o.y - b.y];
   const weite = Math.hypot(dx, dy);
   const laeuft = weite > 0.001;
@@ -32,15 +41,17 @@ export function haltung(o, istHeld, figur, t) {
   gemerkt.set(o, b);
 
   const schlaegt = o.atk > 0;
-  const gang = GANG[figur.gang]((b.strecke / SCHRITTWEITE) * 6.283, t);
+  // Der Fuß am Boden bleibt liegen: so viel Strecke, wie die Figur in ihrer Größe je Doppelschritt schafft
+  const runden = (b.strecke * FELD) / (schrittweite(figur.bild) * figur.hoehe) + b.versatz;
+  const gang = GANG[figur.gang]({ runden, t: t + b.versatz * 9 });
   const ansicht = b.weg ? 'hinten' : schlaegt ? 'schlag' : 'vorn';
   return {
     ansicht,
     gespiegelt: b.rechts !== blickseite(figur.bild) > 0,
-    hub: gang.hub * b.lauf + (gang.schwebe || 0) + (o.sprung ? Math.sin(o.sprung.t * Math.PI) * 46 : 0),
+    hub: (gang.schwebe || 0) + (o.sprung ? Math.sin(o.sprung.t * Math.PI) * 46 : 0),
     // Von hinten gibt es kein Angriffsbild, da lehnt sich die Figur in den Schlag
-    neigung: gang.neigung * b.lauf + (schlaegt && b.weg ? 0.16 : 0),
-    schritt: schlaegt || b.lauf < 0.05 ? 0 : gang.schritt * b.lauf,
+    neigung: schlaegt && b.weg ? 0.16 : 0,
+    phase: !schlaegt && (gang.immer || b.lauf > 0.3) ? gang.phase : null,
     atem: 1 + Math.sin(t * 2.2 + b.strecke) * 0.008 * (1 - b.lauf) + (gang.puls || 0),
     vor: schlaegt ? [(b.rechts ? 1 : -1) * 6, b.weg ? -3 : 3] : [0, 0],
   };

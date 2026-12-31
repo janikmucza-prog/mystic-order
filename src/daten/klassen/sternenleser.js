@@ -11,7 +11,7 @@ export const sternenleser = {
   haut: 4,
   tuch: 4,
   hoehe: 128, // Bildpunkte in der Welt
-  gang: 'gewand', // siehe grafik/figuren/gang.js
+  gang: 'laufen', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Blitz',

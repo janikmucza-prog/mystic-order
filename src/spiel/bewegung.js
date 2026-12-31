@@ -1,55 +1,9 @@
-// Wegsuche, Sichtlinie und Bewegung des Helden.
+// Bewegung des Helden, Fluchtpunkte und Erholung.
 import { zustand } from './zustand.js';
 import { werte } from './werte.js';
 import { istBoden } from './karte.js';
 
-// Breitensuche über die Kacheln, Ergebnis sind Wegpunkte bis zum Ziel.
-export function weg(von, tx, ty) {
-  const s = [Math.floor(von.x), Math.floor(von.y)];
-  const e = [Math.floor(tx), Math.floor(ty)];
-  const vorher = { [s]: null };
-  const offen = [s];
-  while (offen.length) {
-    const p = offen.shift();
-    if (p + '' === e + '') break;
-    for (const [a, b] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ]) {
-      const n = [p[0] + a, p[1] + b];
-      if (istBoden(...n) && !(n + '' in vorher)) {
-        vorher[n] = p;
-        offen.push(n);
-      }
-    }
-  }
-  if (!(e + '' in vorher)) return [];
-  const punkte = [[tx, ty]];
-  for (let p = vorher[e]; p && vorher[p]; p = vorher[p]) punkte.unshift([p[0] + 0.5, p[1] + 0.5]);
-  return glaette(von, punkte);
-}
-
-// Lässt Wegpunkte aus, die man in gerader Linie überspringen kann, sonst liefe der Held in Treppenstufen
-function glaette(von, punkte) {
-  const kurz = [];
-  let hier = von;
-  for (let k = 0; k < punkte.length; k++) {
-    const [x, y] = punkte[k + 1] ?? [];
-    if (k + 1 < punkte.length && freieSicht(hier, { x, y })) continue;
-    kurz.push(punkte[k]);
-    hier = { x: punkte[k][0], y: punkte[k][1] };
-  }
-  return kurz;
-}
-
-// Liegt zwischen a und b nur Boden?
-export function freieSicht(a, b) {
-  const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 5);
-  for (let k = 1; k < n; k++) if (!istBoden(a.x + ((b.x - a.x) * k) / n, a.y + ((b.y - a.y) * k) / n)) return false;
-  return true;
-}
+const TEMPO = 3.4; // Felder je Sekunde
 
 // Der Punkt in gerader Linie bis weite Felder, der am weitesten von allen Gegnern entfernt ist
 export function fluchtpunkt(von, gegner, weite) {
@@ -69,18 +23,20 @@ export function bewegeHeld(dt) {
   const { held, pfad } = zustand;
   held.langsam -= dt;
   held.fest -= dt;
-  if (!pfad.length || held.fest > 0) return;
-  const [px, py] = pfad[0];
-  const dx = px - held.x;
-  const dy = py - held.y;
-  const l = Math.hypot(dx, dy);
-  const s = 3.4 * (held.langsam > 0 ? 0.5 : 1) * dt;
-  if (l <= s) {
+  if (held.fest > 0) return;
+  let strecke = TEMPO * (held.langsam > 0 ? 0.5 : 1) * dt;
+  // Was an einem Wegpunkt übrig bleibt, geht gleich in die nächste Richtung weiter, sonst ruckelt es an jeder Ecke
+  while (pfad.length && strecke > 0) {
+    const [px, py] = pfad[0];
+    const l = Math.hypot(px - held.x, py - held.y);
+    if (l > strecke) {
+      held.x += ((px - held.x) / l) * strecke;
+      held.y += ((py - held.y) / l) * strecke;
+      return;
+    }
     Object.assign(held, { x: px, y: py });
+    strecke -= l;
     pfad.shift();
-  } else {
-    held.x += (dx / l) * s;
-    held.y += (dy / l) * s;
   }
 }
 

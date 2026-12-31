@@ -7,7 +7,7 @@ import { leiste, waehleHeld } from '../src/spiel/held.js';
 import { wirke, schade, kannAngreifen } from '../src/spiel/kampf.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
 import { lasseWirken } from '../src/spiel/wirkung.js';
-import { freieSicht } from '../src/spiel/bewegung.js';
+import { freieSicht } from '../src/spiel/wegsuche.js';
 import { bewegeGegner } from '../src/spiel/gegner.js';
 import { betrete } from '../src/spiel/level.js';
 import { alsAnhang, ausAnhang } from '../src/spiel/klassenwahl.js';

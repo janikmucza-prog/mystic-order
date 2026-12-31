@@ -8,7 +8,7 @@ import { erzeuge } from '../src/spiel/gegenstand.js';
 import { sammleEin } from '../src/spiel/beute.js';
 import { schade, wirke } from '../src/spiel/kampf.js';
 import { betrete } from '../src/spiel/level.js';
-import { weg } from '../src/spiel/bewegung.js';
+import { weg } from '../src/spiel/wegsuche.js';
 
 starteSpiel();
 betrete('aschegruft');

@@ -65,15 +65,17 @@ export function zeichne(t) {
   sicht.folge();
   const welt = aktuelleWelt();
   const { boden, thema, lichter } = welt;
-  g.imageSmoothingQuality = 'high';
+  g.imageSmoothingQuality = 'low'; // Boden, Tiefe und Dunst sind weich genug, die Figuren stellen selbst um
   g.fillStyle = '#07060a';
   g.fillRect(0, 0, sicht.W, sicht.H);
+  zeichneTiefe(g, sicht, t, welt);
   inWelt(() => {
-    zeichneTiefe(g, sicht, t, welt);
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);
     zeichneUmwelt('boden', g, t);
     zeichneMarke();
+    g.imageSmoothingQuality = 'medium';
     zeichneNachTiefe(t, welt);
+    g.imageSmoothingQuality = 'low';
   });
   zeichneNebel(g, sicht, t, thema.nebel);
   const { held, effekte } = zustand;

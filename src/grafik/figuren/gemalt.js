@@ -1,11 +1,11 @@
-// Zeichnet eine gemalte Figur: Ansicht, Spiegelung, Tönung und Beinbewegung. Gleicher Anschluss für Helden und Gegner.
+// Zeichnet eine gemalte Figur: stehend, zuschlagend oder im Schritt, gespiegelt und getönt. Gleicher Anschluss für Helden und Gegner.
 import { bild } from '../bilder.js';
 import { masse } from '../masse.js';
-import { backe } from '../../kern/leinwand.js';
+import { sicht } from '../sicht.js';
+import { gangbild } from './gangbilder.js';
 
 export const ANSICHTEN = ['vorn', 'hinten', 'schlag'];
-const HUEFTE = 0.56; // Anteil der Höhe über den Beinen
-const STREIFEN = 14;
+const [BILDER, SPALTEN] = [16, 8]; // Aufteilung der Schrittraster aus werkzeuge/gehe.py
 const TOENUNG = {
   treffer: 'rgba(255,190,170,.55)',
   kalt: 'rgba(60,130,230,.45)',
@@ -14,70 +14,65 @@ const TOENUNG = {
 };
 
 export const blickseite = (name) => masse.figuren[name]?.blick ?? 1;
+export const schrittweite = (name) => masse.figuren[name]?.geht?.weite || 1.2; // in Körperhöhen je Doppelschritt
 
-const getoente = new Map();
-function hole(name, ansicht, toenung, ton) {
-  const pfad = `figuren/${name}-${ansicht}`;
-  const b = bild(pfad);
-  if (!b || (!toenung && !ton)) return b;
-  const key = pfad + toenung + ton;
-  if (!getoente.has(key))
-    getoente.set(
-      key,
-      backe(
-        b.width,
-        b.height,
-        (g) => {
-          g.drawImage(b, 0, 0);
-          if (ton) {
-            g.globalCompositeOperation = 'multiply';
-            g.fillStyle = ton;
-            g.fillRect(0, 0, b.width, b.height);
-            g.globalCompositeOperation = 'destination-in';
-            g.drawImage(b, 0, 0);
-          }
-          if (!toenung) return;
-          g.globalCompositeOperation = 'source-atop';
-          g.fillStyle = TOENUNG[toenung];
-          g.fillRect(0, 0, b.width, b.height);
-        },
-        1,
-      ),
-    );
-  return getoente.get(key);
-}
-
-// Beine in schmalen Streifen: das vordere Bein wird länger, das hintere kürzer, dazwischen geht es weich über
-function zeichneBeine(g, b, x, y, w, h, fuss, schritt) {
-  const oben = h * HUEFTE;
-  g.drawImage(b, 0, 0, b.width, b.height * HUEFTE, x, y, w, oben + 0.5);
-  for (let k = 0; k < STREIFEN; k++) {
-    const mitte = ((k + 0.5) / STREIFEN) * w - fuss;
-    const seite = Math.max(-1, Math.min(1, mitte / (w * 0.12)));
-    const laenge = 1 + seite * schritt * 0.11 - Math.abs(schritt) * 0.05;
-    const [sx, sb] = [(k / STREIFEN) * b.width, b.width / STREIFEN];
-    const [zx, zb] = [x + (k / STREIFEN) * w, w / STREIFEN];
-    g.drawImage(b, sx, b.height * HUEFTE, sb, b.height * (1 - HUEFTE), zx, y + oben, zb + 0.4, (h - oben) * laenge);
+// Welcher Ausschnitt welchen Bildes gerade dran ist: { b, sx, sy, sw, sh, m }
+function ausschnitt(name, { ansicht, phase }) {
+  const geht = masse.figuren[name]?.geht;
+  const raster = phase != null && geht && gangbild(name, ansicht);
+  if (raster) {
+    const k = Math.floor(phase * BILDER) % BILDER;
+    const [sw, sh] = [raster.width / SPALTEN, raster.height / (BILDER / SPALTEN)];
+    return { b: raster, sx: (k % SPALTEN) * sw, sy: Math.floor(k / SPALTEN) * sh, sw, sh, m: geht[ansicht] };
   }
+  const b = bild(`figuren/${name}-${ansicht}`);
+  const m = masse.figuren[name]?.[ansicht];
+  return b && m && { b, sx: 0, sy: 0, sw: b.width, sh: b.height, m };
 }
 
-// lage: { ansicht, gespiegelt, toenung, ton, hub, neigung, schritt, atem, tauche (Bildpunkte unter Wasser) }
+const farbtopf = document.createElement('canvas');
+const f = farbtopf.getContext('2d');
+
+// Färbt den Ausschnitt in einer kleinen Hilfsfläche ein, in der Größe, in der er gleich erscheint
+function faerbe(a, breite, hoch, toenung, ton) {
+  const k = Math.min(sicht.Z * sicht.feinheit, a.sh / hoch);
+  const [w, h] = [Math.ceil(breite * k), Math.ceil(hoch * k)];
+  if (farbtopf.width < w || farbtopf.height < h)
+    Object.assign(farbtopf, { width: Math.max(w, farbtopf.width), height: Math.max(h, farbtopf.height) });
+  const male = () => f.drawImage(a.b, a.sx, a.sy, a.sw, a.sh, 0, 0, w, h);
+  const fuelle = (art, farbe) => {
+    f.globalCompositeOperation = art;
+    f.fillStyle = farbe;
+    f.fillRect(0, 0, w, h);
+  };
+  f.globalCompositeOperation = 'source-over';
+  f.clearRect(0, 0, farbtopf.width, farbtopf.height);
+  male();
+  if (ton) {
+    fuelle('multiply', ton);
+    f.globalCompositeOperation = 'destination-in';
+    male();
+  }
+  if (toenung) fuelle('source-atop', TOENUNG[toenung]);
+  return { b: farbtopf, sx: 0, sy: 0, sw: w, sh: h };
+}
+
+// lage: { ansicht, phase (0 bis 1 oder null im Stand), gespiegelt, toenung, ton, hub, neigung, atem, tauche (Bildpunkte unter Wasser) }
 export function zeichneGemalt(g, name, hoehe, lage, x, y) {
-  const b = hole(name, lage.ansicht, lage.toenung, lage.ton);
-  const m = masse.figuren[name]?.[lage.ansicht];
-  if (!b || !m) return;
-  const [breite, hoch, fuss] = m.map((v) => v * hoehe);
-  const unten = (m[3] ?? 0.04) * hoehe; // so weit reicht das Bild unter den Standpunkt
+  let a = ausschnitt(name, lage);
+  if (!a) return;
+  const [breite, hoch, fuss] = a.m.map((v) => v * hoehe);
+  const unten = (a.m[3] ?? 0.04) * hoehe; // so weit reicht das Bild unter den Standpunkt
+  if (lage.toenung || lage.ton) a = faerbe(a, breite, hoch, lage.toenung, lage.ton);
   g.save();
   if (lage.tauche) {
     g.beginPath();
-    g.rect(x - 200, y - 400, 400, 400 + unten);
+    g.rect(x - 200, y - 400, 400, 400 + 0.04 * hoehe);
     g.clip();
   }
   g.translate(x, y + unten - lage.hub + (lage.tauche || 0));
   g.scale(lage.gespiegelt ? -1 : 1, lage.atem);
   g.rotate(lage.neigung);
-  if (lage.schritt) zeichneBeine(g, b, -fuss, -hoch, breite, hoch, fuss, lage.schritt);
-  else g.drawImage(b, -fuss, -hoch, breite, hoch);
+  g.drawImage(a.b, a.sx, a.sy, a.sw, a.sh, -fuss, -hoch, breite, hoch);
   g.restore();
 }

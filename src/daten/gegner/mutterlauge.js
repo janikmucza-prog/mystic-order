@@ -9,7 +9,7 @@ export const mutterlauge = {
   goldChance: 1,
   bonusBeute: true,
   hoehe: 235,
-  gang: 'gewand',
+  gang: 'laufen',
   nah: 1.7,
   sinne: 8,
   ruft: 'krustling',

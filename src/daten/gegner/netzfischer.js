@@ -8,7 +8,7 @@ export const netzfischer = {
   schaden: 7,
   goldChance: 0.6,
   hoehe: 124,
-  gang: 'beine',
+  gang: 'laufen',
   wurf: 'netz',
   bremst: 1.2,
 };

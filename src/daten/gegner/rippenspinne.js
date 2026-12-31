@@ -9,5 +9,5 @@ export const rippenspinne = {
   goldChance: 0.4,
   sinne: 6,
   hoehe: 88,
-  gang: 'huschen',
+  gang: 'laufen',
 };

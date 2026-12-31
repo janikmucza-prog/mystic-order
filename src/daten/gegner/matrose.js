@@ -8,7 +8,7 @@ export const matrose = {
   schaden: 5,
   goldChance: 0.6,
   hoehe: 116,
-  gang: 'beine',
+  gang: 'laufen',
   bild: 'skelett',
   ton: '#6d9c8c',
 };

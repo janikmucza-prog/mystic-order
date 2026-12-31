@@ -11,7 +11,7 @@ export const dornenjaeger = {
   haut: 1,
   tuch: 2,
   hoehe: 120, // Bildpunkte in der Welt
-  gang: 'beine', // siehe grafik/figuren/gang.js
+  gang: 'laufen', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Bolzen',

@@ -7,7 +7,10 @@ export const bild = (pfad) => geladen.get(pfad);
 async function lade(pfad) {
   const antwort = await fetch(`bilder/${pfad}.webp`);
   if (!antwort.ok) throw new Error(`Bild fehlt: ${pfad}`);
-  const adresse = URL.createObjectURL(await antwort.blob());
+  const blob = await antwort.blob();
+  // Fertig entpackt, damit das erste Zeichnen nicht stockt
+  if (globalThis.createImageBitmap) return geladen.set(pfad, await createImageBitmap(blob));
+  const adresse = URL.createObjectURL(blob);
   const b = new Image();
   await new Promise((gut, schlecht) => {
     b.onload = gut;
@@ -15,6 +18,12 @@ async function lade(pfad) {
     b.src = adresse;
   });
   geladen.set(pfad, b);
+}
+
+// Gibt ein Bild wieder frei, zum Beispiel wenn seine Figur im Level nicht vorkommt
+export function vergiss(pfad) {
+  geladen.get(pfad)?.close?.();
+  geladen.delete(pfad);
 }
 
 export const ladeBilder = (pfade) =>

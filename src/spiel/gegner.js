@@ -1,7 +1,7 @@
 // Gegner bewegen und angreifen lassen. Was eine Art tut, steht in spiel/verhalten/.
 import { zustand, neuerGegner } from './zustand.js';
 import { istBoden } from './karte.js';
-import { freieSicht } from './bewegung.js';
+import { freieSicht } from './wegsuche.js';
 import { verletzeHeld } from './kampf.js';
 import { VERHALTEN } from './verhalten/verzeichnis.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';

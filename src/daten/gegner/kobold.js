@@ -8,5 +8,5 @@ export const kobold = {
   schaden: 4,
   goldChance: 0.6,
   hoehe: 92,
-  gang: 'beine',
+  gang: 'laufen',
 };

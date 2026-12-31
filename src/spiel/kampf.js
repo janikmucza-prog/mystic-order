@@ -1,7 +1,8 @@
 // Schaden, Erfahrung und Fähigkeiten.
 import { zustand, sage } from './zustand.js';
 import { werte, noetigeErfahrung, FLUCH } from './werte.js';
-import { freieSicht, fluchtpunkt } from './bewegung.js';
+import { fluchtpunkt } from './bewegung.js';
+import { freieSicht } from './wegsuche.js';
 import { benutzen } from './inventar.js';
 import { lasseFallen } from './beute.js';
 import { FAEHIGKEITEN } from '../daten/faehigkeiten.js';

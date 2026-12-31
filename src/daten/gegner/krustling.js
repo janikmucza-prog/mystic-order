@@ -8,5 +8,5 @@ export const krustling = {
   schaden: 2.2,
   goldChance: 0.2,
   hoehe: 62,
-  gang: 'huschen',
+  gang: 'laufen',
 };

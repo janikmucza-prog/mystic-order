@@ -3,7 +3,7 @@ import { zustand } from '../../spiel/zustand.js';
 import { klasseVon } from '../../spiel/held.js';
 import { GEGNER } from '../../daten/gegner/verzeichnis.js';
 
-const RITTER = { bild: 'ritter', name: 'Ritter', hoehe: 120, gang: 'beine' };
+const RITTER = { bild: 'ritter', name: 'Ritter', hoehe: 120, gang: 'laufen' };
 
 export function figurVon(art) {
   if (art !== 'held') return { bild: art, ...GEGNER[art] };

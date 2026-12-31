@@ -3,7 +3,7 @@
 ```
 index.html           nur Aufbau der Seite
 klassenwahl.html     Entwurf der Klassenwahl, eigene Seite; öffnet index.html und übergibt die Figur im Adressanhang
-bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur vorn, hinten, schlag)
+bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur vorn, hinten, schlag und die Schrittraster geht-vorn, geht-hinten)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
 css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel)
@@ -20,11 +20,12 @@ src/spiel/umwelt/    je Gefahr eines Ortes eine Datei: Flut, Bruch, Fallen, Gewi
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
-src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang
+src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang, Schrittbilder
 src/ui/              Leiste, Menü, Eingabe, Symbole
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
-werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, gerendert mit rendere.py
+werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, gerendert mit rendere.py und rendere-gang.py
+werkzeuge/gehen/     Schrittbilder aus gemalten Figuren: Gelenke, Lauf, Zerlegen, Verbiegen; gestartet mit gehe.py
 ```
 
 ## Wer darf wen kennen
@@ -53,6 +54,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Wetter in `grafik/teilchen.js` |
 | Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
 | Gangart        | `grafik/figuren/gang.js` |
+| Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
 | Fähigkeit      | `leiste` der Klasse in `daten/klassen/`, Zeichen in `ui/klassensymbole.js`; neue Wirkung im Anschluss in `spiel/kampf.js` |
 
@@ -69,7 +71,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Flug und Treffer von Geschossen  | `spiel/geschosse.js` |
 | Wer gespielt wird, Startwerte    | `spiel/held.js`      |
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
-| Wegsuche und Bewegung des Helden | `spiel/bewegung.js`  |
+| Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
+| Bewegung des Helden              | `spiel/bewegung.js`  |
 | Bewegung und Angriffe der Gegner | `spiel/gegner.js`    |
 | Wo Boden ist                     | `spiel/karte.js`, Formen in `spiel/grundriss.js` |
 | Gefahren eines Ortes             | `spiel/umwelt.js` und `spiel/umwelt/` |

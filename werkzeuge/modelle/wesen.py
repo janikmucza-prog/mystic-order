@@ -52,8 +52,20 @@ def laternengeist(schlag):
     kette((-0.2, 0.1, 1.2), (0.35, 0.05, 0.75), e, 0.07, 0.1)
 
 
-def rippenspinne(schlag):
-    """Brustkorb, der auf Knochenbeinen läuft."""
+SCHRITT, STAND = 0.8, 0.55  # Felder je Doppelschritt, Anteil mit Bodenkontakt
+
+
+def tritt(p):
+    """Weg eines Spinnenfußes (vor, hoch): am Boden gleichmäßig zurück, in der Luft im Bogen nach vorn."""
+    a = SCHRITT * STAND / 2
+    if p < STAND:
+        return a * (1 - 2 * p / STAND), 0
+    u = (p - STAND) / (1 - STAND)
+    return -a * math.cos(math.pi * u), 0.28 * math.sin(math.pi * u)
+
+
+def rippenspinne(schlag, phase=None):
+    """Brustkorb, der auf Knochenbeinen läuft. phase 0..1: Stelle im Doppelschritt."""
     random.seed(5)
     k, f = knochen(), fleisch()
     z = 0.78 if schlag else 0.62
@@ -74,6 +86,11 @@ def rippenspinne(schlag):
             p = ort(-0.25 + i * 0.18, 0.08)
             knie = p + Vector((s * 0.48, a * 0.35, 0.42 + (0.15 if hoch else 0)))
             fuss = Vector((s * (0.42 if hoch else 0.92), a * 0.9 - (0.35 if hoch else 0), 1.2 if hoch else 0))
+            if phase is not None:
+                # Immer vier Beine stehen, die anderen vier greifen vor
+                vor, auf = tritt((phase + (i + (s > 0)) % 2 * 0.5) % 1)
+                fuss += Vector((0, -vor, auf))
+                knie += Vector((0, -vor * 0.45, auf * 0.6))
             rohr([p, p.lerp(knie, 0.5) + Vector((0, 0, 0.03)), knie], [0.045, 0.03, 0.045], k, 4)
             rohr([knie, knie.lerp(fuss, 0.4) + Vector((s * 0.05, 0, 0.03)), fuss], [0.045, 0.028, 0.004], k, 4)
     _schaedel(ort(-0.68, 0.1), 1.25, k, 0.06 if schlag else 0)

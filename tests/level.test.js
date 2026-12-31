@@ -10,7 +10,7 @@ import { betrete, pruefeAusgang } from '../src/spiel/level.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { bewegeGegner } from '../src/spiel/gegner.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
-import { weg } from '../src/spiel/bewegung.js';
+import { weg } from '../src/spiel/wegsuche.js';
 import { wirke } from '../src/spiel/kampf.js';
 import { VERHALTEN } from '../src/spiel/verhalten/verzeichnis.js';
 import { UMWELT } from '../src/spiel/umwelt/verzeichnis.js';

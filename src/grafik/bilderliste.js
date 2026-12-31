@@ -3,6 +3,7 @@ import { THEMEN } from './themen/verzeichnis.js';
 import { masse } from './masse.js';
 import { texturnamen } from './texturen.js';
 import { ANSICHTEN } from './figuren/gemalt.js';
+import { gangpfade } from './figuren/gangbilder.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 
 export const bilderliste = (heldenbild) => [
@@ -11,4 +12,5 @@ export const bilderliste = (heldenbild) => [
   ...[heldenbild, ...Object.entries(GEGNER).map(([art, g]) => g.bild || art)].flatMap((f) =>
     ANSICHTEN.map((a) => `figuren/${f}-${a}`),
   ),
+  ...gangpfade(heldenbild),
 ];
