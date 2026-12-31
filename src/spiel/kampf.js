@@ -39,7 +39,7 @@ function belohne(m) {
 
 // schleichend: Gift und Ähnliches, das niemanden taumeln lässt
 export function schade(m, menge, schleichend = false) {
-  if (m.hp <= 0) return;
+  if (m.hp <= 0 || zustand.bann?.m === m) return; // wer an der Kette hängt, ist nicht mehr zu treffen
   const s = Math.max(1, Math.round(menge * (m.fluch > 0 ? m.fluchkraft || FLUCH : 1) * (zugVon(m)?.panzer || 1)));
   if (!schleichend) raube(Math.min(s, m.hp));
   m.hp -= s;
@@ -47,15 +47,20 @@ export function schade(m, menge, schleichend = false) {
   m.hit = 0.25;
   zustand.texte.push({ x: m.x, y: m.y, s, t: 1 });
   if (!schleichend) erschuettere(m, s, zustand.held);
-  if (m.hp > 0) return;
+  if (m.hp <= 0) besiege(m);
+}
+
+// Der Kampf gegen m ist gewonnen. gebannt: er liegt nicht am Boden, sondern im Gefäß des Helden, siehe bannen.js
+export function besiege(m, gebannt = false) {
   zustand.gegner.splice(zustand.gegner.indexOf(m), 1);
-  melde('gefallen', m);
+  if (!gebannt) melde('gefallen', m);
   belohne(m);
   feiere(m);
-  if (!m.gerufen) lasseFallen(m);
+  if (!m.gerufen && !m.wesen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
   // Wer Beine hat, stürzt und bleibt liegen, alles andere zerstiebt
-  if (GEGNER[m.art].gang !== 'laufen') zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
+  if (gebannt) zustand.effekte.push({ k: 'klang', x: m.x, y: m.y, t: 0 });
+  else if (GEGNER[m.art].gang !== 'laufen') zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
   else zustand.gefallene = [...zustand.gefallene, wirfNieder(m)].slice(-LIEGEN);
   gibErfahrung(Math.round(GEGNER[m.art].erfahrung * m.kraft * (m.elite ? ERFAHRUNG : 1)));
   melde('geaendert');

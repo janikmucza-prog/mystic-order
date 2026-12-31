@@ -12,6 +12,8 @@ import { klassenname } from './spiel/held.js';
 import { grundangriff } from './spiel/leiste.js';
 import { kannAngreifen } from './spiel/ziele.js';
 import { bewegeDiener } from './spiel/diener.js';
+import { rechneBann } from './spiel/bannen.js';
+import { rechneGefaess } from './spiel/gefaess.js';
 import { bewegeGeschosse } from './spiel/geschosse.js';
 import { lasseWirken } from './spiel/wirkung.js';
 import { bewegeHeld, verfolge, erhole } from './spiel/bewegung.js';
@@ -31,6 +33,7 @@ import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
 import { starteUebersicht, aktualisiereUebersicht } from './ui/uebersicht.js';
+import { starteGefaess, aktualisiereGefaess } from './ui/gefaess.js';
 import { zeigeTitel, zeigeMoment } from './ui/titel.js';
 import { starteMenue, aktualisiereMenueknopf } from './ui/menue.js';
 import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
@@ -62,6 +65,7 @@ starteMenue(() => gesichert);
 starteKoennen();
 starteEingabe();
 starteBeutenamen();
+starteGefaess();
 starteUebersicht();
 bei('geaendert', () => {
   aktualisiereLeiste();
@@ -76,6 +80,12 @@ bei('stufe', () =>
 );
 bei('sieg', ({ name }) => zeigeMoment(name, 'bezwungen', 'sieg'));
 bei('aufgehoben', ({ n, item }) => item?.einzig && zeigeMoment(n, 'Einzigartiger Fund', 'fund'));
+bei('gebunden', (w) => zeigeMoment(w.name, 'dient dir. Es hat dich nicht darum gebeten', 'fund'));
+bei('losgerissen', (w) => zeigeMoment(w.name, 'hat sich losgerissen!', 'sieg'));
+bei('befreit', ({ w, neu }) =>
+  zeigeMoment(`${w.name} ist frei`, neu ? 'Sein Dank bleibt bei dir' : 'Es dreht sich noch einmal um', 'aufstieg'),
+);
+bei('befreit', schliesse);
 bei('portal', schliesse);
 bei('besuch', besuche);
 bei('tod', () => {
@@ -124,6 +134,8 @@ function rechne(dt) {
   lasseWirken(dt);
   bewegeGeschosse(dt);
   bewegeDiener(dt);
+  rechneBann(dt);
+  rechneGefaess(dt);
   bewegeGegner(dt);
   rechneUmwelt(dt);
   erhole(dt);
@@ -155,6 +167,7 @@ function bild(jetzt) {
   }
   aktualisiereLeiste();
   aktualisiereBeutenamen();
+  aktualisiereGefaess();
   zeichne(jetzt / 1000);
   hoereOrt(jetzt / 1000);
   aktualisiereUebersicht();

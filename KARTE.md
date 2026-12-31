@@ -53,6 +53,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Neu            | Eintragen in                                                                 |
 | -------------- | ---------------------------------------------------------------------------- |
 | Gegenstand     | `daten/gegenstaende.js` (`GRUND`), bei neuem Bild auch `ui/symbole.js`       |
+| Wesen, das man bannen kann | `daten/wesen.js`, neue Tat auch in `spiel/taten.js`                 |
 | Eigenschaft für Funde | `daten/gegenstaende.js` (`ZUSAETZE`), Wert aus `daten/boni.js`        |
 | Einzigartiges Stück | `daten/einzigartig.js`                                                  |
 | Namen seltener Funde | `daten/namen.js`                                                       |
@@ -88,6 +89,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Frage                            | Datei                |
 | -------------------------------- | -------------------- |
 | Schaden, Verteidigung, Höchstwerte | `spiel/werte.js`     |
+| Bannen: wer reif ist, wie lange die Kette zieht | `spiel/bannen.js` |
+| Gebundene Wesen, Groll, Losreißen, Freilassen | `spiel/gefaess.js`, ihre Boni in `spiel/gaben.js`, ihre Taten in `spiel/taten.js` |
 | Zufallsgegenstände, Chancen je Seltenheit | `spiel/gegenstand.js` |
 | Platz im Beutel, Größen          | `spiel/fachwerk.js`  |
 | Vergleich mit dem Angelegten     | `spiel/vergleich.js`, Anzeige `ui/stuecke.js` |

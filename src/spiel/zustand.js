@@ -67,6 +67,10 @@ export const zustand = {
   zonen: [], // siehe spiel/zonen.js
   spaeter: [], // { rest, tu }
   diener: [], // siehe spiel/diener.js
+  gebunden: [], // { art, name, grad, elite, groll 0 bis 100, ruhe, pause, draussen }, siehe spiel/gefaess.js
+  begleiter: 0, // welches der gebundenen Wesen der Knopf ruft
+  befreit: new Set(), // Arten, die schon einmal freigelassen wurden
+  bann: null, // { m, t, dauer }, solange die Kette an einem Gegner zieht
   traenke: {}, // noch wirkende Tränke, siehe spiel/trank.js
   angelegt: {},
   beutel: [],

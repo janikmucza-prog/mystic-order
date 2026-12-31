@@ -30,3 +30,6 @@ h3{margin:10px 0 8px;font-variant:small-caps;letter-spacing:.12em;color:#c9b27a}
 #panel header span,#panel header button{white-space:nowrap;flex:none}#panel header b{min-width:0}
 @media(max-width:500px){#panel header{gap:8px;flex-wrap:wrap}#panel header b{flex:1 0 100%}#panel header span{margin-right:auto}#panel header button{padding-left:10px;padding-right:10px}}
 .beutel .info{margin-top:8px}@media(max-width:700px){.cols .beutel{order:-1}}
+.cols .wesen{position:relative;flex:1 1 260px;max-width:340px;min-height:220px;margin-top:12px;padding:12px;background:#0b0907d9;border:1px solid #4d4436}.wesen.gewaehlt{border-color:#e6c46a;box-shadow:0 0 14px #e0a03055}.wesen.leer{display:grid;place-items:center;text-align:center;opacity:.6}
+.wesen img{float:right;height:128px;margin:-4px 0 4px 8px;filter:drop-shadow(0 4px 8px #000)}.wesen h3{margin:0}.wesen p{margin:8px 0;line-height:1.4}.wesen em{font-style:normal;color:#8fa8ff}.wesen .dank{font-size:14px;opacity:.8}
+.groll{clear:both;height:10px;background:#000;border:1px solid #4d4436}.groll i{display:block;height:100%}.reihe{display:flex;flex-wrap:wrap;gap:8px}.info.schmal p{margin:4px 0}

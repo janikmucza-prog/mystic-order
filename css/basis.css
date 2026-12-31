@@ -38,3 +38,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #titel{padding:0 16px}#titel small{display:block;margin-top:4px;font-size:.42em;letter-spacing:.06em;color:#d9cba4}
 #titel.aufstieg{color:#ffd978;text-shadow:0 2px 8px #000,0 0 34px #ffb93a}#titel.sieg{color:#e9d6b0;text-shadow:0 2px 8px #000,0 0 30px #a83a1e}#titel.fund{color:#f09a4c;text-shadow:0 2px 8px #000,0 0 30px #e2863a}
 #inv.frei{color:#ffe9a8;border-color:#e0b050;box-shadow:0 0 18px #e0a03099}
+#gefaess{pointer-events:auto;min-height:44px;padding:10px 16px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#c9b27a;border:5px ridge #756a54;border-radius:2px;background:#15120eee}#gefaess[hidden]{display:none}
+#wesen,#bannen{position:fixed;left:14px;touch-action:none;color:#f0e2bd;text-shadow:0 1px 3px #000}#wesen[hidden],#bannen[hidden]{display:none}
+#wesen{bottom:calc(clamp(118px,17vw,160px) + 18px);width:84px;height:84px;padding:0;border:3px solid #0c0a08;border-radius:50%;background:#15120e;opacity:.85}#wesen.draussen{opacity:1;box-shadow:0 0 18px #e0a03088}#wesen:active{transform:scale(.94)}
+#wesen i{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 61%,#000 62%);mask:radial-gradient(circle,transparent 61%,#000 62%)}#wesen img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;object-position:50% 8%;border-radius:50%}
+#wesen b{position:absolute;left:-10px;right:-10px;bottom:-8px;font-size:14px}#wesen u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font:bold 28px Georgia}
+#bannen{bottom:calc(clamp(118px,17vw,160px) + 124px);width:108px;height:64px;border:4px ridge #c9a45c;border-radius:4px;background:radial-gradient(#5a4316,#171006);font-weight:bold;font-size:17px;letter-spacing:.06em;animation:bannen 1s ease-in-out infinite alternate}@keyframes bannen{to{box-shadow:0 0 26px #ffbe4aaa;border-color:#ffe09a}}
+@media(max-width:700px){#top #inv span{display:none}#wesen{bottom:134px}#bannen{bottom:236px}#gefaess{padding:8px 10px;font-size:12px;letter-spacing:.1em}}

@@ -39,6 +39,7 @@ export function betrete(id, ort) {
     geschosse: [],
     gefallene: [],
     vorgemerkt: null,
+    bann: null,
     effekte: [],
     zonen: [],
     spaeter: [],

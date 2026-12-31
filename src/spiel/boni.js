@@ -1,7 +1,8 @@
-// Zählt zusammen, was Fähigkeiten und Ausrüstung dem Helden gerade geben: dauerhafte, die laufende Aura, zeitweilige Segen.
+// Zählt zusammen, was Fähigkeiten, Ausrüstung und Wesen dem Helden gerade geben: dauerhafte, die laufende Aura, zeitweilige Segen.
 import { zustand } from './zustand.js';
 import { BONI } from '../daten/boni.js';
 import { ATTRIBUTE } from '../daten/gegenstaende.js';
+import { alleGaben } from './gaben.js';
 import { gelernte, rang, verstaerkung } from './koennen.js';
 
 const GESTEIGERT = (id, bonus) => Object.entries(bonus).map(([k, v]) => [k, v * verstaerkung(id)]);
@@ -20,6 +21,7 @@ export function boni(angelegt = zustand.angelegt) {
   for (const f of gelernte()) if (f.bonus && (f.art === 'passiv' || zustand.aura === f.id)) dazu(bonusVon(f));
   for (const s of Object.values(zustand.segen)) dazu(s.bonus);
   for (const it of Object.values(angelegt)) if (it) dazu(ausStueck(it));
+  alleGaben().forEach(dazu);
   for (const [k, [, , hoechstens]] of Object.entries(BONI)) if (hoechstens) summe[k] = Math.min(hoechstens, summe[k]);
   return summe;
 }

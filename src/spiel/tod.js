@@ -28,6 +28,7 @@ export function stirb() {
     traenke: {},
     segen: {},
     diener: [],
+    bann: null,
     zonen: [],
     spaeter: [],
     leben: 0,

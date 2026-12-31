@@ -44,6 +44,10 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Licht aus Feuerschalen, Wandfackeln, Kerzen, Laternen, Leuchtpilzen, Glutrissen und kalten Deckenrissen,
   dazu Staub, Funken, Ascheflocken, Dunst und Glühwürmchen
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
+- Bannen, die eigene Mechanik des Spiels: Geschwächte Gegner (auch Elite-Gegner) zieht man mit einer Kette aus Licht in
+  das Gefäß seiner Klasse, etwa die Glocke des Glockenschmieds. Drei Wesen haben Platz, jedes gibt einen Bonus, eines
+  kämpft als Begleiter mit und hat eine eigene Tat. Dienst macht Groll: Er stärkt das Wesen, bis es sich losreißt und
+  gegen den Helden wendet. Wer es freilässt, behält für immer einen Teil seiner Gabe
 - Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
   besonderer Eigenschaft und guter Beute
 - Übersichtskarte über dem Spielbild, die sich beim Laufen aufdeckt und je Ort gemerkt wird

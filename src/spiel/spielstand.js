@@ -5,6 +5,7 @@ import { istEndgueltig } from './tod.js';
 import { alleFaehigkeiten } from './koennen.js';
 import { BEUTEL, TRUHE, richteEin } from './fachwerk.js';
 import { GRUND, PLAETZE } from '../daten/gegenstaende.js';
+import { WESEN } from '../daten/wesen.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 
 const FASSUNG = 1; // erhöhen, wenn sich der Aufbau ändert, und alte Stände in stelleHer umrechnen
@@ -51,6 +52,9 @@ export function packe() {
     belegung: [...zustand.belegung],
     aura: zustand.aura,
     bezwungen: [...zustand.bezwungen],
+    gebunden: zustand.gebunden.map(({ art, name, grad, elite, groll }) => ({ art, name, grad, elite, groll })),
+    begleiter: zustand.begleiter,
+    befreit: [...zustand.befreit],
   };
 }
 
@@ -66,6 +70,14 @@ function stelleKoennenHer({ stufe, rang, koennenpunkte, belegung, aura, bezwunge
   zustand.aura = gueltig(aura);
 }
 
+function stelleWesenHer({ gebunden = [], begleiter = 0, befreit = [] }) {
+  zustand.gebunden = gebunden
+    .filter((w) => WESEN[w?.art])
+    .map((w) => ({ ...w, grad: w.grad || 1, groll: w.groll || 0, ruhe: 0, pause: 0, draussen: false }));
+  zustand.begleiter = zustand.gebunden[begleiter] ? begleiter : 0;
+  zustand.befreit = new Set(befreit.filter((art) => WESEN[art]));
+}
+
 export function stelleHer(stand) {
   for (const z of ZAHLEN) if (Number.isFinite(stand[z])) zustand[z] = stand[z];
   for (const a in zustand.attribute)
@@ -78,6 +90,7 @@ export function stelleHer(stand) {
   zustand.leichen = (stand.leichen || []).map((l) => ({ angelegt: jePlatz(l.angelegt, packeAus) }));
   zustand.erkundet = packeErkundungAus(stand.erkundet);
   stelleKoennenHer(stand);
+  stelleWesenHer(stand);
   zustand.entdeckt = new Set((stand.entdeckt || []).filter((id) => LEVEL[id]));
 }
 

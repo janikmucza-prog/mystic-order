@@ -54,6 +54,28 @@ export const GERAEUSCHE = {
     glocke(k, 220, 0.4, 2);
     [659, 880, 1109, 1760].forEach((f, n) => glocke({ ...k, t: k.t + 0.14 + n * 0.11 }, f, 0.13, 1.7));
   },
+  // Glieder rasseln immer schneller, darunter steigt ein Ton. dauer: so lange zieht die Kette
+  kette(k, dauer) {
+    for (let n = 0; n < 11; n++) {
+      const spaeter = dauer * (1 - (1 - n / 11) ** 1.6);
+      rausche(k, { von: 2100 + Math.random() * 1700, q: 7, dauer: 0.05, laut: 0.5, spaeter });
+    }
+    toene(k, { welle: 'triangle', von: 150, nach: 430, dauer, laut: 0.16, anstieg: dauer * 0.6, beben: [7, 0.02] });
+  },
+  // Das Schloss fällt zu, das Gefäß klingt nach
+  gebunden(k) {
+    rausche(k, { von: 1500, nach: 420, q: 2, dauer: 0.12, laut: 0.7 });
+    glocke(k, 174, 0.35, 3);
+    glocke({ ...k, t: k.t + 0.05 }, 261, 0.14, 2.4);
+  },
+  losgerissen(k) {
+    for (let n = 0; n < 6; n++) rausche(k, { von: 3400 - n * 300, q: 5, dauer: 0.09, laut: 0.6, spaeter: n * 0.035 });
+    toene(k, { welle: 'sawtooth', von: 210, nach: 70, dauer: 0.8, laut: 0.35, beben: [17, 0.08] });
+  },
+  befreit(k) {
+    [392, 494, 587, 784].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.18 }, f, 0.09, 2.6));
+    rausche(k, { von: 900, nach: 3800, q: 1.4, dauer: 1.6, laut: 0.12, anstieg: 0.8 });
+  },
   trank(k) {
     for (let n = 0; n < 4; n++)
       toene(k, { von: 210 + n * 25, nach: 460 + n * 40, dauer: 0.08, laut: 0.3, spaeter: n * 0.1, anstieg: 0.015 });
