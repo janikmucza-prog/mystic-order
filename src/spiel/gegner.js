@@ -4,12 +4,15 @@ import { istBoden } from './karte.js';
 import { freieSicht } from './wegsuche.js';
 import { verletzeHeld } from './kampf.js';
 import { VERHALTEN } from './verhalten/verzeichnis.js';
-import { GEGNER } from '../daten/gegner/verzeichnis.js';
+import { artVon, nachTreffer } from './elite.js';
+import { weckeRudel } from './aufstellung.js';
+import { draenge } from './gedraenge.js';
 import { abstand } from '../kern/mathe.js';
 import { holeAus, rechneSchlag, brichAb } from './schlag.js';
 import { taumle } from './treffer.js';
 import { melde } from '../kern/ereignisse.js';
 
+const RUDELWEITE = 11; // Felder, aus denen ein gewecktes Rudel herbeiläuft
 const RUFT = 0.45; // Anteil der Schläge, bei denen ein Gegner laut wird
 
 // Der Anschluss k, mit dem ein Verhalten auf das Spiel wirkt
@@ -33,7 +36,7 @@ function anschluss(m, art, dt) {
       if (istBoden(m.x + (held.x - m.x) * s, m.y)) m.x += (held.x - m.x) * s;
       if (istBoden(m.x, m.y + (held.y - m.y) * s)) m.y += (held.y - m.y) * s;
     },
-    verletze: verletzeHeld,
+    verletze: (menge) => nachTreffer(m, held, verletzeHeld(menge)),
     wirf: (form, menge, danach) =>
       zustand.geschosse.push({ x: m.x, y: m.y, ziel: held, art: form, menge, danach, winkel: 0 }),
     verbuendete: (r) => zustand.gegner.filter((o) => o !== m && abstand(o, m) < r),
@@ -62,8 +65,12 @@ export function bewegeGegner(dt) {
       m.takt -= dt; // die Pausen der besonderen Taten laufen weiter
       continue;
     }
-    const art = { ...GEGNER[m.art], schaden: GEGNER[m.art].schaden * m.kraft };
+    const art = artVon(m);
     const k = anschluss(m, art, dt);
-    if (k.abstand < Math.max(m.wach ? 9 : 0, art.sinne || 4.5)) VERHALTEN[art.verhalten](m, art, k);
+    const weit = m.rudel && m.wach ? RUDELWEITE : m.wach ? 9 : 0;
+    if (k.abstand >= Math.max(weit, art.sinne || 4.5)) continue;
+    weckeRudel(m, zustand.gegner);
+    VERHALTEN[art.verhalten](m, art, k);
   }
+  draenge(zustand.gegner, zustand.held, dt);
 }

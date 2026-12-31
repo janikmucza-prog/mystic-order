@@ -4,6 +4,7 @@ import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { wasserBei } from '../spiel/umwelt/gezeiten.js';
 import { ISO_B, iso, oval } from '../kern/leinwand.js';
 import { rund } from './effekte.js';
+import { zugVon } from '../spiel/elite.js';
 import { figurVon } from './figuren/verzeichnis.js';
 import { haltung } from './figuren/haltung.js';
 import { zeichneGemalt } from './figuren/gemalt.js';
@@ -35,6 +36,15 @@ function zeichneRinge(g, o, istHeld, x, y, r) {
   if (istHeld && o.langsam > 0) zeichneRing(g, x, y, '#7d9a86', r - 4, 3);
 }
 
+// Schein am Boden, an dem ein Elite-Gegner schon von weitem zu erkennen ist
+function zeichneAura(g, x, y, r, t, farbe) {
+  g.globalAlpha = 0.45 + Math.sin(t * 3) * 0.2;
+  zeichneRing(g, x, y, farbe, r + 6, 2.5);
+  g.globalAlpha *= 0.35;
+  oval(g, x, y, r + 6, (r + 6) / 2, farbe);
+  g.globalAlpha = 1;
+}
+
 // Warnung vor einem Flächenangriff: der Kreis füllt sich, bis er losbricht
 function zeichneAnsage(g, o, x, y) {
   const r = o.weite * FELD;
@@ -52,13 +62,17 @@ function zeichneWelle(g, o, x, y) {
 }
 
 function zeichneLeben(g, o, figur, x, y) {
-  const b = GROSS.includes(figur.verhalten) ? 150 : 42;
+  const b = GROSS.includes(figur.verhalten) ? 150 : o.elite ? 92 : 42;
   const oben = y - figur.hoehe - 12;
   if (zustand.ziel === o || b > 42) {
     g.textAlign = 'center';
     g.font = 'bold 14px Palatino,Georgia';
-    g.fillStyle = '#e4d3a8';
-    g.fillText(figur.name, x, oben - 6);
+    g.fillStyle = zugVon(o)?.farbe || '#e4d3a8';
+    g.fillText(figur.name, x, oben - (o.elite ? 20 : 6));
+    if (o.elite) {
+      g.font = '12px Palatino,Georgia';
+      g.fillText(zugVon(o).name, x, oben - 6);
+    }
   }
   if (o.hp >= o.max) return;
   g.fillStyle = '#000c';
@@ -68,7 +82,7 @@ function zeichneLeben(g, o, figur, x, y) {
 }
 
 export function zeichneFigur(g, o, art, t) {
-  const figur = figurVon(art);
+  const figur = figurVon(art, o.elite);
   if (istVerborgen(o, figur)) return zeichneBlasen(g, o, t);
   const [x, y] = iso(o.x, o.y);
   const istHeld = art === 'held';
@@ -77,6 +91,7 @@ export function zeichneFigur(g, o, art, t) {
   if (o.welle != null) zeichneWelle(g, o, x, y);
   if (o.ansage > 0) zeichneAnsage(g, o, x, y);
   g.drawImage(schatten, x - r * 1.5, y - r * 0.7, r * 3, r * 1.4);
+  if (o.elite) zeichneAura(g, x, y, r, t, zugVon(o).farbe);
   zeichneRinge(g, o, istHeld, x, y, r);
   const tauche = figur.gang === 'schweben' ? 0 : wasserBei(zustand.umwelt.gezeiten, o.x, o.y) * 16;
   const bild = { ...lage, toenung: toenung(o), ton: figur.ton || '', tauche };

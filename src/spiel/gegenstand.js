@@ -26,3 +26,9 @@ export function zufallsGegenstand(mitBonus) {
   const art = arten[wuerfle(0, arten.length - 1)];
   return erzeuge(art, GRUND[art].slot ? q : 0);
 }
+
+// Ein Ausrüstungsstück mit fester Güte: 1 magisch, 2 selten
+export function besonderer(q) {
+  const arten = Object.keys(GRUND).filter((a) => GRUND[a].slot);
+  return erzeuge(arten[wuerfle(0, arten.length - 1)], q);
+}

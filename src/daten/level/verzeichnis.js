@@ -3,7 +3,8 @@
 //   Gelände (Formen siehe spiel/grundriss.js): raeume [x, y, breite, hoehe], kreise [x, y, r], ringe [x, y, r, breite],
 //   wege [breite, [x, y], [x, y], ...], loecher [x, y, r], bloecke [x, y] (Mauer im Raum),
 //   fackeln [x, y], objekte [x, y, art, sperrradius], kulisse [x, y, art] (außerhalb des Geländes),
-//   gegner [x, y, art], beute [x, y, art, seltenheit],
+//   gegner [x, y, art], rudel [x, y, art, anzahl (sonst 5 bis 8)] für kleine Gegner,
+//   elite [x, y, art, eigenschaft (daten/elite.js), name], gehört zum Rudel in seiner Nähe, beute [x, y, art, seltenheit],
 //   umwelt [name] (spiel/umwelt/), dazu senken, fallen, dornen, mitte je nach Gefahr,
 //   leute [x, y, name] (daten/leute.js), sicher (kein Kampf), portal { ort, an } und ruhe [x, y] (Leichname) nur in der Siedlung,
 //   ausgaenge { ort, nach (Level), an (Ankunft dort), bild (Objekt, sonst treppe), nachSieg (Gegner, der erst fallen muss) }

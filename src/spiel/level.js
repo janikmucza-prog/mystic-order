@@ -1,6 +1,7 @@
 // Level betreten und verlassen. Jedes Level merkt sich seine Gegner und seine Beute.
-import { zustand, neuerGegner } from './zustand.js';
+import { zustand } from './zustand.js';
 import { karte, ladeKarte } from './karte.js';
+import { stelleAuf } from './aufstellung.js';
 import { lege } from './beute.js';
 import { staerkeVon } from './werte.js';
 import { beginneUmwelt } from './umwelt.js';
@@ -19,7 +20,7 @@ export function betrete(id, ort) {
   if (!karte.sicher) raeumeLager();
   const alt = besucht.get(id);
   // Ein leergeräumtes Level ist bei der Rückkehr wieder bevölkert
-  zustand.gegner = alt?.gegner.length ? alt.gegner : karte.gegner.map((g) => neuerGegner(g, staerkeVon(karte.grad)));
+  zustand.gegner = alt?.gegner.length ? alt.gegner : stelleAuf(karte, staerkeVon(karte.grad));
   zustand.beute = alt?.beute ?? [];
   if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
   const [x, y] = ort ?? karte.start;

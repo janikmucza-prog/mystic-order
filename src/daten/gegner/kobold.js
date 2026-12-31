@@ -7,6 +7,7 @@ export const kobold = {
   tempo: 1.5,
   schaden: 4,
   goldChance: 0.6,
+  beuteChance: 0.3,
   stoff: 'fleisch',
   stimme: 'quieken',
   hoehe: 92,

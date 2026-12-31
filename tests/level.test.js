@@ -29,6 +29,8 @@ test('In jedem Level ist alles vom Start aus erreichbar', () => {
     const dazu = [...(l.fallen || []), ...(l.dornen || [])];
     const orte = [
       ...l.gegner,
+      ...(l.rudel || []),
+      ...(l.elite || []),
       ...l.beute,
       ...l.fackeln,
       ...frei,

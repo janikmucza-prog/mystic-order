@@ -1,13 +1,17 @@
 // Der gesamte veränderliche Spielstand. Es gibt ihn genau einmal.
-import { GEGNER } from '../daten/gegner/verzeichnis.js';
+import { volleLeben } from './elite.js';
 
-export const neuerGegner = ([x, y, art], kraft = 1) => ({
+// elite: { zug, name } oder nichts, siehe daten/elite.js
+export const neuerGegner = ([x, y, art, elite = null], kraft = 1) => ({
   x,
   y,
   art,
   kraft, // vervielfacht Leben, Schaden und Erfahrung, siehe staerkeVon in werte.js
-  hp: Math.round(GEGNER[art].leben * kraft),
-  max: Math.round(GEGNER[art].leben * kraft),
+  elite,
+  rudel: 0, // Nummer der Gruppe, 0: allein
+  eile: 1, // kleiner Unterschied im Tempo, damit ein Rudel nicht im Gleichschritt läuft
+  hp: volleLeben(art, elite, kraft),
+  max: volleLeben(art, elite, kraft),
   hit: 0,
   zuckt: 0, // Sekunden, die er nach einem Treffer stillsteht
   taumelt: 0, // Sekunden, die ein harter Treffer noch nachwirkt, siehe treffer.js

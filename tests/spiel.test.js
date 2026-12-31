@@ -39,7 +39,10 @@ test('Weggeworfenes wird nicht sofort wieder aufgehoben', () => {
 
 test('Besiegte Gegner lassen Beute fallen und geben Erfahrung', () => {
   const beute = zustand.beute.length;
-  schade(zustand.gegner[0], 999);
+  schade(
+    zustand.gegner.find((m) => m.art === 'brocken' && !m.elite),
+    999,
+  );
   assert.ok(zustand.beute.length > beute);
   assert.ok(zustand.erfahrung > 0);
 });

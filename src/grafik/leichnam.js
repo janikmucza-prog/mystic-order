@@ -13,8 +13,8 @@ const KIPPT = 0.38; // Sekunden bis zum Liegen
 const zwischen = (a, b, p) => a + (b - a) * p;
 
 // art: 'held' oder Gegnerart, seit: Sekunden seit dem Tod
-export function zeichneLeichnam(g, x, y, art, seit) {
-  const figur = figurVon(art);
+export function zeichneLeichnam(g, x, y, art, seit, elite) {
+  const figur = figurVon(art, elite);
   const b = bild(`figuren/${figur.bild}-vorn`);
   if (!b) return;
   const k = figur.hoehe / b.height;

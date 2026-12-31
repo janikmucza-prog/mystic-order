@@ -15,6 +15,8 @@ const LEERES_LEVEL = {
   umwelt: [],
   mitte: null,
   leute: [],
+  rudel: [],
+  elite: [],
   sicher: false,
 };
 

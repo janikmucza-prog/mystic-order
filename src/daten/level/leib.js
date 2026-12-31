@@ -70,8 +70,6 @@ export const leib = {
     [13.2, 25.6],
   ],
   gegner: [
-    [14.5, 6, 'rippenspinne'],
-    [16, 6.4, 'rippenspinne'],
     [24.5, 8.5, 'fleischbrocken'],
     [26, 6.4, 'nebelqualle'],
     [23.6, 7, 'rippenspinne'],
@@ -81,12 +79,15 @@ export const leib = {
     [17, 14.4, 'nebelqualle'],
     [19.4, 15, 'rippenspinne'],
     [8, 14, 'kokon'],
-    [7, 15.6, 'rippenspinne'],
     [9.4, 13.4, 'nebelqualle'],
-    [6, 22.6, 'fleischbrocken'],
     [5, 23.4, 'rippenspinne'],
     [22.6, 25, 'herz'],
   ],
+  rudel: [
+    [15.2, 6.2, 'rippenspinne', 5],
+    [7.6, 15, 'krustling'],
+  ],
+  elite: [[6, 22.6, 'fleischbrocken', 'saugend', 'Der Schlinger']],
   beute: [
     [25.4, 9.6, 'breit', 2],
     [28.6, 14.6, 'harnisch', 2],

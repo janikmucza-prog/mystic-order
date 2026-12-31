@@ -43,7 +43,7 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
     if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(w.bild, w.x, w.y, w.w, w.h)]);
   for (const l of zustand.gefallene)
     if (sicht.sieht(...iso(l.x, l.y)))
-      liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), l.art, l.t)]);
+      liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), l.art, l.t, l.elite)]);
   for (const l of leichenHier()) {
     const ort = iso(l.x, l.y);
     const seit = zustand.tot && l === leichenHier().at(-1) ? zustand.tot.t : 1;

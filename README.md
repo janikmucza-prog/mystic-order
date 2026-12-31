@@ -32,6 +32,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
+- Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
+  besonderer Eigenschaft und guter Beute
 - Reiseliste im Menü, um jeden Ort direkt anzusehen
 - Gegner lassen Gold und Gegenstände fallen
 - Menü für Charakter und Beutel: anlegen, ablegen, vergleichen
@@ -41,11 +43,10 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 Als Nächstes, in dieser Reihenfolge:
 
-1. Gegnergruppen: kleine Gegner in Rudeln von 5 bis 8, dazu Elite-Gegner (Kampfdauer etwa 10 Sekunden)
-2. Heiltränke füllen das Leben nach und nach statt auf einen Schlag
-3. Fähigkeitenbäume für alle sechs Klassen
-4. Beute ausbauen, Gürtel für Tränke
-5. Große offene Marsch mit Wegsteinen
+1. Heiltränke füllen das Leben nach und nach statt auf einen Schlag
+2. Fähigkeitenbäume für alle sechs Klassen
+3. Beute ausbauen, Gürtel für Tränke
+4. Große offene Marsch mit Wegsteinen
 
 Außerdem:
 

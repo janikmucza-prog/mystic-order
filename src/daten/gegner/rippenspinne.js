@@ -7,6 +7,7 @@ export const rippenspinne = {
   tempo: 1.7,
   schaden: 5,
   goldChance: 0.4,
+  beuteChance: 0.35,
   sinne: 6,
   stoff: 'knochen',
   stimme: 'klappern',

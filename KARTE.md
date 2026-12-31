@@ -61,6 +61,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
 | Gangart        | `grafik/figuren/gang.js` |
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
+| Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
 | Tafel im Spiel | Ansicht an `oeffne` in `ui/tafel.js` geben, wie in `ui/besuch.js` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
@@ -83,6 +84,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Ausholen, Treffpunkt, Schlagdauer | `spiel/schlag.js` |
 | Taumeln, Rückstoß, Zusammenzucken | `spiel/treffer.js`  |
 | Härte der Gegner je Grad         | `haerteVon` in `spiel/werte.js` |
+| Aufstellung, Größe der Rudel     | `spiel/aufstellung.js` |
+| Abstand der Gegner voneinander   | `spiel/gedraenge.js` |
+| Werte der Elite-Gegner           | `spiel/elite.js`     |
 | Sterben, Leichname, Erwachen     | `spiel/tod.js`       |
 | Speichern und Laden              | `spiel/spielstand.js`, Figurenliste in `spiel/klassenwahl.js` |
 | Preise und Ware                  | `spiel/handel.js`    |

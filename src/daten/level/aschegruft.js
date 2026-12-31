@@ -45,13 +45,13 @@ export const aschegruft = {
   ],
   gegner: [
     [9, 4, 'skelett'],
-    [16, 6, 'skelett'],
     [18, 8, 'brocken'],
-    [8, 16, 'kobold'],
-    [11, 18, 'skelett'],
-    [17, 17, 'brocken'],
-    [9, 8, 'kobold'],
   ],
+  rudel: [
+    [16.5, 6, 'skelett', 5],
+    [8.5, 16.5, 'kobold'],
+  ],
+  elite: [[17, 17, 'brocken', 'rasend', 'Morr der Erstbegrabene']],
   beute: [
     [4.5, 8.5, 'breit', 1],
     [18.5, 4.5, 'ring', 2],

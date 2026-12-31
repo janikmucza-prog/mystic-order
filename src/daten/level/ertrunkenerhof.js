@@ -78,8 +78,6 @@ export const ertrunkenerhof = {
     [31.8, 15.2, 'laterne'],
   ],
   gegner: [
-    [14.5, 7.5, 'matrose'],
-    [18.5, 7, 'matrose'],
     [24.5, 7.5, 'netzfischer'],
     [12.5, 13, 'laternengeist'],
     [17, 14.5, 'schlickkriecher'],
@@ -92,10 +90,13 @@ export const ertrunkenerhof = {
     [5.5, 17, 'matrose'],
     [6, 20.5, 'nebelqualle'],
     [19.5, 27, 'siegelbinder'],
-    [17.5, 28, 'matrose'],
-    [21, 28.2, 'matrose'],
     [29.5, 14, 'siegelbinder'],
   ],
+  rudel: [
+    [15.5, 7.4, 'matrose', 5],
+    [19, 28, 'matrose', 6],
+  ],
+  elite: [[20.6, 27.4, 'matrose', 'saugend', 'Kapitän Holm']],
   beute: [
     [19.5, 28.2, 'platte', 1],
     [7.5, 21.8, 'ring', 2],

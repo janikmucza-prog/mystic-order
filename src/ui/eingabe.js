@@ -1,5 +1,6 @@
 // Finger auf der Spielfläche: antippen greift an, spricht an, holt Beute oder läuft hin, liegen lassen läuft dem Finger nach.
 import { zustand } from '../spiel/zustand.js';
+import { naechsterGegner } from '../spiel/kampf.js';
 import { wegInDieNaehe } from '../spiel/wegsuche.js';
 import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { ISO_B, ISO_H, iso } from '../kern/leinwand.js';
@@ -11,13 +12,19 @@ import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
 import { offeneAusgaenge } from '../spiel/level.js';
 
-const trifftGegner = (px, py) =>
-  zustand.gegner.find((m) => {
-    const figur = figurVon(m.art);
-    if (istVerborgen(m, figur)) return false;
+// Stehen mehrere unter dem Finger, gilt der, dessen Mitte am nächsten liegt
+function trifftGegner(px, py) {
+  let [bester, nah] = [null, Infinity];
+  for (const m of zustand.gegner) {
+    const figur = figurVon(m.art, m.elite);
+    if (istVerborgen(m, figur)) continue;
     const [x, y] = iso(m.x, m.y);
-    return Math.abs(px - x) < Math.max(34, figur.hoehe * 0.3) && py > y - figur.hoehe && py < y + 14;
-  });
+    if (Math.abs(px - x) > Math.max(34, figur.hoehe * 0.3) || py < y - figur.hoehe - 6 || py > y + 14) continue;
+    const d = Math.hypot(px - x, py - (y - figur.hoehe / 2));
+    if (d < nah) [bester, nah] = [m, d];
+  }
+  return bester;
+}
 
 const trifftBeute = (px, py) =>
   zustand.beute.find((l) => {
@@ -43,6 +50,7 @@ function trifftOrt(px, py) {
 
 const GEHALTEN = 180; // ab so vielen Millisekunden gilt der Finger als liegen gelassen
 const TAKT = 110; // so oft wird der Weg zum liegenden Finger neu gesucht
+const WEITERKAEMPFEN = 5.5; // Felder, in denen der nächste Gegner gesucht wird
 const GEZOGEN = 26; // Bildpunkte, ab denen ein Finger, der auf etwas getippt hat, stattdessen lenkt
 let finger = null; // { nr, x, y, seit, gesucht, von: Anfang, solange er noch auf etwas Angetipptem liegt }
 
@@ -61,6 +69,7 @@ function tippe(e) {
   zustand.wunsch = zustand.ziel ? null : trifftBeute(px, py) || null;
   zustand.besuch = zustand.ziel || zustand.wunsch ? null : trifftPerson(px, py) || null;
   finger = { nr: e.pointerId, x: e.clientX, y: e.clientY, seit: e.timeStamp, gesucht: 0, von: [e.clientX, e.clientY] };
+  finger.kampf = !!zustand.ziel;
   const punkt = zustand.ziel || zustand.wunsch || zustand.besuch;
   if (punkt) return laufeZu(punkt.x, punkt.y);
   const ort = trifftOrt(px, py);
@@ -78,7 +87,11 @@ export function folgeFinger(jetzt) {
   if (!finger || zustand.pause || zustand.tot || jetzt - finger.seit < GEHALTEN || jetzt - finger.gesucht < TAKT)
     return;
   if (finger.von) {
-    if (Math.hypot(finger.x - finger.von[0], finger.y - finger.von[1]) < GEZOGEN) return;
+    if (Math.hypot(finger.x - finger.von[0], finger.y - finger.von[1]) < GEZOGEN) {
+      // Liegt der Finger nach einem Sieg noch, geht es mit dem nächsten Gegner weiter
+      if (finger.kampf) zustand.ziel ||= naechsterGegner(WEITERKAEMPFEN);
+      return;
+    }
     finger.von = null;
     Object.assign(zustand, { ziel: null, wunsch: null, besuch: null });
   }

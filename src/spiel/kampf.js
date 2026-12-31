@@ -13,6 +13,7 @@ import { FAEHIGKEITEN } from '../daten/faehigkeiten.js';
 import { istVerborgen } from './verhalten/verzeichnis.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { wuerfle, abstand } from '../kern/mathe.js';
+import { zugVon, ERFAHRUNG } from './elite.js';
 import { melde } from '../kern/ereignisse.js';
 
 const LIEGEN = 24; // so viele Gefallene bleiben höchstens liegen
@@ -20,7 +21,7 @@ const LIEGEN = 24; // so viele Gefallene bleiben höchstens liegen
 // schleichend: Gift und Ähnliches, das niemanden taumeln lässt
 export function schade(m, menge, schleichend = false) {
   if (m.hp <= 0) return;
-  const s = Math.max(1, Math.round(menge * (m.fluch > 0 ? FLUCH : 1)));
+  const s = Math.max(1, Math.round(menge * (m.fluch > 0 ? FLUCH : 1) * (zugVon(m)?.panzer || 1)));
   m.hp -= s;
   m.wach = true;
   m.hit = 0.25;
@@ -33,19 +34,20 @@ export function schade(m, menge, schleichend = false) {
   if (zustand.ziel === m) zustand.ziel = null;
   zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
   if (GEGNER[m.art].gang === 'laufen')
-    zustand.gefallene = [...zustand.gefallene, { x: m.x, y: m.y, art: m.art, t: 0 }].slice(-LIEGEN);
-  gibErfahrung(Math.round(GEGNER[m.art].erfahrung * m.kraft));
+    zustand.gefallene = [...zustand.gefallene, { x: m.x, y: m.y, art: m.art, elite: m.elite, t: 0 }].slice(-LIEGEN);
+  gibErfahrung(Math.round(GEGNER[m.art].erfahrung * m.kraft * (m.elite ? ERFAHRUNG : 1)));
   melde('geaendert');
 }
 
-// Schaden am Helden. Ohne Leben fällt er, siehe spiel/tod.js
+// Schaden am Helden, gibt den verlorenen Anteil seines vollen Lebens zurück. Ohne Leben fällt er, siehe spiel/tod.js
 export function verletzeHeld(menge) {
-  if (zustand.tot) return;
+  if (zustand.tot) return 0;
   const w = werte();
   const s = menge * w.durchlass * haerteVon(karte.grad);
   zustand.leben = Math.max(0, zustand.leben - s);
   spuere(zustand.held, s, w.maxLeben);
   if (!zustand.leben) stirb();
+  return s / w.maxLeben;
 }
 
 function gibErfahrung(menge) {
@@ -64,6 +66,8 @@ const sichtbar = (radius) =>
   zustand.gegner
     .filter((m) => abstand(m, zustand.held) < radius && !istVerborgen(m, GEGNER[m.art]) && freieSicht(zustand.held, m))
     .sort((a, b) => abstand(a, zustand.held) - abstand(b, zustand.held));
+
+export const naechsterGegner = (radius) => sichtbar(radius)[0] || null;
 
 // Das angetippte Ziel, wenn es erreichbar ist, sonst der nächste sichtbare Gegner
 function zielIn(radius) {
