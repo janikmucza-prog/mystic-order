@@ -5,8 +5,18 @@ Arbeitstitel im Spiel: **Aschegruft** (aktueller Stand: Entwurf).
 
 ## Starten
 
-`index.html` im Browser öffnen. Es braucht eine Internetverbindung, weil
-three.js (r128) von cdnjs geladen wird.
+```
+npm start
+```
+
+Dann `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht
+nicht, weil das Spiel aus Modulen besteht. Es braucht eine Internetverbindung,
+weil three.js (r128) von cdnjs geladen wird.
+
+## Entwickeln
+
+`npm test` prüft die Spielregeln und den Aufbau (Schichten, Dateilänge).
+Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md).
 
 ## Stand
 

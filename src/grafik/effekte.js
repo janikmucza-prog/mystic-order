@@ -1,0 +1,85 @@
+// Feuer, Frost, Staub und Fackelflammen.
+import { backe, linie, vieleck } from '../kern/leinwand.js';
+import { rnd } from '../kern/mathe.js';
+
+export const rund = (stopps) =>
+  backe(128, 128, (g) => {
+    const q = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    stopps.forEach((s) => q.addColorStop(...s));
+    g.fillStyle = q;
+    g.fillRect(0, 0, 128, 128);
+  });
+
+const ART = {
+  feuer: {
+    bild: rund([
+      [0, 'rgba(255,240,190,.95)'],
+      [0.3, 'rgba(255,140,30,.6)'],
+      [1, 'rgba(150,20,0,0)'],
+    ]),
+    weite: 250,
+    anzahl: 70,
+    groesse: 26,
+    modus: 'lighter',
+  },
+  frost: {
+    bild: rund([
+      [0, 'rgba(220,240,255,.95)'],
+      [0.35, 'rgba(70,140,255,.5)'],
+      [1, 'rgba(0,20,120,0)'],
+    ]),
+    weite: 250,
+    anzahl: 70,
+    groesse: 18,
+    modus: 'lighter',
+  },
+  staub: {
+    bild: rund([
+      [0, 'rgba(150,135,115,.8)'],
+      [1, 'rgba(60,50,40,0)'],
+    ]),
+    weite: 45,
+    anzahl: 18,
+    groesse: 18,
+    modus: 'source-over',
+  },
+};
+
+export function zeichneEffekt(g, f, x, y) {
+  const art = ART[f.k];
+  g.globalCompositeOperation = art.modus;
+  g.globalAlpha = Math.max(0, 1 - f.t * f.t);
+  for (let k = 0; k < art.anzahl; k++) {
+    const a = (k / art.anzahl) * 6.283 + rnd(k, 1);
+    const m = art.weite * f.t * (0.75 + rnd(k, 2) * 0.35);
+    const R = art.groesse * (1 - f.t * 0.4) * (0.6 + rnd(k, 3));
+    g.drawImage(art.bild, x + Math.cos(a) * m - R, y - 16 + (Math.sin(a) * m) / 2 - R * 1.2, 2 * R, 2.4 * R);
+  }
+  g.globalAlpha = 1;
+  g.globalCompositeOperation = 'source-over';
+}
+
+export function zeichneFackel(g, x, y, t, i, j) {
+  linie(g, x, y, x, y - 34, '#15100c', 5);
+  linie(g, x - 8, y, x, y - 10, '#15100c', 3);
+  linie(g, x + 8, y, x, y - 10, '#15100c', 3);
+  vieleck(
+    g,
+    [
+      [x - 10, y - 42],
+      [x + 10, y - 42],
+      [x + 5, y - 32],
+      [x - 5, y - 32],
+    ],
+    '#241a12',
+  );
+  g.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 9; k++) {
+    const p = (t * 1.5 + k / 9 + i * 0.37) % 1;
+    const r = 13 * (1 - p) + 3;
+    g.globalAlpha = 1 - p * p;
+    g.drawImage(ART.feuer.bild, x + Math.sin(t * 7 + k * 2.1 + j) * 5 * p - r, y - 45 - p * 30 - r, 2 * r, 2 * r);
+  }
+  g.globalAlpha = 1;
+  g.globalCompositeOperation = 'source-over';
+}
