@@ -18,7 +18,7 @@ starteSpiel({ klasse: 'dornenjaeger', name: 'Vael' });
 
 const ort = (level, x, y) => {
   betrete(level);
-  Object.assign(zustand, { gegner: [], leben: 60, geschosse: [], pfad: [] });
+  Object.assign(zustand, { gegner: [], leben: 60, tot: null, geschosse: [], pfad: [] });
   Object.assign(zustand.held, { x, y, langsam: 0, fest: 0 });
 };
 const laufe = (s, tu) => {
@@ -146,7 +146,7 @@ test('Druckwelle des Herzens trifft nur, wer in Sicht steht', () => {
   betrete('leib');
   const herz = zustand.gegner.find((m) => m.art === 'herz');
   const welle = (x, y) => {
-    Object.assign(zustand, { gegner: [herz], leben: 60, geschosse: [] });
+    Object.assign(zustand, { gegner: [herz], leben: 60, tot: null, geschosse: [] });
     Object.assign(zustand.held, { x, y });
     Object.assign(herz, { takt: 0, ansage: 0, welle: null, schuss: 99 });
     laufe(3, alles);

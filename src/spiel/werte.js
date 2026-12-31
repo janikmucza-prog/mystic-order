@@ -27,6 +27,11 @@ export const FLUCH = 1.5; // Schaden an verfluchten Gegnern
 export const noetigeErfahrung = (stufe) => stufe * 100;
 export const werte = () => berechne(zustand);
 
+export function heileGanz() {
+  const w = werte();
+  Object.assign(zustand, { leben: w.maxLeben, mana: w.maxMana });
+}
+
 // Nach Änderungen an Ausrüstung oder Attributen: Leben und Mana begrenzen.
 export function begrenze() {
   const w = werte();

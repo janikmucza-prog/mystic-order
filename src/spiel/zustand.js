@@ -32,6 +32,7 @@ export const zustand = {
   pfad: [],
   ziel: null, // angegriffener Gegner
   wunsch: null, // angetippte Beute
+  besuch: null, // angesprochene Person, { x, y, id }
   marke: null, // Ziel-Ring am Boden
   pause: false,
   stufe: 1,
@@ -44,6 +45,11 @@ export const zustand = {
   schutz: 0, // Sekunden mit weniger Schaden
   angelegt: {},
   beutel: [],
+  truhe: [],
+  leichen: [], // { level, x, y, angelegt }, siehe spiel/tod.js
+  tot: null, // { ort, verloren }, solange der Held gefallen ist
+  portal: null, // offenes Rückkehrportal, siehe spiel/portal.js
+  entdeckt: new Set(), // betretene Level
   leben: 0,
   mana: 0,
 };

@@ -1,4 +1,4 @@
-// Finger auf der Spielfläche: antippen greift an, holt Beute oder läuft hin, liegen lassen läuft dem Finger nach.
+// Finger auf der Spielfläche: antippen greift an, spricht an, holt Beute oder läuft hin, liegen lassen läuft dem Finger nach.
 import { zustand } from '../spiel/zustand.js';
 import { wegInDieNaehe } from '../spiel/wegsuche.js';
 import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
@@ -6,6 +6,10 @@ import { ISO_B, ISO_H, iso } from '../kern/leinwand.js';
 import { flaeche, sicht } from '../grafik/sicht.js';
 import { kaesten } from '../grafik/beschriftung.js';
 import { figurVon } from '../grafik/figuren/verzeichnis.js';
+import { masse } from '../grafik/masse.js';
+import { anwesende } from '../spiel/leute.js';
+import { leichenHier } from '../spiel/tod.js';
+import { offeneAusgaenge } from '../spiel/level.js';
 
 const trifftGegner = (px, py) =>
   zustand.gegner.find((m) => {
@@ -21,6 +25,22 @@ const trifftBeute = (px, py) =>
     return k && px > k[0] - 8 && px < k[0] + k[2] + 8 && py > k[1] - 8 && py < k[1] + k[3] + 14;
   });
 
+// Trifft der Finger etwas, das an (x, y) steht und so hoch und breit ist?
+const steht = (px, py, x, y, breit, hoch) => Math.abs(px - x) < breit && py > y - hoch && py < y + 16;
+
+const trifftPerson = (px, py) =>
+  anwesende().find((p) => {
+    const m = masse.objekte[p.bild];
+    return steht(px, py, ...iso(p.x, p.y), Math.max(34, (m.hoehe * m.breite) / 2), m.hoehe + 24);
+  });
+
+// Leichname und Ausgänge: hinlaufen genügt, der Rest geschieht von selbst
+function trifftOrt(px, py) {
+  const l = leichenHier().find((o) => steht(px, py, ...iso(o.x, o.y), 54, 50));
+  if (l) return [l.x, l.y];
+  return offeneAusgaenge().find((a) => steht(px, py, ...iso(...a.ort), 42, a.portal ? 150 : 80))?.ort;
+}
+
 const GEHALTEN = 180; // ab so vielen Millisekunden gilt der Finger als liegen gelassen
 const TAKT = 110; // so oft wird der Weg zum liegenden Finger neu gesucht
 let finger = null; // { nr, x, y, seit, gesucht }
@@ -34,12 +54,15 @@ function laufeZu(tx, ty) {
 const aufBoden = ([px, py]) => [px / ISO_B + py / ISO_H, py / ISO_H - px / ISO_B];
 
 function tippe(e) {
-  if (zustand.pause) return;
+  if (zustand.pause || zustand.tot) return;
   const [px, py] = sicht.zurWelt(e.clientX, e.clientY);
   zustand.ziel = trifftGegner(px, py) || null;
   zustand.wunsch = zustand.ziel ? null : trifftBeute(px, py) || null;
-  const punkt = zustand.ziel || zustand.wunsch;
+  zustand.besuch = zustand.ziel || zustand.wunsch ? null : trifftPerson(px, py) || null;
+  const punkt = zustand.ziel || zustand.wunsch || zustand.besuch;
   if (punkt) return laufeZu(punkt.x, punkt.y);
+  const ort = trifftOrt(px, py);
+  if (ort) return laufeZu(...ort);
   laufeZu(...aufBoden([px, py]));
   finger = { nr: e.pointerId, x: e.clientX, y: e.clientY, seit: e.timeStamp, gesucht: 0 };
 }
@@ -50,7 +73,8 @@ const lasseLos = (e) => {
 
 // Je Bild aufgerufen: solange der Finger liegt, läuft der Held ihm nach
 export function folgeFinger(jetzt) {
-  if (!finger || zustand.pause || jetzt - finger.seit < GEHALTEN || jetzt - finger.gesucht < TAKT) return;
+  if (!finger || zustand.pause || zustand.tot || jetzt - finger.seit < GEHALTEN || jetzt - finger.gesucht < TAKT)
+    return;
   finger.gesucht = jetzt;
   laufeZu(...aufBoden(sicht.zurWelt(finger.x, finger.y)));
 }

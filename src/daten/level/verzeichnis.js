@@ -5,7 +5,9 @@
 //   fackeln [x, y], objekte [x, y, art, sperrradius], kulisse [x, y, art] (außerhalb des Geländes),
 //   gegner [x, y, art], beute [x, y, art, seltenheit],
 //   umwelt [name] (spiel/umwelt/), dazu senken, fallen, dornen, mitte je nach Gefahr,
+//   leute [x, y, name] (daten/leute.js), sicher (kein Kampf), portal { ort, an } und ruhe [x, y] (Leichname) nur in der Siedlung,
 //   ausgaenge { ort, nach (Level), an (Ankunft dort), bild (Objekt, sonst treppe), nachSieg (Gegner, der erst fallen muss) }
+import { pfahlheim } from './pfahlheim.js';
 import { brackwiesen } from './brackwiesen.js';
 import { aschegruft } from './aschegruft.js';
 import { krustenpfad } from './krustenpfad.js';
@@ -18,6 +20,7 @@ import { laugenkammer } from './laugenkammer.js';
 import { leib } from './leib.js';
 
 export const LEVEL = {
+  pfahlheim,
   brackwiesen,
   aschegruft,
   krustenpfad,
@@ -29,4 +32,4 @@ export const LEVEL = {
   laugenkammer,
   leib,
 };
-export const ERSTES_LEVEL = 'brackwiesen';
+export const SIEDLUNG = 'pfahlheim'; // hier beginnt das Spiel, hier erwacht, wer gefallen ist

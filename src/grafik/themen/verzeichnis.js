@@ -4,6 +4,7 @@
 //   saum { hinten, vorn (Objekte am Rand), dichte, weit }. steg: Farbe über Stegen.
 // Stimmung: boden (Bild in bilder/texturen/), flecken (grafik/flecken.js), dunkel (Farbe der Dunkelheit), heldlicht (Radius),
 //   glut (Fackelschein 'r,g,b'), nebel { farbe, kraft }, teilchen (grafik/teilchen.js)
+import { dorf } from './dorf.js';
 import { marsch } from './marsch.js';
 import { gruft } from './gruft.js';
 import { kruste } from './kruste.js';
@@ -15,4 +16,4 @@ import { turm } from './turm.js';
 import { lauge } from './lauge.js';
 import { leib } from './leib.js';
 
-export const THEMEN = { marsch, gruft, kruste, hof, stollen, wald, strand, turm, lauge, leib };
+export const THEMEN = { dorf, marsch, gruft, kruste, hof, stollen, wald, strand, turm, lauge, leib };

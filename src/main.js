@@ -1,7 +1,11 @@
 // Verdrahtung und Spielschleife. Hier steht keine Spielregel.
 import { zustand } from './spiel/zustand.js';
 import { starteSpiel } from './spiel/start.js';
-import { ausAnhang } from './spiel/klassenwahl.js';
+import { ausAnhang, figurenliste } from './spiel/klassenwahl.js';
+import { ablage, packe } from './spiel/spielstand.js';
+import { pruefeLeichen, istEndgueltig } from './spiel/tod.js';
+import { pruefeBesuch } from './spiel/leute.js';
+import { browserspeicher } from './kern/speicher.js';
 import { leiste, klassenname } from './spiel/held.js';
 import { kannAngreifen } from './spiel/kampf.js';
 import { bewegeGeschosse } from './spiel/geschosse.js';
@@ -19,26 +23,52 @@ import { halteGangbilder } from './grafik/figuren/gangbilder.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { zeigeTitel } from './ui/titel.js';
-import { starteMenue, zeigeMenue, schliesse } from './ui/menue.js';
+import { starteMenue } from './ui/menue.js';
+import { zeige, schliesse } from './ui/tafel.js';
+import { besuche } from './ui/besuch.js';
+import { zeigeTod } from './ui/tod.js';
 
-starteSpiel(ausAnhang(location.hash));
+const figur = ausAnhang(location.hash);
+const speicher = browserspeicher();
+const platz = ablage(speicher, figur?.id);
+let gesichert = platz.geht;
+starteSpiel(figur, platz.lies());
+
+// Gesichert wird bei jeder Änderung, damit auch ein plötzliches Schließen nichts kostet
+function sichere() {
+  gesichert = platz.schreibe(packe());
+  if (gesichert) figurenliste(speicher).merke(figur.id, { stufe: zustand.stufe, gefallen: istEndgueltig() });
+}
+const zurKlassenwahl = () => {
+  if (parent !== window) parent.postMessage('mystic-order-ende', '*');
+  else location.href = 'klassenwahl.html';
+};
 const angriff = leiste()[0];
 starteLeiste();
-starteMenue();
+starteMenue(() => gesichert);
 starteEingabe();
 bei('geaendert', () => {
   aktualisiereLeiste();
-  zeigeMenue();
+  zeige();
+  sichere();
 });
 bei('portal', schliesse);
+bei('besuch', besuche);
+bei('tod', () => {
+  sichere();
+  zeigeTod(zurKlassenwahl);
+});
 bei('level', () => {
   halteGangbilder();
   zeigeOrt();
   zeigeTitel(karte.name);
+  sichere();
 });
 halteGangbilder();
 zeigeOrt();
 zeigeTitel(karte.name);
+sichere();
+if (zustand.tot) zeigeTod(zurKlassenwahl);
 
 function zeigeOrt() {
   const wer = zustand.klasse ? `${zustand.name}, ${klassenname()}` : klassenname();
@@ -48,6 +78,8 @@ function zeigeOrt() {
 function rechne(dt) {
   bewegeHeld(dt);
   pruefeAusgang();
+  pruefeBesuch();
+  pruefeLeichen();
   const { held } = zustand;
   if (kannAngreifen(angriff)) {
     zustand.pfad = [];
@@ -60,6 +92,10 @@ function rechne(dt) {
   rechneUmwelt(dt);
   erhole(dt);
   sammleEin();
+}
+
+// Läuft auch weiter, wenn der Held gefallen ist
+function lasseVergehen(dt) {
   if (zustand.marke) zustand.marke.t -= dt * 1.4;
   for (const f of zustand.effekte) f.t += dt * 1.5;
   for (const n of zustand.texte) n.t -= dt;
@@ -73,7 +109,10 @@ function bild(jetzt) {
   vorher = jetzt;
   passeFeinheitAn(jetzt);
   folgeFinger(jetzt);
-  if (!zustand.pause) rechne(dt);
+  if (!zustand.pause) {
+    if (!zustand.tot) rechne(dt);
+    lasseVergehen(dt);
+  }
   aktualisiereLeiste();
   zeichne(jetzt / 1000);
   requestAnimationFrame(bild);

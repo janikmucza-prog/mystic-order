@@ -1,6 +1,8 @@
 // Oberfläche der Klassenwahl: verbindet Halle, Tafel und Figurenliste.
 import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen/verzeichnis.js';
 import { figurenliste, alsAnhang } from '../spiel/klassenwahl.js';
+import { ablage } from '../spiel/spielstand.js';
+import { browserspeicher } from '../kern/speicher.js';
 import { schlageGlocke } from './glocke.js';
 
 const $ = (id) => document.getElementById(id);
@@ -9,10 +11,7 @@ const HOECHST = [35, 35, 35, 35, 65, 40];
 const TOENE = [98, 147, 131, 165, 196, 220];
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
 
-let speicher;
-try {
-  speicher = window.localStorage;
-} catch {}
+const speicher = browserspeicher();
 const figuren = figurenliste(speicher);
 let halle,
   ton = false,
@@ -89,7 +88,7 @@ function oeffne(titel, text, neue) {
         weg = document.createElement('button');
       wer.textContent = f.name;
       const klasse = klassen.find((k) => k.id === f.klasse)?.name ?? '';
-      was.textContent = `${klasse}, Stufe ${f.stufe}${f.hardcore ? ', Hardcore' : ''}`;
+      was.textContent = `${klasse}, Stufe ${f.stufe}${f.hardcore ? ', Hardcore' : ''}${f.gefallen ? ', gefallen' : ''}`;
       wer.append(was);
       weg.textContent = 'Löschen';
       weg.onclick = () => {
@@ -98,13 +97,14 @@ function oeffne(titel, text, neue) {
           weg.textContent = 'Wirklich?';
           return;
         }
-        figuren.loesche(platz);
+        ablage(speicher, figuren.loesche(platz)?.id).loesche();
         zeige();
         zeigeListe();
       };
       const los = document.createElement('button');
       los.textContent = 'Spielen';
       los.onclick = () => starteSpiel(f);
+      los.disabled = !!f.gefallen;
       li.append(wer, los, weg);
       return li;
     }),
@@ -117,7 +117,14 @@ function oeffne(titel, text, neue) {
 }
 const schliesse = () => $('fenster').classList.remove('offen');
 const zeigeListe = () =>
-  oeffne('Deine Figuren', figuren.alle().length ? 'Gespeichert in diesem Browser.' : 'Noch keine Figur erweckt.');
+  oeffne(
+    'Deine Figuren',
+    !figuren.alle().length
+      ? 'Noch keine Figur erweckt.'
+      : speicher
+        ? 'Mit Stufe, Ausrüstung und Gold gespeichert in diesem Browser.'
+        : 'Dieser Browser erlaubt kein Speichern. Die Figuren gehen beim Schließen verloren.',
+  );
 
 function erwecke(e) {
   e.preventDefault();
@@ -152,6 +159,7 @@ function starteSpiel(figur) {
 function beendeSpiel() {
   $('spiel').querySelector('iframe')?.remove();
   $('spiel').hidden = true;
+  zeige(); // Stufe und Anzahl können sich geändert haben
 }
 
 function verdrahte() {
@@ -185,6 +193,12 @@ function verdrahte() {
   $('liste').onclick = zeigeListe;
   $('fzu').onclick = schliesse;
   $('spielzu').onclick = beendeSpiel;
+  // Das Spiel selbst kann um das Ende bitten, wenn eine Hardcore-Figur gefallen ist
+  addEventListener('message', (e) => {
+    if (e.data !== 'mystic-order-ende' || e.source !== $('spiel').querySelector('iframe')?.contentWindow) return;
+    beendeSpiel();
+    zeigeListe();
+  });
   $('fenster').onclick = (e) => e.target === $('fenster') && schliesse();
   $('erwecken').onsubmit = erwecke;
   addEventListener('keydown', (e) => {

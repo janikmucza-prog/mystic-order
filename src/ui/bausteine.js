@@ -27,7 +27,21 @@ export function fach(it, beschriftung, beiTipp, gewaehlt) {
   return b;
 }
 
-const WIRKUNG = { heal: 'Stellt 60 Leben her', mana: 'Stellt 50 Mana her', portal: 'Zurück zum Eingang' };
+// Raster aus Fächern. waehle(it) wird beim Antippen gerufen, gewaehlt ist der hervorgehobene Gegenstand.
+export function raster(liste, groesse, gewaehlt, waehle) {
+  const r = el('div', 'bag');
+  for (let i = 0; i < groesse; i++) {
+    const it = liste[i];
+    r.append(fach(it, '', () => waehle(it), it && it === gewaehlt));
+  }
+  return r;
+}
+
+const WIRKUNG = {
+  heal: 'Stellt 60 Leben her',
+  mana: 'Stellt 50 Mana her',
+  portal: 'Öffnet ein Tor nach Pfahlheim und zurück',
+};
 
 export function beschreibung(it) {
   const o = [];

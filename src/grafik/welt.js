@@ -8,6 +8,7 @@ import { maleMauer } from './mauer.js';
 import { maleInseln } from './insel.js';
 import { baueSaum } from './saum.js';
 import { LEUCHTEN } from './objekte.js';
+import { anwesende } from '../spiel/leute.js';
 
 // { id, thema, texturen, boden: { x, y, w, h, bild }, mauern: [{ tiefe, x, y, w, h, bild }],
 //   dinge: [{ x, y, art, wie }], lichter: [{ x, y, r, hoch, seite, farbe }] }
@@ -53,6 +54,7 @@ function baueBoden(thema, textur) {
 }
 
 const alsDing = ([x, y, art]) => ({ x, y, art, wie: {} });
+const alsPerson = ({ x, y, bild }) => ({ x, y, art: bild, wie: { schatten: true } });
 
 function sammleLichter(dinge, thema) {
   const fackeln = karte.fackeln.map(([i, j]) => ({ x: i + 0.5, y: j + 0.5, ...LEUCHTEN.fackel, farbe: thema.glut }));
@@ -63,7 +65,11 @@ function baueWelt() {
   const thema = THEMEN[karte.thema];
   const texturen = texturenVon(thema);
   if (welt.boden) welt.boden.bild.width = 0; // alten Boden sofort freigeben
-  const dinge = [...[...karte.objekte, ...karte.kulisse].map(alsDing), ...baueSaum(karte.felder, thema.saum)];
+  const dinge = [
+    ...[...karte.objekte, ...karte.kulisse].map(alsDing),
+    ...anwesende().map(alsPerson),
+    ...baueSaum(karte.felder, thema.saum),
+  ];
   welt = {
     id: karte.id,
     thema,

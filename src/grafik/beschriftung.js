@@ -37,11 +37,25 @@ export function zeichneTexte(g, texte) {
   }
 }
 
+// orte: [{ x, y, name, hoehe }], Namen von Personen und Leichnamen
+export function zeichneNamen(g, orte) {
+  g.textAlign = 'center';
+  g.font = 'bold 14px Palatino,Georgia';
+  for (const o of orte) {
+    const [x, y] = iso(o.x, o.y);
+    g.fillStyle = '#000b';
+    g.fillText(o.name, x + 1, y - o.hoehe - 7);
+    g.fillStyle = '#e4d3a8';
+    g.fillText(o.name, x, y - o.hoehe - 8);
+  }
+}
+
 export function zeichneWegweiser(g, ausgaenge) {
   g.textAlign = 'center';
   g.font = 'bold 15px Palatino,Georgia';
   for (const a of ausgaenge) {
-    const [x, y] = iso(...a.ort);
+    const [x, ganz] = iso(...a.ort);
+    const y = ganz - (a.portal ? 72 : 0);
     g.fillStyle = '#000a';
     g.fillText(LEVEL[a.nach].name, x + 1, y - 57);
     g.fillStyle = '#d9c48a';

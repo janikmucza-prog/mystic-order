@@ -14,3 +14,10 @@ h3{margin:10px 0 8px;font-variant:small-caps;letter-spacing:.12em;color:#c9b27a}
 .doll:not([style='']) .slot{background-color:#0007}
 #panel{background:linear-gradient(#0003,#000b),url(../bilder/texturen/mauer-halle.webp) 0 0/256px}
 .reise{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1056px;margin:12px auto}.reise h3{flex:1 0 100%;margin:0}.reise .act{min-height:44px}.reise .act:disabled{opacity:.45}
+.hinweis{text-align:center;font-size:14px;opacity:.8;margin:14px 0 0}.warnung{margin:8px 0 0;color:#f08b78}.gold{color:#e0c65a}.act:disabled{opacity:.45}
+.info.schmal{min-height:92px;max-width:1056px;margin:12px auto 0}
+.rede{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;max-width:1056px;margin:12px auto 0;padding:8px 16px;background:#0b0907cc;border:1px solid #4d4436}
+.rede img{height:132px;filter:drop-shadow(0 4px 8px #000)}.rede p{flex:1 1 260px;margin:0;font-size:18px;font-style:italic;line-height:1.45}.rede small{flex:1 0 100%;font-size:14px;color:#9fd0a0}
+#tod{position:fixed;inset:0;z-index:6;display:grid;align-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(#1a0403b3,#050202f2);animation:tod 1.6s ease-in}
+#tod[hidden]{display:none}#tod h2{margin:0;font-size:clamp(34px,7vw,60px);letter-spacing:.1em;color:#a8261a;text-shadow:0 3px 14px #000}#tod p{margin:0;max-width:34em;font-size:18px;line-height:1.5}#tod .act{min-height:52px;padding:6px 26px;font-size:18px}
+@keyframes tod{0%,35%{opacity:0}100%{opacity:1}}

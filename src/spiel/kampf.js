@@ -1,6 +1,8 @@
 // Schaden, Erfahrung und Fähigkeiten.
 import { zustand, sage } from './zustand.js';
-import { werte, noetigeErfahrung, FLUCH } from './werte.js';
+import { werte, heileGanz, noetigeErfahrung, FLUCH } from './werte.js';
+import { karte } from './karte.js';
+import { stirb } from './tod.js';
 import { fluchtpunkt } from './bewegung.js';
 import { freieSicht } from './wegsuche.js';
 import { benutzen } from './inventar.js';
@@ -27,10 +29,11 @@ export function schade(m, menge) {
   melde('geaendert');
 }
 
-// Schaden am Helden. Er bleibt vorerst immer am Leben.
+// Schaden am Helden. Ohne Leben fällt er, siehe spiel/tod.js
 export function verletzeHeld(menge) {
-  const w = werte();
-  zustand.leben = Math.max(w.maxLeben * 0.1, zustand.leben - menge * w.durchlass);
+  if (zustand.tot) return;
+  zustand.leben = Math.max(0, zustand.leben - menge * werte().durchlass);
+  if (!zustand.leben) stirb();
 }
 
 function gibErfahrung(menge) {
@@ -39,8 +42,7 @@ function gibErfahrung(menge) {
     zustand.erfahrung -= noetigeErfahrung(zustand.stufe);
     zustand.stufe++;
     zustand.punkte += 5;
-    zustand.leben = werte().maxLeben;
-    zustand.mana = werte().maxMana;
+    heileGanz();
     sage('Stufe ' + zustand.stufe + '!', 2.5);
   }
 }
@@ -100,16 +102,18 @@ const abklingen = {};
 // Gibt die Abklingzeit zurück, wenn die Fähigkeit gewirkt wurde, sonst 0.
 export function wirke(name, jetzt = Date.now()) {
   const f = FAEHIGKEITEN[name];
-  if (abklingen[name] > jetzt || zustand.pause) return 0;
+  if (abklingen[name] > jetzt || zustand.pause || zustand.tot) return 0;
   const ziel = f.reichweite && zielIn(f.reichweite);
   const hindernis =
-    zustand.mana < f.mana
-      ? 'Zu wenig Mana'
-      : f.reichweite && !ziel
-        ? 'Kein Ziel in Sicht'
-        : name === 'trank' && !zustand.beutel.some((i) => i.use === 'heal')
-          ? 'Kein Heiltrank'
-          : '';
+    karte.sicher && name !== 'trank'
+      ? 'Hier wird nicht gekämpft'
+      : zustand.mana < f.mana
+        ? 'Zu wenig Mana'
+        : f.reichweite && !ziel
+          ? 'Kein Ziel in Sicht'
+          : name === 'trank' && !zustand.beutel.some((i) => i.use === 'heal')
+            ? 'Kein Heiltrank'
+            : '';
   if (hindernis) {
     sage(hindernis);
     return 0;

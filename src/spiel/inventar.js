@@ -1,8 +1,9 @@
 // Beutel und Ausrüstung: anlegen, ablegen, benutzen, wegwerfen.
-import { zustand } from './zustand.js';
+import { zustand, sage } from './zustand.js';
 import { werte, begrenze } from './werte.js';
 import { melde } from '../kern/ereignisse.js';
 import { karte } from './karte.js';
+import { oeffnePortal } from './portal.js';
 import { FARBE_SELTENHEIT } from '../daten/gegenstaende.js';
 
 export const BEUTEL_GROESSE = 40;
@@ -37,11 +38,9 @@ export function benutzen(it) {
   if (it.use === 'heal') zustand.leben = Math.min(w.maxLeben, zustand.leben + 60);
   if (it.use === 'mana') zustand.mana = Math.min(w.maxMana, zustand.mana + 50);
   if (it.use === 'portal') {
-    const [x, y] = karte.start;
-    Object.assign(zustand.held, { x, y });
-    zustand.pfad = [];
-    zustand.ziel = null;
     melde('portal');
+    if (karte.sicher) return sage('Du bist schon in Sicherheit');
+    oeffnePortal();
   }
   zustand.beutel.splice(zustand.beutel.indexOf(it), 1);
   geaendert();

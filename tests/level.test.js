@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { LEVEL } from '../src/daten/level/verzeichnis.js';
 import { GEGNER } from '../src/daten/gegner/verzeichnis.js';
 import { GRUND } from '../src/daten/gegenstaende.js';
+import { LEUTE } from '../src/daten/leute.js';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
 import { karte, ladeKarte, istBoden } from '../src/spiel/karte.js';
 import { betrete, pruefeAusgang } from '../src/spiel/level.js';
@@ -26,11 +27,21 @@ test('In jedem Level ist alles vom Start aus erreichbar', () => {
     const [x, y] = l.start;
     const frei = l.objekte.filter((o) => !o[3]); // die übrigen versperren ihren Platz mit Absicht
     const dazu = [...(l.fallen || []), ...(l.dornen || [])];
-    const orte = [...l.gegner, ...l.beute, ...l.fackeln, ...frei, ...dazu, ...l.ausgaenge.map((a) => a.ort)];
+    const orte = [
+      ...l.gegner,
+      ...l.beute,
+      ...l.fackeln,
+      ...frei,
+      ...dazu,
+      ...l.ausgaenge.map((a) => a.ort),
+      ...(l.leute || []),
+    ];
+    if (l.sicher) orte.push(l.ruhe, l.portal.ort, l.portal.an);
     for (const o of orte) assert.ok(istBoden(o[0], o[1]) && weg({ x, y }, o[0], o[1]).length, `${id}: ${o}`);
     l.gegner.forEach((g) => assert.ok(GEGNER[g[2]], g[2]));
     l.beute.forEach((b) => assert.ok(GRUND[b[2]], b[2]));
     const objekte = [...l.objekte, ...(l.kulisse || [])].map((o) => o[2]);
+    objekte.push(...(l.leute || []).map((p) => LEUTE[p[2]].bild));
     objekte.push(...l.ausgaenge.map((a) => a.bild || 'treppe'));
     objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o}.webp`) && objektmasse[o], o));
     (l.umwelt || []).forEach((u) => assert.ok(UMWELT[u], u));

@@ -14,7 +14,12 @@ import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
 import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
-import { zeichneBeute, zeichneTexte, zeichneWegweiser } from './beschriftung.js';
+import { zeichneBeute, zeichneTexte, zeichneWegweiser, zeichneNamen } from './beschriftung.js';
+import { zeichnePortal, portalLicht } from './portal.js';
+import { zeichneLeichnam } from './leichnam.js';
+import { masse } from './masse.js';
+import { anwesende } from '../spiel/leute.js';
+import { leichenHier } from '../spiel/tod.js';
 
 function zeichneMarke() {
   const m = zustand.marke;
@@ -32,7 +37,9 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   const { held, gegner } = zustand;
   for (const w of mauern)
     if (sicht.sieht(w.x, w.y)) liste.push([w.tiefe, () => g.drawImage(w.bild, w.x, w.y, w.w, w.h)]);
-  liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
+  const liegende = zustand.tot ? [...leichenHier(), held] : leichenHier();
+  for (const l of liegende) liste.push([l.x + l.y - 0.5, () => zeichneLeichnam(g, ...iso(l.x, l.y), t)]);
+  if (!zustand.tot) liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
   // Rote und gelbe Flammen nutzen das Feuerbild, andere Farben ihren eigenen Schein
@@ -48,8 +55,11 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
     liste.push([i + j, () => zeichneObjekt(g, art, x, y, { ...wie, deckung })]);
   }
   // Treppen liegen am Boden, darum etwas weiter hinten
-  for (const { ort, bild = 'treppe' } of offeneAusgaenge())
-    liste.push([ort[0] + ort[1] - 0.8, () => zeichneObjekt(g, bild, ...iso(...ort))]);
+  for (const { ort, bild = 'treppe', portal } of offeneAusgaenge())
+    liste.push([
+      ort[0] + ort[1] - (portal ? 0 : 0.8),
+      () => (portal ? zeichnePortal(g, ...iso(...ort), t) : zeichneObjekt(g, bild, ...iso(...ort))),
+    ]);
   liste.sort((a, b) => a[0] - b[0]).forEach((e) => e[1]());
 }
 
@@ -60,6 +70,11 @@ function inWelt(male) {
   male();
   g.restore();
 }
+
+const benannte = () => [
+  ...anwesende().map((p) => ({ ...p, hoehe: masse.objekte[p.bild].hoehe * (1 - masse.objekte[p.bild].unten) })),
+  ...(zustand.tot ? [] : leichenHier().map((l) => ({ x: l.x, y: l.y, name: 'Dein Leichnam', hoehe: 30 }))),
+];
 
 export function zeichne(t) {
   sicht.folge();
@@ -79,13 +94,20 @@ export function zeichne(t) {
   });
   zeichneNebel(g, sicht, t, thema.nebel);
   const { held, effekte } = zustand;
-  zeichneLicht(g, sicht, t, { held, effekte, thema, lichter, umwelt: umweltLicht() });
+  const alleLichter = [
+    ...lichter,
+    ...offeneAusgaenge()
+      .filter((a) => a.portal)
+      .map(portalLicht),
+  ];
+  zeichneLicht(g, sicht, t, { held, effekte, thema, lichter: alleLichter, umwelt: umweltLicht() });
   zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {
     zeichneUmwelt('luft', g, t);
     for (const f of effekte) zeichneEffekt(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());
+    zeichneNamen(g, benannte());
     zeichneBeute(g, zustand.beute);
     zeichneTexte(g, zustand.texte);
   });

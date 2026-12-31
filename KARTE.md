@@ -13,6 +13,7 @@ src/kern/            Werkzeuge ohne Spielwissen: Rechnen, Ereignisse, Zeichenhil
 src/daten/           reine Werte: Gegenstände, Fähigkeiten
 src/daten/klassen/   je Klasse eine Datei: Werte, Fertigkeitsbäume, Startfähigkeiten, Größe und Gang
 src/daten/gegner/    je Gegner eine Datei
+src/daten/leute.js   Bewohner der Siedlung: was sie sagen, verkaufen und tun
 src/daten/level/     je Level eine Datei: Gelände, Objekte, Gegner, Beute, Gefahren, Ausgänge
 src/spiel/           Regeln und Spielstand, ohne Bildschirm
 src/spiel/verhalten/ je Verhaltensweise der Gegner eine Datei
@@ -55,6 +56,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
 | Gangart        | `grafik/figuren/gang.js` |
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
+| Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
+| Tafel im Spiel | Ansicht an `oeffne` in `ui/tafel.js` geben, wie in `ui/besuch.js` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
 | Fähigkeit      | `leiste` der Klasse in `daten/klassen/`, Zeichen in `ui/klassensymbole.js`; neue Wirkung im Anschluss in `spiel/kampf.js` |
 
@@ -72,6 +75,10 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Wer gespielt wird, Startwerte    | `spiel/held.js`      |
 | Fallenlassen und Aufheben        | `spiel/beute.js`     |
 | Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
+| Sterben, Leichname, Erwachen     | `spiel/tod.js`       |
+| Speichern und Laden              | `spiel/spielstand.js`, Figurenliste in `spiel/klassenwahl.js` |
+| Preise und Ware                  | `spiel/handel.js`    |
+| Truhe, Rückkehrportal, Ansprechen | `spiel/truhe.js`, `spiel/portal.js`, `spiel/leute.js` |
 | Bewegung des Helden              | `spiel/bewegung.js`  |
 | Bewegung und Angriffe der Gegner | `spiel/gegner.js`    |
 | Wo Boden ist                     | `spiel/karte.js`, Formen in `spiel/grundriss.js` |

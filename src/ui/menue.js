@@ -5,29 +5,14 @@ import { leiste, klassenname } from '../spiel/held.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { reise } from './reise.js';
-import { el, knopf, fach, beschreibung, titel } from './bausteine.js';
+import { el, knopf, fach, raster, beschreibung, titel } from './bausteine.js';
+import { oeffne, schliesse, zeige, istOffen, kopfzeile } from './tafel.js';
 
-const tafel = document.getElementById('panel');
 let wahl = null; // { it, wo: 'beutel' oder Platzname }
-
-export const istOffen = () => zustand.pause;
-
-export function schliesse() {
-  tafel.style.display = 'none';
-  zustand.pause = false;
-}
-
-function oeffne() {
-  tafel.style.display = 'block';
-  zustand.pause = true;
-  zustand.pfad = [];
-  wahl = null;
-  zeigeMenue();
-}
 
 const waehle = (it, wo) => () => {
   wahl = it ? { it, wo } : null;
-  zeigeMenue();
+  zeige();
 };
 
 const tue = (aktion) => () => {
@@ -80,13 +65,9 @@ function faehigkeiten() {
 
 function beutel() {
   const teil = el('section');
-  const raster = el('div', 'bag');
-  for (let i = 0; i < inventar.BEUTEL_GROESSE; i++) {
-    const it = zustand.beutel[i];
-    raster.append(fach(it, '', waehle(it, 'beutel'), it && wahl?.it === it));
-  }
+  const felder = raster(zustand.beutel, inventar.BEUTEL_GROESSE, wahl?.it, (it) => waehle(it, 'beutel')());
   const kopf = `Beutel ${zustand.beutel.length} / ${inventar.BEUTEL_GROESSE}`;
-  teil.append(el('h3', null, kopf), auskunft(), raster);
+  teil.append(el('h3', null, kopf), auskunft(), felder);
   return teil;
 }
 
@@ -116,17 +97,24 @@ function aktionen(it, wo) {
   return zeile;
 }
 
-export function zeigeMenue() {
-  if (!zustand.pause) return;
-  tafel.innerHTML = '';
-  const kopf = el('header', null, `<b></b><span>Gold: ${zustand.gold}</span>`);
-  kopf.firstChild.textContent = `${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`;
-  kopf.append(knopf('Schließen', 'act', schliesse));
+function ansicht() {
   const spalten = el('div', 'cols');
   spalten.append(charakter(), beutel());
-  tafel.append(kopf, spalten, reise(schliesse));
+  const hinweis = el('p', 'hinweis', speichert() ? SICHER : UNSICHER);
+  return [kopfzeile(`${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`), spalten, hinweis, reise(schliesse)];
 }
 
-export function starteMenue() {
-  document.getElementById('inv').onclick = () => (istOffen() ? schliesse() : oeffne());
+const SICHER = 'Dein Fortschritt wird von selbst in diesem Browser gespeichert.';
+const UNSICHER = 'Dein Fortschritt wird hier nicht gespeichert. Er geht verloren, wenn du das Spiel schließt.';
+let speichert = () => false;
+
+// wirdGesichert: Funktion, die sagt, ob das Speichern klappt
+export function starteMenue(wirdGesichert) {
+  speichert = wirdGesichert;
+  document.getElementById('inv').onclick = () => {
+    if (istOffen()) return schliesse();
+    if (zustand.tot) return;
+    wahl = null;
+    oeffne(ansicht);
+  };
 }

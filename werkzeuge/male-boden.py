@@ -106,7 +106,32 @@ def sole():
     return farbe(rausch(53), [(0, (4, 12, 14)), (1, (10, 32, 34))]) + s[..., None] * np.array((40, 120, 108))
 
 
-TEXTUREN = {'boden-kruste': kruste, 'boden-strand': strand, 'boden-wald': wald, 'boden-leib': leib, 'sole': sole}
+def planken():
+    """Verwitterte Bohlen der Pfahlsiedlung: versetzte Stöße, Nägel, Salzränder und dunkle Fugen."""
+    z = np.random.default_rng(61)
+    breit, lang = 32, 256
+    reihe = X // breit
+    stoss = z.integers(0, 8, N // breit) * 32
+    laengs = (Y + stoss[reihe]) % N
+    nr = z.uniform(0, 1, (N // breit, N // lang))[reihe, laengs // lang]
+    u, v = X % breit, laengs % lang
+    rand = np.minimum(np.minimum(u, breit - 1 - u), np.minimum(v, lang - 1 - v) * 1.4)
+    maser = rausch(62, 1.3, (0.12, 1.6))
+    adern = np.sin((maser * 9 + u / breit * 5 + nr * 20) * 2 * np.pi) * 0.5 + 0.5
+    h = np.minimum(rand / 3.5, 1) * 1.3 + adern * 0.22 + maser * 0.5 + nr * 0.35
+    b = farbe(np.clip(nr * 0.55 + maser * 0.45, 0, 1), [(0, (40, 36, 31)), (0.45, (68, 60, 50)), (0.8, (92, 83, 70)), (1, (112, 104, 90))])
+    b *= (0.72 + 0.28 * adern)[..., None] * licht(h, 0.42)[..., None]
+    moos = np.clip((rausch(63) - 0.62) * 4, 0, 1)[..., None] * 0.55
+    b = b * (1 - moos) + np.array((38, 46, 28)) * moos
+    salz = np.clip((rausch(64, 1.4) - 0.8) * 5, 0, 1)[..., None] * 0.5
+    b = b * (1 - salz) + np.array((150, 150, 142)) * salz
+    for q in (6, breit - 7):
+        nagel = np.hypot(u - q, np.minimum(v, lang - v) - 9)
+        b *= np.clip(nagel / 3, 0.25, 1)[..., None]
+    return b * np.clip(rand / 2, 0.12, 1)[..., None]
+
+
+TEXTUREN = {'boden-kruste': kruste, 'boden-strand': strand, 'boden-wald': wald, 'boden-leib': leib, 'sole': sole, 'boden-planken': planken}
 
 if __name__ == '__main__':
     for name, male in TEXTUREN.items():

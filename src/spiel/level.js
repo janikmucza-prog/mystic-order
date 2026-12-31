@@ -5,6 +5,8 @@ import { lege } from './beute.js';
 import { staerkeVon } from './werte.js';
 import { beginneUmwelt } from './umwelt.js';
 import { erzeuge } from './gegenstand.js';
+import { portalAusgaenge } from './portal.js';
+import { raeumeLager } from './handel.js';
 import { melde } from '../kern/ereignisse.js';
 
 const besucht = new Map(); // Level -> { gegner, beute }
@@ -12,6 +14,8 @@ const besucht = new Map(); // Level -> { gegner, beute }
 export function betrete(id, ort) {
   if (karte.id) besucht.set(karte.id, { gegner: zustand.gegner, beute: zustand.beute });
   ladeKarte(id);
+  zustand.entdeckt.add(id);
+  if (!karte.sicher) raeumeLager();
   const alt = besucht.get(id);
   // Ein leergeräumtes Level ist bei der Rückkehr wieder bevölkert
   zustand.gegner = alt?.gegner.length ? alt.gegner : karte.gegner.map((g) => neuerGegner(g, staerkeVon(karte.grad)));
@@ -20,16 +24,30 @@ export function betrete(id, ort) {
   const [x, y] = ort ?? karte.start;
   Object.assign(zustand.held, { x, y, fest: 0, langsam: 0 });
   beginneUmwelt();
-  Object.assign(zustand, { pfad: [], ziel: null, wunsch: null, marke: null, geschosse: [], effekte: [], texte: [] });
+  Object.assign(zustand, {
+    pfad: [],
+    ziel: null,
+    wunsch: null,
+    besuch: null,
+    marke: null,
+    geschosse: [],
+    effekte: [],
+    texte: [],
+  });
   melde('level');
 }
 
 // Manche Ausgänge öffnen sich erst, wenn ein bestimmter Gegner besiegt ist
-export const offeneAusgaenge = () => karte.ausgaenge.filter((a) => !zustand.gegner.some((m) => m.art === a.nachSieg));
+export const offeneAusgaenge = () => [
+  ...karte.ausgaenge.filter((a) => !zustand.gegner.some((m) => m.art === a.nachSieg)),
+  ...portalAusgaenge(),
+];
 
 // Steht der Held auf einem Ausgang, geht es weiter
 export function pruefeAusgang() {
   const { x, y } = zustand.held;
   const a = offeneAusgaenge().find((e) => Math.hypot(e.ort[0] - x, e.ort[1] - y) < 0.6);
-  if (a) betrete(a.nach, a.an);
+  if (!a) return;
+  if (a.schliesst) zustand.portal = null;
+  betrete(a.nach, a.an);
 }

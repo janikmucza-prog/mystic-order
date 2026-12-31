@@ -1,16 +1,26 @@
-// Spielbeginn: gewählte Figur, Anfangsausrüstung und erstes Level.
+// Spielbeginn: gewählte Figur, dazu ihr Spielstand oder die Anfangsausrüstung, und die Siedlung.
 import { zustand } from './zustand.js';
 import { erzeuge } from './gegenstand.js';
-import { werte } from './werte.js';
+import { heileGanz } from './werte.js';
 import { waehleHeld, startwaffen } from './held.js';
 import { betrete } from './level.js';
-import { ERSTES_LEVEL } from '../daten/level/verzeichnis.js';
+import { stelleHer } from './spielstand.js';
+import { bringeLeichenHeim } from './tod.js';
+import { LEVEL, SIEDLUNG } from '../daten/level/verzeichnis.js';
 
-export function starteSpiel(figur) {
-  waehleHeld(figur);
+function statteAus() {
   for (const [platz, art] of Object.entries(startwaffen())) zustand.angelegt[platz] = erzeuge(art);
   zustand.beutel.push(...['trank', 'trank', 'mana', 'rolle'].map((a) => erzeuge(a)));
-  betrete(ERSTES_LEVEL);
-  zustand.leben = werte().maxLeben;
-  zustand.mana = werte().maxMana;
+}
+
+// stand: aus spiel/spielstand.js oder null für eine neue Figur
+export function starteSpiel(figur, stand = null) {
+  waehleHeld(figur);
+  if (stand?.gefallen) Object.assign(zustand, { stufe: stand.stufe, hardcore: true, tot: { ort: '', verloren: 0 } });
+  else if (stand) {
+    stelleHer(stand);
+    bringeLeichenHeim(LEVEL[SIEDLUNG].ruhe);
+  } else statteAus();
+  betrete(SIEDLUNG);
+  heileGanz();
 }

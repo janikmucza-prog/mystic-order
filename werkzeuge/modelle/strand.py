@@ -23,7 +23,7 @@ def _schale(u, v, laenge, breite, tiefe):
     return Vector((math.sin(w) * b, (u - 0.5) * laenge, tiefe * (1 - math.cos(w) ** 1.0) + tiefe * 0.55 * u**4))
 
 
-def rumpf(samen, laenge=4.4, breite=0.95, tiefe=1.35, luecken=0.35, lage=0.42, dreh=0.3):
+def rumpf(samen, laenge=4.4, breite=0.95, tiefe=1.35, luecken=0.35, lage=0.42, dreh=0.3, sand=True):
     random.seed(samen)
     m, teile = holz(), []
     for i in range(12):
@@ -53,8 +53,8 @@ def rumpf(samen, laenge=4.4, breite=0.95, tiefe=1.35, luecken=0.35, lage=0.42, d
         o.parent = wurzel
     wurzel.rotation_euler = (0.06, lage, dreh)
     wurzel.location = (0, 0, -0.05)
-    sand = stoff((0.07, 0.07, 0.07), rau=0.9, relief=0.8)
-    klumpen((0, 0, -0.12), (1.2, 2.1, 0.3), sand, 0.2, 1.4, samen)
+    if sand:
+        klumpen((0, 0, -0.12), (1.2, 2.1, 0.3), stoff((0.07, 0.07, 0.07), rau=0.9, relief=0.8), 0.2, 1.4, samen)
 
 
 def mast():

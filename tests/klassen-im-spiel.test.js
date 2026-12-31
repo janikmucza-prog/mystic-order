@@ -28,8 +28,9 @@ const flieg = () => {
 beforeEach(() => (uhr += 1e6));
 
 test('Figur kommt unverändert über die Adresse ins Spiel, Unsinn wird abgewiesen', () => {
-  const f = { klasse: 'sternenleser', name: 'Ödön & <b>', hardcore: true };
+  const f = { id: 'abc123xyz', klasse: 'sternenleser', name: 'Ödön & <b>', hardcore: true };
   assert.deepEqual(ausAnhang('#' + alsAnhang(f)), f);
+  assert.equal(ausAnhang('#klasse=sternenleser&name=Vael&id=../boese').id, null);
   assert.equal(ausAnhang(''), null);
   assert.equal(ausAnhang('#klasse=drache&name=Vael'), null);
 });

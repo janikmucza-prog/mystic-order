@@ -4,7 +4,7 @@ import { wuerfle } from '../kern/mathe.js';
 
 export function erzeuge(art, q = 0) {
   const grund = GRUND[art];
-  const it = { ...grund, bonus: {}, q };
+  const it = { ...grund, art, bonus: {}, q };
   if (grund.dmg) it.dmg = [...grund.dmg];
   const anzahl = grund.slot ? Math.max(grund.min || 0, q) : 0;
   const auswahl = [...ZUSAETZE];

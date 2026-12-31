@@ -1,6 +1,8 @@
 # Anmeldung der Modelle: Name: (Bauplan, Bildweite in Feldern, Höhe der Bildmitte). Wesen bekommen True für die Angriffshaltung.
+from . import dorf as d
 from . import kloster as k
 from . import leib as l
+from . import leute as b
 from . import natur as n
 from . import strand as s
 from . import wesen as w
@@ -30,6 +32,17 @@ OBJEKTE = {
     'rippe-2': (lambda: l.rippe(4, 2.2), 4.0, 1.1),
     'knolle': (l.knolle, 3.0, 0.4),
     'dorn': (l.dorn, 2.2, 0.5),
+    'langhaus': (d.langhaus, 6.4, 1.7),
+    'marktstand': (d.marktstand, 3.6, 0.9),
+    'esse': (d.esse, 4.2, 1.1),
+    'truhe': (d.truhe, 2.2, 0.35),
+    'salzbrunnen': (d.salzbrunnen, 3.6, 1.0),
+    'faehrboot': (d.faehrboot, 5.6, 0.5),
+    'fischgestell': (d.fischgestell, 3.4, 0.8),
+    'pfahl': (d.pfahl, 1.8, 0.1),
+    'heilerin': (b.heilerin, 2.4, 0.85),
+    'schmied': (b.schmied, 2.4, 0.85),
+    'faehrmann': (b.faehrmann, 3.0, 1.1),
 }
 WESEN = {
     'laternengeist': (w.laternengeist, 3.4, 1.2),
