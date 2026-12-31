@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { figurenliste, pruefeName, PLAETZE } from '../src/spiel/klassenwahl.js';
-import { klassen, HAUT, TUCH, BAUMSTUFEN } from '../src/daten/klassen.js';
+import { klassen, HAUT, TUCH, BAUMSTUFEN } from '../src/daten/klassen/verzeichnis.js';
 
 const attrappe = () => {
   const m = new Map();

@@ -6,8 +6,8 @@ import { rnd } from '../../../kern/mathe.js';
 
 const haut = hautStoff(0xa87a58),
   tuch = tuchStoff(0x3a4228),
-  rinde = mat(0x3e2f20, 0, 0.98),
-  rindeH = mat(0x5a4630, 0, 0.98),
+  rinde = mat(0x57432e, 0, 0.98, 'rinde'),
+  rindeH = mat(0x7a6144, 0, 0.98, 'rinde'),
   ranke = mat(0x34401f, 0, 0.8),
   blatt = mat(0x47552a, 0, 0.8),
   hose = mat(0x2a2419);

@@ -8,16 +8,22 @@ export function berechne(z) {
     if (it.def) w.def += it.def;
     for (const k in it.bonus) w[k] += it.bonus[k];
   }
-  const [von, bis] = z.angelegt.weapon?.dmg || [1, 3];
-  const faktor = 1 + w.str / 100;
+  const waffe = z.angelegt.weapon;
+  const [von, bis] = waffe?.dmg || [1, 3];
+  const glut = z.staerke > 0 ? 1.5 : 1;
+  const faktor = (1 + w[waffe?.skala || 'str'] / 100) * glut;
   w.dmg = [Math.round(von * faktor), Math.round(bis * faktor)];
+  w.zauber = [Math.round((6 + w.ene * 0.35) * glut), Math.round((11 + w.ene * 0.55) * glut)];
   w.def += Math.floor(w.dex / 4);
-  w.maxLeben = 40 + w.vit * 3 + w.life + (z.stufe - 1) * 8;
-  w.maxMana = 20 + w.ene * 3 + (z.stufe - 1) * 3;
+  w.maxLeben = z.grund.leben + (w.vit - z.grund.vit) * 3 + w.life + (z.stufe - 1) * 8;
+  w.maxMana = z.grund.mana + (w.ene - z.grund.ene) * 3 + (z.stufe - 1) * 3;
   w.block = z.angelegt.shield ? Math.min(60, 15 + Math.floor(w.dex / 3)) : 0;
+  // Anteil des Gegnerschadens, der durchkommt
+  w.durchlass = (1 - w.block / 100) * (60 / (60 + w.def)) * (z.schutz > 0 ? 0.5 : 1);
   return w;
 }
 
+export const FLUCH = 1.5; // Schaden an verfluchten Gegnern
 export const noetigeErfahrung = (stufe) => stufe * 100;
 export const werte = () => berechne(zustand);
 

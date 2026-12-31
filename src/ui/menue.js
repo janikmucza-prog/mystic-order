@@ -1,6 +1,7 @@
 // Menü für Charakter und Beutel. Liest nur den Stand, ändert ihn über spiel/inventar.js.
 import { zustand } from '../spiel/zustand.js';
 import { werte, noetigeErfahrung } from '../spiel/werte.js';
+import { leiste, klassenname } from '../spiel/held.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { el, knopf, fach, beschreibung, titel } from './bausteine.js';
@@ -37,9 +38,10 @@ const tue = (aktion) => () => {
 function charakter() {
   const teil = el('section');
   const puppe = el('div', 'doll');
+  if (zustand.klasse) puppe.style.backgroundImage = `url(bilder/klassen/${zustand.klasse}.webp)`;
   for (const p of PLAETZE)
     puppe.append(fach(zustand.angelegt[p], PLATZNAME[p], waehle(zustand.angelegt[p], p), wahl?.wo === p));
-  teil.append(el('h3', null, 'Charakter'), puppe, wertetafel());
+  teil.append(el('h3', null, 'Charakter'), puppe, wertetafel(), faehigkeiten());
   return teil;
 }
 
@@ -67,6 +69,13 @@ function wertetafel() {
   ];
   for (const [n, v] of rest) tafelWerte.append(el('div', null, `<span>${n}</span><b>${v}</b>`));
   return tafelWerte;
+}
+
+function faehigkeiten() {
+  const liste = el('div', 'stats');
+  for (const f of leiste())
+    liste.append(el('p', null, `<b>${f.name}</b>${f.mana ? ` (${f.mana} Mana)` : ''}<br>${f.text}`));
+  return liste;
 }
 
 function beutel() {
@@ -110,7 +119,8 @@ function aktionen(it, wo) {
 export function zeigeMenue() {
   if (!zustand.pause) return;
   tafel.innerHTML = '';
-  const kopf = el('header', null, `<b>Held · Stufe ${zustand.stufe}</b><span>Gold: ${zustand.gold}</span>`);
+  const kopf = el('header', null, `<b></b><span>Gold: ${zustand.gold}</span>`);
+  kopf.firstChild.textContent = `${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`;
   kopf.append(knopf('Schließen', 'act', schliesse));
   const spalten = el('div', 'cols');
   spalten.append(charakter(), beutel());

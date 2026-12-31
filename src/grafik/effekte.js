@@ -10,7 +10,33 @@ export const rund = (stopps) =>
     g.fillRect(0, 0, 128, 128);
   });
 
+// Weicher Lichtpunkt in einer Farbe 'r,g,b', je Farbe einmal vorgezeichnet
+const punkte = {};
+export const glanz = (farbe) =>
+  (punkte[farbe] ||= rund([
+    [0, 'rgba(255,250,240,.95)'],
+    [0.3, `rgba(${farbe},.6)`],
+    [1, `rgba(${farbe},0)`],
+  ]));
+
+const funkeln = (farbe, weite, anzahl = 60, groesse = 18) => ({
+  bild: glanz(farbe),
+  weite,
+  anzahl,
+  groesse,
+  modus: 'lighter',
+  kraft: 0.55,
+});
+
 const ART = {
+  klang: funkeln('235,180,80', 260, 90, 13),
+  glut: funkeln('255,120,25', 70, 40, 20),
+  welle: funkeln('90,190,200', 190, 60, 20),
+  ranke: funkeln('110,160,50', 150, 60, 15),
+  panzer: funkeln('190,150,80', 65, 36, 20),
+  spiegel: funkeln('190,210,235', 280, 60, 13),
+  schwere: funkeln('130,100,235', 170, 80, 22),
+  omen: funkeln('160,80,210', 340, 90, 16),
   feuer: {
     bild: rund([
       [0, 'rgba(255,240,190,.95)'],
@@ -48,7 +74,7 @@ const ART = {
 export function zeichneEffekt(g, f, x, y) {
   const art = ART[f.k];
   g.globalCompositeOperation = art.modus;
-  g.globalAlpha = Math.max(0, 1 - f.t * f.t);
+  g.globalAlpha = Math.max(0, 1 - f.t * f.t) * (art.kraft || 1);
   for (let k = 0; k < art.anzahl; k++) {
     const a = (k / art.anzahl) * 6.283 + rnd(k, 1);
     const m = art.weite * f.t * (0.75 + rnd(k, 2) * 0.35);

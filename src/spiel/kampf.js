@@ -1,6 +1,7 @@
 // Schaden, Erfahrung und Fähigkeiten.
 import { zustand, sage, neuerGegner } from './zustand.js';
-import { werte, noetigeErfahrung } from './werte.js';
+import { werte, noetigeErfahrung, FLUCH } from './werte.js';
+import { freieSicht, fluchtpunkt } from './bewegung.js';
 import { benutzen } from './inventar.js';
 import { lasseFallen } from './beute.js';
 import { FAEHIGKEITEN } from '../daten/faehigkeiten.js';
@@ -10,8 +11,10 @@ import { wuerfle, abstand } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
 
 export function schade(m, menge) {
-  const s = Math.round(menge);
+  if (m.hp <= 0) return;
+  const s = Math.max(1, Math.round(menge * (m.fluch > 0 ? FLUCH : 1)));
   m.hp -= s;
+  m.wach = true;
   m.hit = 0.25;
   zustand.texte.push({ x: m.x, y: m.y, s, t: 1 });
   if (m.hp > 0) return;
@@ -36,31 +39,75 @@ function gibErfahrung(menge) {
   }
 }
 
+const sichtbar = (radius) =>
+  zustand.gegner
+    .filter((m) => abstand(m, zustand.held) < radius && freieSicht(zustand.held, m))
+    .sort((a, b) => abstand(a, zustand.held) - abstand(b, zustand.held));
+
+// Das angetippte Ziel, wenn es erreichbar ist, sonst der nächste sichtbare Gegner
+function zielIn(radius) {
+  const alle = sichtbar(radius);
+  return alle.includes(zustand.ziel) ? zustand.ziel : alle[0];
+}
+
+// Steht das angetippte Ziel so, dass der Grundangriff trifft?
+export const kannAngreifen = (f) =>
+  !!zustand.ziel &&
+  (f.reichweite ? sichtbar(f.reichweite).includes(zustand.ziel) : abstand(zustand.ziel, zustand.held) < 1.2);
+
+// Der Anschluss k, mit dem Fähigkeiten in daten/ auf das Spiel wirken
+function anschluss(ziel) {
+  const { held } = zustand;
+  const w = werte();
+  return {
+    werte: w,
+    wuerfle,
+    ziel,
+    waffe: () => wuerfle(...w.dmg),
+    zauber: (anteil) => wuerfle(...w.zauber) * anteil,
+    naheGegner: (r) => zustand.gegner.filter((m) => abstand(m, held) < r),
+    naechste: (anzahl, r) => sichtbar(r).slice(0, anzahl),
+    umZiel: (r) => zustand.gegner.filter((m) => abstand(m, ziel) < r),
+    schaden: schade,
+    schiesse: (m, art, menge, danach) =>
+      zustand.geschosse.push({ x: held.x, y: held.y, ziel: m, art, menge, danach, winkel: 0 }),
+    vergifte: (m, jeSekunde, rest) => (m.gift = { jeSekunde, rest, takt: 0.5 }),
+    kuehle: (m, s) => (m.cold = Math.max(m.cold, s)),
+    halte: (m, s) => (m.fest = Math.max(m.fest, s)),
+    verfluche: (m, s) => (m.fluch = s),
+    effekt: (k, ort = held) => zustand.effekte.push({ k, x: ort.x, y: ort.y, t: 0 }),
+    schlag: () => (held.atk = 0.3),
+    staerke: (s) => (zustand.staerke = s),
+    schuetze: (s) => (zustand.schutz = s),
+    weiche(weite) {
+      Object.assign(held, fluchtpunkt(held, zustand.gegner, weite));
+      Object.assign(zustand, { pfad: [], ziel: null });
+    },
+    trank: () => benutzen(zustand.beutel.find((i) => i.use === 'heal')),
+  };
+}
+
 const abklingen = {};
 
 // Gibt die Abklingzeit zurück, wenn die Fähigkeit gewirkt wurde, sonst 0.
 export function wirke(name, jetzt = Date.now()) {
   const f = FAEHIGKEITEN[name];
   if (abklingen[name] > jetzt || zustand.pause) return 0;
-  if (zustand.mana < f.mana) {
-    sage('Zu wenig Mana');
-    return 0;
-  }
-  if (name === 'trank' && !zustand.beutel.some((i) => i.use === 'heal')) {
-    sage('Kein Heiltrank');
+  const ziel = f.reichweite && zielIn(f.reichweite);
+  const hindernis =
+    zustand.mana < f.mana
+      ? 'Zu wenig Mana'
+      : f.reichweite && !ziel
+        ? 'Kein Ziel in Sicht'
+        : name === 'trank' && !zustand.beutel.some((i) => i.use === 'heal')
+          ? 'Kein Heiltrank'
+          : '';
+  if (hindernis) {
+    sage(hindernis);
     return 0;
   }
   zustand.mana -= f.mana;
-  const held = zustand.held;
-  f.wirke({
-    werte: werte(),
-    wuerfle,
-    schaden: schade,
-    naheGegner: (r) => zustand.gegner.filter((m) => abstand(m, held) < r),
-    effekt: (k) => zustand.effekte.push({ k, x: held.x, y: held.y, t: 0 }),
-    schlag: () => (held.atk = 0.3),
-    trank: () => benutzen(zustand.beutel.find((i) => i.use === 'heal')),
-  });
+  f.wirke(anschluss(ziel));
   abklingen[name] = jetzt + f.abklingzeit;
   return f.abklingzeit;
 }

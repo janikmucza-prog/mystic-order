@@ -16,12 +16,12 @@ export const masse = (mehr = {}) => ({
   ...mehr,
 });
 
-export const leder = mat(0x4a3220, 0, 0.7),
-  lederD = mat(0x24170e, 0, 0.75),
-  eisen = plain(0x5b5e60, 0.75, 0.42),
-  eisenD = plain(0x2c2e31, 0.7, 0.5),
-  bronze = plain(0x8a6231, 0.8, 0.4),
-  bronzeD = plain(0x4d3519, 0.75, 0.5),
+export const leder = mat(0x5a3d27, 0, 0.7, 'leder'),
+  lederD = mat(0x33221a, 0, 0.75, 'leder'),
+  eisen = mat(0x80848a, 0.7, 0.42, 'eisen'),
+  eisenD = mat(0x4a4d52, 0.65, 0.5, 'eisen'),
+  bronze = mat(0xb58344, 0.7, 0.4, 'bronze'),
+  bronzeD = mat(0x6e4d27, 0.65, 0.5, 'bronze'),
   knochen = mat(0xb4a382),
   dunkel = plain(0x070606);
 

@@ -7,6 +7,7 @@ import { BODEN, bodenBild, mauern } from './welt.js';
 import { objektBilder } from './objekte.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
+import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
 import { zeichneBeute, zeichneTexte } from './beschriftung.js';
 
@@ -57,6 +58,7 @@ export function zeichne(t) {
   zeichneLicht(g, sicht, t, zustand.held, zustand.effekte);
   inWelt(() => {
     for (const f of zustand.effekte) zeichneEffekt(g, f, ...iso(f.x, f.y));
+    for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneBeute(g, zustand.beute);
     zeichneTexte(g, zustand.texte);
   });

@@ -6,8 +6,8 @@ import { rnd } from '../../../kern/mathe.js';
 
 const haut = hautStoff(0xc09a80),
   tuch = tuchStoff(0x262a3a),
-  anzug = mat(0x15161a, 0, 0.55),
-  silber = plain(0x8e979c, 0.9, 0.24),
+  anzug = mat(0x26282f, 0, 0.5, 'leder'),
+  silber = plain(0xb4c2ca, 0.3, 0.25),
   schwarz = plain(0x0d0b0c, 0.1, 0.45);
 const spiegel = new T.MeshStandardMaterial({
   color: 0x7f959a,

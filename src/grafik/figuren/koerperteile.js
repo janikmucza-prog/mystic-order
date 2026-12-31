@@ -1,6 +1,7 @@
 // Feinere Körperteile für die Klassenfiguren: Gesicht, Haar, Gewand mit Falten, Umhang, Kette.
 import { rnd } from '../../kern/mathe.js';
 import { backe } from '../../kern/leinwand.js';
+import { bild } from '../bilder.js';
 import { T, plain, mesh, ball, hideTex } from './werkzeug.js';
 
 const glocke = (x, y, mx, my, bx, by) => Math.exp(-(((x - mx) / bx) ** 2) - ((y - my) / by) ** 2);
@@ -39,9 +40,26 @@ const gewebe = (() => {
   return t;
 })();
 
-// Leder, Stoff und Holz mit Gebrauchsspuren
-export const werkstoff = (c, m = 0, r = 0.85) =>
-  new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r, map: gewebe, bumpMap: gewebe, bumpScale: 0.006 });
+// Gemalte Oberflächen, je einmal als 3D-Textur. Ohne geladenes Bild gilt das berechnete Gewebe.
+const WIEDERHOLUNG = { tuch: [3, 3], leder: [2, 2], rinde: [3, 1], bronze: [2, 2], eisen: [2, 2] };
+const oberflaechen = {};
+function oberflaeche(art) {
+  if (!bild(art)) return gewebe;
+  if (!oberflaechen[art]) {
+    const t = new T.Texture(bild(art));
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    t.repeat.set(...WIEDERHOLUNG[art]);
+    t.needsUpdate = true;
+    oberflaechen[art] = t;
+  }
+  return oberflaechen[art];
+}
+
+// Leder, Stoff, Rinde und Metall mit Gebrauchsspuren. art: siehe WIEDERHOLUNG
+export function werkstoff(c, m = 0, r = 0.85, art = 'tuch') {
+  const map = oberflaeche(art);
+  return new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r, map, bumpMap: map, bumpScale: 0.008 });
+}
 
 export const hautStoff = (c) =>
   new T.MeshStandardMaterial({

@@ -148,7 +148,7 @@ export const glockenschmied = {
     hand(a[2], lederD, 0.072);
   },
   waffe(w) {
-    cyl(0.021, 0.025, 1.15, mat(0x3b2817), 0, 0.12, 0, w);
+    cyl(0.021, 0.025, 1.15, mat(0x4e3620, 0, 0.9, 'rinde'), 0, 0.12, 0, w);
     [0.0, 0.05, 0.1].forEach((y) => band(0.027, 0.006, lederD, y, w));
     const k = joint(w, 0, 0.68, 0);
     box(0.17, 0.19, 0.36, eisen, 0, 0, 0, k);

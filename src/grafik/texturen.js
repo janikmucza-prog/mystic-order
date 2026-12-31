@@ -1,4 +1,6 @@
-// Steintexturen, einmal beim Start berechnet.
+// Steintexturen: gemalt, wenn bilder.js sie geladen hat, sonst einmal beim Start berechnet.
+import { backe } from '../kern/leinwand.js';
+import { bild } from './bilder.js';
 import { rnd } from '../kern/mathe.js';
 
 const vn = (x, y, p) => {
@@ -83,5 +85,17 @@ export function stoneTex(size, cx, cy, base, brick) {
   x2.putImageData(im, 0, 0);
   return cv;
 }
-export const bodenTex = stoneTex(768, 9, 9, [74, 66, 55]);
-export const mauerTex = stoneTex(512, 5, 9, [92, 82, 68], true);
+// Das gemalte Bild n-mal nebeneinander in eine Fläche dieser Größe
+const gemalt = (name, groesse, n) =>
+  bild(name) &&
+  backe(
+    groesse,
+    groesse,
+    (g) => {
+      const s = groesse / n;
+      for (let k = 0; k < n * n; k++) g.drawImage(bild(name), (k % n) * s, Math.floor(k / n) * s, s, s);
+    },
+    1,
+  );
+export const bodenTex = gemalt('boden-halle', 1024, 2) || stoneTex(768, 9, 9, [74, 66, 55]);
+export const mauerTex = gemalt('mauer-halle', 512, 2) || stoneTex(512, 5, 9, [92, 82, 68], true);

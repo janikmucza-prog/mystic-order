@@ -10,7 +10,7 @@ const haut = hautStoff(0x4a2f22),
   futter = tuchStoff(0x4a3a28),
   garn = plain(0xb8a068, 0.5, 0.45),
   grau = mat(0x77736a),
-  stein = mat(0x4a4d4e, 0, 0.95),
+  stein = mat(0x606466, 0, 0.95, 'eisen'),
   papier = mat(0x9a8a68);
 
 export const sternenleser = {

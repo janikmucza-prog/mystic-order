@@ -49,7 +49,7 @@ form label{grid-column:1/-1;font-size:15px;color:var(--matt);margin-bottom:-4px}
 #fenster>div{width:min(540px,100%);display:grid;gap:13px;padding:22px;border:7px ridge var(--kupfer);background:linear-gradient(#0f1415e0,#0a0d0ef0),var(--stein,none) center/380px}
 #fenster h2{font-size:34px}
 #fenster ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-#fenster li{display:grid;grid-template-columns:1fr auto;align-items:center;padding:5px 5px 5px 12px;background:#050708b3;border:1px solid #4a4838}
+#fenster li{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:5px 5px 5px 12px;background:#050708b3;border:1px solid #4a4838}
 #fenster small{display:block;font-size:15px;color:var(--matt)}
 @media(max-width:899px){html,body{height:auto}main{display:block;height:auto}#halle{height:clamp(470px,92vw,760px)}#tafel{height:auto;border-left:0;border-top:7px ridge var(--kupfer)}#inhalt{overflow:visible}#namen{grid-template-columns:repeat(3,minmax(0,1fr))}#namen button{font-size:15px}}
 @media(max-width:480px){#halle header button{font-size:14px;padding:3px 7px}}

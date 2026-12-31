@@ -1,6 +1,6 @@
 // Oberfläche der Klassenwahl: verbindet Halle, Tafel und Figurenliste.
-import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen.js';
-import { figurenliste } from '../spiel/klassenwahl.js';
+import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen/verzeichnis.js';
+import { figurenliste, alsAnhang } from '../spiel/klassenwahl.js';
 import { schlageGlocke } from './glocke.js';
 
 const $ = (id) => document.getElementById(id);
@@ -77,7 +77,8 @@ function waehle(n) {
   if (ton) schlageGlocke(TOENE[n]);
 }
 
-function oeffne(titel, text) {
+// neue: gerade erweckte Figur, die der große Knopf direkt ins Spiel schickt
+function oeffne(titel, text, neue) {
   $('ftitel').textContent = titel;
   $('ftext').textContent = text;
   $('fliste').replaceChildren(
@@ -101,11 +102,16 @@ function oeffne(titel, text) {
         zeige();
         zeigeListe();
       };
-      li.append(wer, weg);
+      const los = document.createElement('button');
+      los.textContent = 'Spielen';
+      los.onclick = () => starteSpiel(f);
+      li.append(wer, los, weg);
       return li;
     }),
   );
-  $('spielen').hidden = !figuren.alle().length;
+  $('spielen').hidden = !neue;
+  $('spielen').textContent = neue ? `Mit ${neue.name} ins Spiel` : '';
+  $('spielen').onclick = () => starteSpiel(neue);
   $('fenster').classList.add('offen');
   $('fzu').focus();
 }
@@ -128,16 +134,17 @@ function erwecke(e) {
   zeige();
   oeffne(
     `${name} ist erwacht`,
-    `${k.name}${hardcore ? ', Hardcore: Der Tod ist endgültig' : ''}. Im Spiel läufst du vorerst noch mit dem bisherigen Helden.`,
+    `${k.name}${hardcore ? ', Hardcore: Der Tod ist endgültig' : ''}`,
+    figuren.alle().at(-1),
   );
 }
 
 // Das Spiel läuft als eigene Seite über der Halle und wird beim Schließen ganz beendet
-function starteSpiel() {
+function starteSpiel(figur) {
   schliesse();
   const seite = document.createElement('iframe');
   seite.title = 'Spiel';
-  seite.src = $('spiel').dataset.seite;
+  seite.src = `${$('spiel').dataset.seite}#${alsAnhang(figur)}`;
   seite.onload = () => seite.contentWindow?.focus();
   $('spiel').append(seite);
   $('spiel').hidden = false;
@@ -177,7 +184,6 @@ function verdrahte() {
   };
   $('liste').onclick = zeigeListe;
   $('fzu').onclick = schliesse;
-  $('spielen').onclick = starteSpiel;
   $('spielzu').onclick = beendeSpiel;
   $('fenster').onclick = (e) => e.target === $('fenster') && schliesse();
   $('erwecken').onsubmit = erwecke;

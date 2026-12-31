@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { leseAuftraege } from '../werkzeuge/erzeuge-bilder.js';
-import { klassen } from '../src/daten/klassen.js';
+import { klassen } from '../src/daten/klassen/verzeichnis.js';
 
 test('Für jede Klasse gibt es einen Bildauftrag, dazu 7 Texturen und die Halle', () => {
   const a = leseAuftraege(readFileSync('entwuerfe/bildauftraege.md', 'utf8'));

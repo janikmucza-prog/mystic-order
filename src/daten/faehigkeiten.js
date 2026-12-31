@@ -1,13 +1,25 @@
-// Fähigkeiten als Bausteine mit gleichem Anschluss: { mana, abklingzeit, wirke(k) }.
-// Neue Fähigkeit: hier eintragen, Knopf mit data-s="name" in index.html, Symbol in ui/symbole.js.
-// k liefert: werte, naheGegner(radius), schaden(gegner, menge), effekt(art), wuerfle, schlag(), trank().
+// Fähigkeiten als Bausteine mit gleichem Anschluss: { mana, abklingzeit, reichweite?, wirke(k) }.
+// Neue Fähigkeit: hier oder in der leiste ihrer Klasse (daten/klassen/) eintragen, Symbol in ui/symbole.js oder ui/klassensymbole.js.
+// k liefert den Anschluss aus spiel/kampf.js:
+//   ziel, naheGegner(radius), naechste(anzahl, radius), umZiel(radius)        wen es trifft
+//   waffe(), zauber(anteil), wuerfle, werte                                   wie stark
+//   schaden(m, menge), schiesse(m, art, menge, danach), vergifte, kuehle, halte, verfluche
+//   schlag(), effekt(art, ort), weiche(weite), staerke(s), schuetze(s), trank()
+import { klassen } from './klassen/verzeichnis.js';
+
+export const RITTER_LEISTE = [
+  { id: 'hieb', name: 'Hieb', text: 'Trifft alle Gegner direkt um dich.', mana: 0 },
+  { id: 'feuer', name: 'Feuerring', text: 'Flammen ringsum.', mana: 20 },
+  { id: 'frost', name: 'Frostnova', text: 'Kälte, die alle Gegner ringsum bremst.', mana: 15 },
+];
+
 export const FAEHIGKEITEN = {
   hieb: {
     mana: 0,
     abklingzeit: 450,
     wirke: (k) => {
       k.schlag();
-      k.naheGegner(1.8).forEach((m) => k.schaden(m, k.wuerfle(...k.werte.dmg)));
+      k.naheGegner(1.8).forEach((m) => k.schaden(m, k.waffe()));
     },
   },
   feuer: {
@@ -24,10 +36,11 @@ export const FAEHIGKEITEN = {
     wirke: (k) => {
       k.effekt('frost');
       k.naheGegner(3.2).forEach((m) => {
-        m.cold = 3;
+        k.kuehle(m, 3);
         k.schaden(m, k.wuerfle(5, 9) + k.werte.ene * 0.3);
       });
     },
   },
   trank: { mana: 0, abklingzeit: 1500, wirke: (k) => k.trank() },
+  ...Object.fromEntries(klassen.flatMap((k) => k.leiste).map((f) => [f.id, f])),
 };

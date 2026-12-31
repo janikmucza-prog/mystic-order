@@ -1,0 +1,103 @@
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { zustand, neuerGegner } from '../src/spiel/zustand.js';
+import { starteSpiel } from '../src/spiel/start.js';
+import { werte } from '../src/spiel/werte.js';
+import { leiste, waehleHeld } from '../src/spiel/held.js';
+import { wirke, schade, kannAngreifen } from '../src/spiel/kampf.js';
+import { bewegeGeschosse } from '../src/spiel/geschosse.js';
+import { lasseWirken } from '../src/spiel/wirkung.js';
+import { freieSicht, bewegeGegner } from '../src/spiel/bewegung.js';
+import { alsAnhang, ausAnhang } from '../src/spiel/klassenwahl.js';
+import { klassen } from '../src/daten/klassen/verzeichnis.js';
+import { istBoden } from '../src/daten/karte.js';
+
+let uhr = 1e6;
+const gegnerBei = (x, y, hp = 500) => Object.assign(neuerGegner([x, y, 'skelett']), { hp, max: hp });
+const spiele = (klasse) => {
+  Object.assign(zustand, { beutel: [], beute: [], angelegt: {}, effekte: [], geschosse: [], staerke: 0, schutz: 0 });
+  Object.assign(zustand, { ziel: null, pfad: [], stufe: 1, erfahrung: 0, held: { x: 6, y: 6, atk: 0 } });
+  starteSpiel({ klasse, name: 'Vael' });
+};
+const flieg = () => {
+  for (let k = 0; k < 60; k++) bewegeGeschosse(0.05);
+};
+beforeEach(() => (uhr += 1e6));
+
+test('Figur kommt unverändert über die Adresse ins Spiel, Unsinn wird abgewiesen', () => {
+  const f = { klasse: 'sternenleser', name: 'Ödön & <b>', hardcore: true };
+  assert.deepEqual(ausAnhang('#' + alsAnhang(f)), f);
+  assert.equal(ausAnhang(''), null);
+  assert.equal(ausAnhang('#klasse=drache&name=Vael'), null);
+});
+
+test('Jede Klasse startet mit den Werten aus der Klassenwahl', () => {
+  for (const k of klassen) {
+    spiele(k.id);
+    const w = werte();
+    assert.deepEqual([w.str, w.dex, w.vit, w.ene, w.maxLeben, w.maxMana], k.werte);
+    assert.ok(zustand.angelegt.weapon);
+  }
+});
+
+test('Jede Startfähigkeit ist bezahlbar und bewirkt etwas', () => {
+  for (const k of klassen) {
+    spiele(k.id);
+    for (const f of leiste()) {
+      Object.assign(zustand, { gegner: [gegnerBei(6.9, 6), gegnerBei(7, 7)], mana: werte().maxMana });
+      Object.assign(zustand, { staerke: 0, schutz: 0, held: { x: 6, y: 6, atk: 0 } });
+      const bild = () => JSON.stringify([zustand.gegner, zustand.staerke, zustand.schutz, zustand.held.x]);
+      const vorher = bild();
+      assert.equal(wirke(f.id, uhr), f.abklingzeit, f.id);
+      flieg();
+      assert.notEqual(bild(), vorher, f.id);
+      assert.ok(istBoden(zustand.held.x, zustand.held.y), f.id);
+    }
+  }
+});
+
+test('Fernangriffe brauchen ein Ziel mit freier Sicht und kosten sonst nichts', () => {
+  spiele('dornenjaeger');
+  zustand.gegner = [gegnerBei(8.5, 12.5)];
+  const mana = zustand.mana;
+  assert.equal(wirke('giftspitze', uhr), 0);
+  assert.equal(zustand.mana, mana);
+  assert.equal(freieSicht({ x: 4.5, y: 4.5 }, { x: 6.8, y: 4.5 }), false);
+  zustand.gegner = [gegnerBei(9, 6)];
+  zustand.ziel = zustand.gegner[0];
+  assert.ok(kannAngreifen(leiste()[0]));
+});
+
+test('Gift schadet weiter, Fluch verstärkt, Stillstand hält fest', () => {
+  spiele('dornenjaeger');
+  const m = gegnerBei(8, 6);
+  zustand.gegner = [m];
+  m.gift = { jeSekunde: 10, rest: 2, takt: 0.5 };
+  for (let k = 0; k < 40; k++) lasseWirken(0.1);
+  assert.ok(m.hp >= 475 && m.hp <= 485);
+  assert.equal(m.gift, null);
+  const hp = m.hp;
+  m.fluch = 5;
+  schade(m, 10);
+  assert.equal(m.hp, hp - 15);
+  m.fest = 1;
+  bewegeGegner(0.1);
+  assert.equal(m.x, 8);
+});
+
+test('Stärkung erhöht den Schaden, Schutz halbiert den erlittenen', () => {
+  spiele('glockenschmied');
+  const { dmg, durchlass } = werte();
+  Object.assign(zustand, { staerke: 5, schutz: 5 });
+  assert.ok(werte().dmg[1] > dmg[1] * 1.4);
+  assert.equal(werte().durchlass, durchlass / 2);
+});
+
+test('Ohne Figur bleibt es beim Ritter', () => {
+  zustand.klasse = null;
+  waehleHeld(null);
+  assert.deepEqual(
+    leiste().map((f) => f.id),
+    ['hieb', 'feuer', 'frost'],
+  );
+});

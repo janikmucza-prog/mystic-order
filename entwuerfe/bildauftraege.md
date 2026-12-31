@@ -44,9 +44,9 @@ Format 1152×1152.
 
 ## Einbau
 
-- Texturen ersetzen die berechneten Muster in `src/grafik/figuren/koerperteile.js` und `src/grafik/texturen.js`.
 - Figurenbilder und Halle sind freigestellt in der Klassenwahl eingebaut (`bilder/klassen/`, `bilder/halle.jpg`).
   Haut- und Tuchfarbe sind dafür entfallen, sie bräuchten eigene Bildvarianten.
-- Die Texturen liegen in `bilder/texturen/` bereit, sind aber noch nirgends eingebunden.
+- Texturen macht `werkzeuge/kachele.py` nahtlos. `src/grafik/bilder.js` lädt sie, `texturen.js` (Boden, Mauer) und
+  `figuren/koerperteile.js` (Leder, Tuch, Rinde, Bronze, Eisen) verwenden sie.
 - Fürs laufende Spiel bleiben 3D-Figuren sinnvoll: Sie brauchen 8 Richtungen und Bewegungen, die ein
   Bildgenerator nicht zuverlässig gleich aussehen lässt.

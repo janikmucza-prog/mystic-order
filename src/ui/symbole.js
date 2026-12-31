@@ -1,6 +1,8 @@
 // Gemalte Symbole für Knöpfe und Gegenstände.
+import { maleZeichen } from './klassensymbole.js';
 
 export function male(cv, k) {
+  if (maleZeichen(cv.getContext('2d'), k)) return;
   const x = cv.getContext('2d'),
     G = (a, b, c, d, ...s) => {
       const q = x.createLinearGradient(a, b, c, d);

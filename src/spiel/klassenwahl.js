@@ -1,4 +1,6 @@
-// Regeln der Klassenwahl: Namen prüfen, Figuren erwecken, löschen und merken.
+// Regeln der Klassenwahl: Namen prüfen, Figuren erwecken, löschen, merken und ans Spiel übergeben.
+import { klassen } from '../daten/klassen/verzeichnis.js';
+
 export const PLAETZE = 8;
 const SCHLUESSEL = 'mystic-order-figuren';
 
@@ -35,4 +37,15 @@ export function figurenliste(speicher) {
       sichere();
     },
   };
+}
+
+// Figur in den Anhang der Spieladresse schreiben und dort wieder lesen (index.html#klasse=...&name=...)
+export const alsAnhang = ({ klasse, name, hardcore }) =>
+  new URLSearchParams({ klasse, name, hardcore: hardcore ? 1 : 0 }).toString();
+
+export function ausAnhang(text) {
+  const p = new URLSearchParams(text.replace(/^#/, ''));
+  const name = (p.get('name') || '').trim();
+  if (!klassen.some((k) => k.id === p.get('klasse')) || pruefeName(name)) return null;
+  return { klasse: p.get('klasse'), name, hardcore: p.get('hardcore') === '1' };
 }

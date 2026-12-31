@@ -1,16 +1,22 @@
 // Verdrahtung und Spielschleife. Hier steht keine Spielregel.
 import { zustand } from './spiel/zustand.js';
 import { starteSpiel } from './spiel/start.js';
+import { ausAnhang } from './spiel/klassenwahl.js';
+import { leiste, klassenname } from './spiel/held.js';
+import { kannAngreifen } from './spiel/kampf.js';
+import { bewegeGeschosse } from './spiel/geschosse.js';
+import { lasseWirken } from './spiel/wirkung.js';
 import { bewegeHeld, bewegeGegner, erhole } from './spiel/bewegung.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
-import { abstand } from './kern/mathe.js';
 import { zeichne } from './grafik/szene.js';
 import { starteEingabe } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteMenue, zeigeMenue, schliesse } from './ui/menue.js';
 
-starteSpiel();
+starteSpiel(ausAnhang(location.hash));
+if (zustand.klasse) document.querySelector('#top small').textContent = `${zustand.name}, ${klassenname()}`;
+const angriff = leiste()[0];
 starteLeiste();
 starteMenue();
 starteEingabe();
@@ -22,12 +28,14 @@ bei('portal', schliesse);
 
 function rechne(dt) {
   bewegeHeld(dt);
-  const { ziel, held } = zustand;
-  if (ziel && abstand(ziel, held) < 1.2) {
+  const { held } = zustand;
+  if (kannAngreifen(angriff)) {
     zustand.pfad = [];
-    benutzeFaehigkeit('hieb');
+    benutzeFaehigkeit(angriff.id);
   }
   held.atk -= dt;
+  lasseWirken(dt);
+  bewegeGeschosse(dt);
   bewegeGegner(dt);
   erhole(dt);
   sammleEin();
@@ -40,7 +48,7 @@ function rechne(dt) {
 
 let vorher = performance.now();
 function bild(jetzt) {
-  const dt = Math.min(0.05, (jetzt - vorher) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (jetzt - vorher) / 1000)); // der erste Schritt kann negativ sein
   vorher = jetzt;
   if (!zustand.pause) rechne(dt);
   aktualisiereLeiste();
