@@ -11,5 +11,7 @@ Lies zuerst `KARTE.md`.
 7. **Vor jedem Commit** `npm test` laufen lassen (Tests und Aufbauprüfung).
 8. Neue Regel in `spiel/` bekommt einen Test in `tests/`.
 9. Wird eine Datei zu groß, an einer sinnvollen Stelle teilen und `KARTE.md` nachziehen.
+10. **Ein Zweig je Schritt**, benannt nach seinem Inhalt (etwa `gegnergruppen`), immer frisch von `main`.
+    Nichts Fremdes in einen vorhandenen Zweig legen.
 
 Sprache im Code und in der Doku: Deutsch.

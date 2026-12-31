@@ -2,7 +2,7 @@
 
 ```
 index.html           nur Aufbau der Seite
-klassenwahl.html     Entwurf der Klassenwahl, eigene Seite; öffnet index.html und übergibt die Figur im Adressanhang
+klassenwahl.html     Startseite mit der Klassenwahl; öffnet index.html und übergibt die Figur im Adressanhang
 bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur vorn, hinten, schlag und die Schrittraster geht-vorn, geht-hinten)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge

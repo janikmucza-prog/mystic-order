@@ -1,7 +1,7 @@
 # mystic-order
 
 Action-Rollenspiel im Browser mit schräger Draufsicht, gedacht fürs iPad.
-Spieltitel: **Mystic Order** (aktueller Stand: Entwurf).
+Spieltitel: **Mystic Order**.
 
 ## Starten
 
@@ -9,10 +9,10 @@ Spieltitel: **Mystic Order** (aktueller Stand: Entwurf).
 npm start
 ```
 
-Dann `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht
+Dann `http://localhost:8000/klassenwahl.html` öffnen: Dort wählst du eine Figur und startest das Spiel. Ein Doppelklick auf `index.html` reicht
 nicht, weil das Spiel aus Modulen besteht.
 
-Der Entwurf der Klassenwahl liegt daneben: `http://localhost:8000/klassenwahl.html`.
+`http://localhost:8000` startet direkt ins Spiel, ohne Figur und ohne Speichern.
 
 ## Entwickeln
 
@@ -32,7 +32,7 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
-- Reiseliste im Menü, um im Entwurf jeden Ort direkt anzusehen
+- Reiseliste im Menü, um jeden Ort direkt anzusehen
 - Gegner lassen Gold und Gegenstände fallen
 - Menü für Charakter und Beutel: anlegen, ablegen, vergleichen
 - Erfahrung, Stufen, Attributpunkte
