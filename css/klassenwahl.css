@@ -37,12 +37,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(344px,33vw,440px);he
 #baum ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:15px}
 #baum li{display:flex;gap:8px;align-items:center;line-height:1.15}
 #baum b{flex:none;width:31px;height:31px;display:grid;place-items:center;font-size:14px;border:3px ridge var(--kupfer);background:#0a0c0c;color:#c9b182}
-.farben{display:grid;grid-template-columns:52px 1fr;align-items:center;font-size:15px;color:var(--matt)}
-.farben div{display:flex}
-.farben button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
-.farben button::before{content:"";width:28px;height:28px;background:linear-gradient(135deg,#fff3,transparent 45%,#0006),var(--f);border:3px ridge var(--kupfer)}
-.farben button[aria-pressed=true]{background:none}
-.farben button[aria-pressed=true]::before{border:3px solid var(--glut)}
 form{display:grid;grid-template-columns:1fr auto;gap:7px;padding:11px 18px 15px;border-top:5px ridge var(--kupfer);background:#07090ab3}
 form label{grid-column:1/-1;font-size:15px;color:var(--matt);margin-bottom:-4px}
 #name{width:100%;min-height:46px;padding:5px 12px;font-size:18px;border:4px inset var(--kupfer);background:#050607}

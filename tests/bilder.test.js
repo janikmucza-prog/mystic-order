@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { leseAuftraege } from '../werkzeuge/erzeuge-bilder.js';
 import { klassen } from '../src/daten/klassen.js';
 
-test('Für jede Klasse gibt es einen Bildauftrag, dazu 7 Texturen', () => {
+test('Für jede Klasse gibt es einen Bildauftrag, dazu 7 Texturen und die Halle', () => {
   const a = leseAuftraege(readFileSync('entwuerfe/bildauftraege.md', 'utf8'));
   klassen.forEach((k) =>
     assert.ok(
@@ -12,5 +12,5 @@ test('Für jede Klasse gibt es einen Bildauftrag, dazu 7 Texturen', () => {
       k.id,
     ),
   );
-  assert.equal(a.length, klassen.length + 7);
+  assert.equal(a.length, klassen.length + 8);
 });

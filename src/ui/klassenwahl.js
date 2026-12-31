@@ -1,5 +1,5 @@
 // Oberfläche der Klassenwahl: verbindet Halle, Tafel und Figurenliste.
-import { klassen, WERTNAMEN, BAUMSTUFEN, HAUT, TUCH } from '../daten/klassen.js';
+import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen.js';
 import { figurenliste } from '../spiel/klassenwahl.js';
 import { schlageGlocke } from './glocke.js';
 
@@ -16,7 +16,7 @@ try {
 const figuren = figurenliste(speicher);
 let halle,
   ton = false,
-  stand = { n: 0, baum: klassen.map(() => 0), farben: klassen.map((k) => [k.haut, k.tuch]), name: '', hardcore: false };
+  stand = { n: 0, baum: klassen.map(() => 0), name: '', hardcore: false };
 
 const druecke = (el, an) => el.setAttribute('aria-pressed', an);
 
@@ -26,16 +26,11 @@ function baueTafel() {
   $('werte').children[4].style.setProperty('--f', '#8e231c');
   $('werte').children[5].style.setProperty('--f', '#2d6970');
   $('reiter').innerHTML = '<button role="tab"></button>'.repeat(3);
-  const muster = (liste, was) =>
-    liste.map(([n, f]) => `<button type="button" style="--f:${f}" aria-label="${was} ${n}"></button>`).join('');
-  $('haut').innerHTML = muster(HAUT, 'Haut');
-  $('tuch').innerHTML = muster(TUCH, 'Tuch');
 }
 
 function zeige() {
   const k = klassen[stand.n],
-    b = stand.baum[stand.n],
-    [haut, tuch] = stand.farben[stand.n];
+    b = stand.baum[stand.n];
   $('klasse').textContent = k.name;
   $('rolle').textContent = `${k.rolle}. ${k.anspruch}.`;
   $('herkunft').innerHTML = `${k.amt} <span>${k.geheimnis}</span>`;
@@ -51,15 +46,8 @@ function zeige() {
   $('baum').innerHTML = `<p>${k.baeume[b].text}</p><ol>${k.baeume[b].faehigkeiten
     .map((f, i) => `<li><b title="ab Stufe ${BAUMSTUFEN[i]}">${BAUMSTUFEN[i]}</b>${f}</li>`)
     .join('')}</ol>`;
-  [...$('haut').children].forEach((el, i) => druecke(el, i === haut));
-  [...$('tuch').children].forEach((el, i) => druecke(el, i === tuch));
   druecke($('hardcore'), stand.hardcore);
   $('liste').textContent = `Figuren ${figuren.alle().length}/8`;
-}
-
-function faerbeAlle() {
-  klassen.forEach((_, i) => halle?.faerbe(i, HAUT[stand.farben[i][0]][1], TUCH[stand.farben[i][1]][1]));
-  neuZeichnen();
 }
 
 // Feine Bildkörnung über der Halle
@@ -127,10 +115,9 @@ const zeigeListe = () =>
 function erwecke(e) {
   e.preventDefault();
   const k = klassen[stand.n],
-    [haut, tuch] = stand.farben[stand.n],
     { hardcore } = stand,
     name = $('name').value.trim();
-  const fehler = figuren.erwecke({ name, klasse: k.id, haut, tuch, hardcore });
+  const fehler = figuren.erwecke({ name, klasse: k.id, hardcore });
   $('fehler').textContent = fehler;
   if (fehler) return;
   if (ton) schlageGlocke(65);
@@ -152,16 +139,6 @@ function verdrahte() {
         stand.baum[stand.n] = i;
         zeige();
       }),
-  );
-  ['haut', 'tuch'].forEach((art, q) =>
-    [...$(art).children].forEach(
-      (el, i) =>
-        (el.onclick = () => {
-          stand.farben[stand.n][q] = i;
-          zeige();
-          faerbeAlle();
-        }),
-    ),
   );
   $('hardcore').onclick = () => {
     stand.hardcore = !stand.hardcore;
@@ -219,7 +196,6 @@ async function starteHalle() {
     );
     halle = h;
     h.waehle(stand.n);
-    faerbeAlle();
     new ResizeObserver(() => {
       h.passeAn();
       h.zeichne(performance.now() / 1000, ruhig.matches);
@@ -237,16 +213,16 @@ async function starteHalle() {
     });
   } catch (e) {
     console.error(e);
-    $('laden').textContent = 'Die 3D-Halle konnte nicht geladen werden. Die Auswahl funktioniert trotzdem.';
+    $('laden').textContent = 'Die Bilder der Halle konnten nicht geladen werden. Die Auswahl funktioniert trotzdem.';
   }
 }
 
 function starte(alt) {
-  if (alt?.farben && klassen[alt.n]) stand = alt;
+  if (alt?.baum && klassen[alt.n]) stand = alt;
   $('name').value = stand.name;
   halle?.waehle(stand.n);
   zeige();
-  faerbeAlle();
+  neuZeichnen();
 }
 
 baueTafel();

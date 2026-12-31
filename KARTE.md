@@ -3,6 +3,7 @@
 ```
 index.html           nur Aufbau der Seite
 klassenwahl.html     Entwurf der Klassenwahl, eigene Seite, noch nicht mit dem Spiel verbunden
+bilder/              gemalte Halle, Klassenfiguren und Texturen
 entwuerfe/           Konzept und Bildaufträge
 css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel)
 src/main.js          verdrahtet alles und hält die Spielschleife
@@ -11,7 +12,7 @@ src/daten/           reine Werte: Karte, Gegner, Gegenstände, Fähigkeiten
 src/spiel/           Regeln und Spielstand, ohne Bildschirm
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/figuren/  Baupläne der 3D Figuren und ihre Bildspeicher
-src/grafik/figuren/klassen/  Baupläne der sechs spielbaren Klassen
+src/grafik/figuren/klassen/  3D Baupläne der sechs Klassen fürs laufende Spiel, noch nicht eingebunden
 src/ui/              Leiste, Menü, Eingabe, Symbole
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilderzeugung

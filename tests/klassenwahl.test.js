@@ -7,7 +7,7 @@ const attrappe = () => {
   const m = new Map();
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
 };
-const figur = (name) => ({ name, klasse: 'glockenschmied', haut: 0, tuch: 0, hardcore: false });
+const figur = (name) => ({ name, klasse: 'glockenschmied', hardcore: false });
 
 test('Namen brauchen 2 bis 15 Zeichen', () => {
   assert.ok(pruefeName(' A '));

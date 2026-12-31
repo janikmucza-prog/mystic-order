@@ -22,11 +22,11 @@ export function figurenliste(speicher) {
   return {
     alle: () => [...liste],
     // Gibt eine Fehlermeldung zurück oder '' bei Erfolg
-    erwecke({ name, klasse, haut, tuch, hardcore }) {
+    erwecke({ name, klasse, hardcore }) {
       const fehler =
         pruefeName(name) || (liste.length >= PLAETZE ? 'Alle 8 Plätze sind belegt. Lösche zuerst eine Figur.' : '');
       if (fehler) return fehler;
-      liste.push({ name: name.trim(), klasse, haut, tuch, hardcore: !!hardcore, stufe: 1 });
+      liste.push({ name: name.trim(), klasse, hardcore: !!hardcore, stufe: 1 });
       sichere();
       return '';
     },

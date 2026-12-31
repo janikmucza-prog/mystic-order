@@ -67,7 +67,7 @@ Bildschirm: sechs Figuren stehen um einen Riss im Boden. Bei Auswahl tritt die F
 | Gezeitenruferin | Magie, Kontrolle | 12 | 20 | 18 | 35 | 42 | 40 | 1 | 2,5 |
 | Dornenjäger | Fernkampf, Fallen | 18 | 32 | 20 | 15 | 50 | 18 | 2 | 1,5 |
 | Schwarmhirte | Beschwörung | 15 | 20 | 22 | 28 | 48 | 32 | 1,5 | 2 |
-| Spiegeltänzer | Tempo, Kritisch | 22 | 30 | 22 | 11 | 54 | 15 | 2,5 | 1 |
+| Spiegeltänzerin | Tempo, Kritisch | 22 | 30 | 22 | 11 | 54 | 15 | 2,5 | 1 |
 | Sternenleser | Hybrid, Flüche | 18 | 20 | 20 | 27 | 46 | 32 | 2 | 2 |
 
 ### Herkunft in den Orden
@@ -78,7 +78,7 @@ Bildschirm: sechs Figuren stehen um einen Riss im Boden. Bei Auswahl tritt die F
 | Gezeitenruferin | Quellwächterin des Salzkonvents | vergiftete auf Befehl ihr Heimatdorf |
 | Dornenjäger | Kräuterjäger des Bundes der Lamelle | lieferte Flüchtige als Opfer aus |
 | Schwarmhirte | Pfleger gefangener Kleinwesen | sein Schwarm ist ein geflohenes Wesen |
-| Spiegeltänzer | Spion des Stillen Kollegiums | trägt das Gesicht eines ausgelöschten Menschen |
+| Spiegeltänzerin | Spionin des Stillen Kollegiums | trägt das Gesicht eines ausgelöschten Menschen |
 | Sternenleser | Sterndeuter der Lichtwacht | sagte die eigene Auslöschung voraus |
 
 Jede Klasse erhält eigene Dialoge mit ihrem früheren Orden und einen persönlichen Auftrag je Schwierigkeitsgrad.
@@ -109,7 +109,7 @@ Je Klasse 3 Bäume mit 6 Fertigkeiten, freigeschaltet auf Stufe 1 / 6 / 12 / 18 
 | Schwarmhirte | Schwarm | Stechwolke, Käferläufer, Zündwespen, Fressrausch, Wanderplage, Himmel aus Flügeln |
 | | Königin | Larvendiener, Brutpfleger, Panzerdrohne, Lockduft, Königinnenruf, Lebender Stock |
 | | Chitin | Harte Schale, Säureblut, Häutung, Stachelpanzer, Kokon, Metamorphose |
-| Spiegeltänzer | Klingen | Kreuzschnitt, Klingenlauf, Parade, Wirbelschritt, Nachbild-Hieb, Tausend Schnitte |
+| Spiegeltänzerin | Klingen | Kreuzschnitt, Klingenlauf, Parade, Wirbelschritt, Nachbild-Hieb, Tausend Schnitte |
 | | Spiegelbilder | Trugbild, Platztausch, Doppelgänger, Blendung, Gefolge, Leeres Spiegelkabinett |
 | | Scherben | Splitterwurf, Glashaut, Scherbenfeld, Rückstrahlung, Splittersturm, Bruchpunkt |
 | Sternenleser | Blitz | Funkenbahn, Sternfaden, Ladungsfeld, Kettenlicht, Sturmbild, Gewitterkrone |
@@ -503,7 +503,7 @@ Jede Klasse muss als schwarzer Umriss erkennbar sein.
 | Gezeitenruferin | hoch, fließend | nasser Mantel mit Salzrändern, Kupferschmuck | der Saum bewegt sich wie Wasser, auch bei Windstille |
 | Dornenjäger | schmal, geduckt | Rindenpanzer, Kapuze aus Blättern, Bolzenwerfer am Arm | aus der Schulter wächst eine Ranke, die auf Gefahr zeigt |
 | Schwarmhirte | rundlicher Mantel, Hirtenstab | Wabenstoff, Schleier, viele kleine Käfige | Insekten formen kurz ein zweites Gesicht |
-| Spiegeltänzer | schlank, spitze Winkel | geschwärzter Anzug mit Glassplittern, zwei Klingen | das Spiegelbild bewegt sich leicht verspätet |
+| Spiegeltänzerin | schlank, spitze Winkel | geschwärzter Anzug mit Glassplittern, zwei Klingen | das Spiegelbild bewegt sich leicht verspätet |
 | Sternenleser | hohe Krone aus Messringen | dunkler Umhang mit gestochener Sternkarte | kleine Steine schweben und ordnen sich beim Zaubern |
 
 Biete je Klasse zwei Körpertypen, 5 Hauttöne und 6 Mantelfarben an. Rüstung ist praktisch und vollständig. Ausrüstung verändert Kopf, Rumpf, Waffe und Nebenhand sichtbar.

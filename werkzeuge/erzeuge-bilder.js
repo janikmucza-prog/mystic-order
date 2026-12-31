@@ -12,17 +12,18 @@ const args = process.argv.slice(2);
 const probe = args.includes('--probe');
 const v = args.indexOf('--varianten');
 const varianten = v >= 0 ? Number(args[v + 1]) : 1;
-const nur = args.filter((a, i) => a.endsWith('.png') && i !== v + 1);
+const nur = args.filter((a, i) => a.endsWith('.png') && (v < 0 || i !== v + 1));
 
 // Liest beide Tabellen: Figuren im Hochformat mit Grundstil, Texturen quadratisch mit Kachelzusatz
 export function leseAuftraege(text) {
-  const [figuren, texturen] = text.split('## Kachelbare Texturen');
+  const [figuren, texturen, kulisse] = text.split(/## Kachelbare Texturen|## Kulisse/);
   const stil = figuren.match(/^> (.+)$/m)[1];
   const zusatz = texturen.match(/Zusatz: `(.+?)`/)[1];
   const zeilen = (t) => [...t.matchAll(/^\| `(.+?\.png)` \| (.+?) \|$/gm)].map(([, datei, was]) => [datei, was]);
   return [
     ...zeilen(figuren).map(([datei, was]) => ({ datei, prompt: `${was}, ${stil}`, breite: 768, hoehe: 1152 })),
     ...zeilen(texturen).map(([datei, was]) => ({ datei, prompt: `${was}, ${zusatz}`, breite: 1024, hoehe: 1024 })),
+    ...zeilen(kulisse).map(([datei, was]) => ({ datei, prompt: was, breite: 1152, hoehe: 1152 })),
   ];
 }
 
