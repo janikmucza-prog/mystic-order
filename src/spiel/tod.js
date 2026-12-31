@@ -2,7 +2,7 @@
 import { zustand, sage } from './zustand.js';
 import { karte } from './karte.js';
 import { heileGanz } from './werte.js';
-import { BEUTEL_GROESSE } from './inventar.js';
+import { nimmAuf } from './inventar.js';
 import { betrete } from './level.js';
 import { LEVEL, SIEDLUNG } from '../daten/level/verzeichnis.js';
 import { brichAb } from './schlag.js';
@@ -65,8 +65,7 @@ export function pruefeLeichen() {
   let genommen = 0;
   for (const [platz, it] of Object.entries(l.angelegt)) {
     if (!zustand.angelegt[platz]) zustand.angelegt[platz] = it;
-    else if (zustand.beutel.length < BEUTEL_GROESSE) zustand.beutel.push(it);
-    else continue;
+    else if (!nimmAuf(it)) continue;
     delete l.angelegt[platz];
     genommen++;
   }

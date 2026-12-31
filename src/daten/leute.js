@@ -8,7 +8,7 @@ export const LEUTE = {
     bild: 'heilerin',
     heilt: true,
     immer: ['trank', 'mana', 'rolle'],
-    auswahl: { arten: ['ring', 'amulett', 'stab'], anzahl: 3 },
+    auswahl: { arten: ['ring', 'amulett', 'stab', 'sternstab'], anzahl: 3 },
     reden: [
       'Halt still. So. Die Wunde ist zu, die Erinnerung daran behältst du leider.',
       'Früher kamen sie mit Husten zu mir. Heute wachsen ihnen Salzkristalle aus den Augen.',
@@ -21,7 +21,10 @@ export const LEUTE = {
     amt: 'Schmied',
     bild: 'schmied',
     auswahl: {
-      arten: 'schwert breit axt hammer armbrust klingen schild eisen helm harnisch platte hand stiefel'.split(' '),
+      arten: (
+        'schwert breit richt axt spalter hammer kloeppel armbrust harpune klingen scherben ' +
+        'schild eisen turm helm visier harnisch platte hand faust stiefel schienen'
+      ).split(' '),
       anzahl: 10,
     },
     reden: [

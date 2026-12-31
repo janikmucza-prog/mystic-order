@@ -1,5 +1,8 @@
-// Alle Gegenstände. Neuer Gegenstand = eine neue Zeile in GRUND. skala: welches Attribut den Waffenschaden erhöht (sonst str), preis: Kaufpreis in Gold.
-export const FARBE_SELTENHEIT = ['#d8d4c8', '#7f9cff', '#e8d26a']; // normal, magisch, selten
+// Alle Gegenstände. Neuer Gegenstand = eine neue Zeile in GRUND: icon, n (Name), slot, dmg oder def, preis (Kaufpreis in Gold),
+// skala: Attribut, das den Waffenschaden erhöht (sonst str), feld: [breit, hoch] im Beutel (sonst 1 x 1),
+// ab, bis: Grade der Orte, in denen er fällt. Einzigartige Stücke stehen in einzigartig.js, Namen seltener in namen.js.
+export const FARBE_SELTENHEIT = ['#d8d4c8', '#7f9cff', '#e8d26a', '#e2863a'];
+export const SELTENHEIT = ['', 'Magisch', 'Selten', 'Einzigartig'];
 export const FARBE_GOLD = '#e0c65a';
 
 export const PLATZNAME = {
@@ -16,20 +19,66 @@ export const PLATZNAME = {
 export const PLAETZE = Object.keys(PLATZNAME);
 
 export const GRUND = {
-  schwert: { icon: 'hieb', n: 'Kurzschwert', slot: 'weapon', dmg: [6, 11], preis: 45 },
-  breit: { icon: 'hieb', n: 'Breitschwert', slot: 'weapon', dmg: [9, 15], preis: 95 },
-  axt: { icon: 'axt', n: 'Kriegsaxt', slot: 'weapon', dmg: [7, 19], preis: 110 },
-  hammer: { icon: 'hammer', n: 'Glockenhammer', slot: 'weapon', dmg: [7, 13], preis: 80 },
-  armbrust: { icon: 'armbrust', n: 'Jagdarmbrust', slot: 'weapon', dmg: [6, 12], skala: 'dex', preis: 85 },
-  klingen: { icon: 'klingen', n: 'Spiegelklingen', slot: 'weapon', dmg: [5, 9], skala: 'dex', preis: 75 },
-  stab: { icon: 'stab', n: 'Ritualstab', slot: 'weapon', dmg: [4, 8], preis: 70 },
-  schild: { icon: 'schild', n: 'Holzschild', slot: 'shield', def: 8, preis: 35 },
-  eisen: { icon: 'schild', n: 'Eisenschild', slot: 'shield', def: 14, preis: 80 },
-  helm: { icon: 'helm', n: 'Eisenhelm', slot: 'helm', def: 6, preis: 45 },
-  harnisch: { icon: 'armor', n: 'Kettenhemd', slot: 'armor', def: 18, preis: 120 },
-  platte: { icon: 'armor', n: 'Plattenpanzer', slot: 'armor', def: 30, preis: 260 },
-  hand: { icon: 'gloves', n: 'Lederhandschuhe', slot: 'gloves', def: 3, preis: 25 },
-  stiefel: { icon: 'boots', n: 'Lederstiefel', slot: 'boots', def: 4, preis: 30 },
+  schwert: { icon: 'hieb', n: 'Kurzschwert', slot: 'weapon', dmg: [6, 11], preis: 45, feld: [1, 3], bis: 3 },
+  breit: { icon: 'hieb', n: 'Breitschwert', slot: 'weapon', dmg: [9, 15], preis: 95, feld: [1, 3], ab: 2 },
+  richt: { icon: 'hieb', n: 'Richtschwert', slot: 'weapon', dmg: [14, 24], preis: 240, feld: [2, 4], ab: 5 },
+  axt: { icon: 'axt', n: 'Kriegsaxt', slot: 'weapon', dmg: [7, 19], preis: 110, feld: [2, 3] },
+  spalter: { icon: 'axt', n: 'Salzspalter', slot: 'weapon', dmg: [10, 27], preis: 230, feld: [2, 3], ab: 5 },
+  hammer: { icon: 'hammer', n: 'Glockenhammer', slot: 'weapon', dmg: [7, 13], preis: 80, feld: [2, 3], bis: 5 },
+  kloeppel: { icon: 'hammer', n: 'Turmklöppel', slot: 'weapon', dmg: [11, 20], preis: 210, feld: [2, 3], ab: 4 },
+  armbrust: {
+    icon: 'armbrust',
+    n: 'Jagdarmbrust',
+    slot: 'weapon',
+    dmg: [6, 12],
+    skala: 'dex',
+    preis: 85,
+    feld: [2, 3],
+    bis: 5,
+  },
+  harpune: {
+    icon: 'armbrust',
+    n: 'Harpunenarmbrust',
+    slot: 'weapon',
+    dmg: [10, 19],
+    skala: 'dex',
+    preis: 210,
+    feld: [2, 3],
+    ab: 4,
+  },
+  klingen: {
+    icon: 'klingen',
+    n: 'Spiegelklingen',
+    slot: 'weapon',
+    dmg: [5, 9],
+    skala: 'dex',
+    preis: 75,
+    feld: [2, 3],
+    bis: 5,
+  },
+  scherben: {
+    icon: 'klingen',
+    n: 'Scherbenklingen',
+    slot: 'weapon',
+    dmg: [8, 15],
+    skala: 'dex',
+    preis: 200,
+    feld: [2, 3],
+    ab: 4,
+  },
+  stab: { icon: 'stab', n: 'Ritualstab', slot: 'weapon', dmg: [4, 8], preis: 70, feld: [1, 4], bis: 5 },
+  sternstab: { icon: 'stab', n: 'Sternenstab', slot: 'weapon', dmg: [7, 13], preis: 190, feld: [1, 4], ab: 4 },
+  schild: { icon: 'schild', n: 'Holzschild', slot: 'shield', def: 8, preis: 35, feld: [2, 2], bis: 3 },
+  eisen: { icon: 'schild', n: 'Eisenschild', slot: 'shield', def: 14, preis: 80, feld: [2, 3], ab: 2 },
+  turm: { icon: 'schild', n: 'Turmschild', slot: 'shield', def: 22, preis: 190, feld: [2, 3], ab: 5 },
+  helm: { icon: 'helm', n: 'Eisenhelm', slot: 'helm', def: 6, preis: 45, feld: [2, 2], bis: 5 },
+  visier: { icon: 'helm', n: 'Visierhelm', slot: 'helm', def: 11, preis: 130, feld: [2, 2], ab: 4 },
+  harnisch: { icon: 'armor', n: 'Kettenhemd', slot: 'armor', def: 18, preis: 120, feld: [2, 3], bis: 5 },
+  platte: { icon: 'armor', n: 'Plattenpanzer', slot: 'armor', def: 30, preis: 260, feld: [2, 3], ab: 3 },
+  hand: { icon: 'gloves', n: 'Lederhandschuhe', slot: 'gloves', def: 3, preis: 25, feld: [2, 2], bis: 4 },
+  faust: { icon: 'gloves', n: 'Panzerhandschuhe', slot: 'gloves', def: 7, preis: 95, feld: [2, 2], ab: 4 },
+  stiefel: { icon: 'boots', n: 'Lederstiefel', slot: 'boots', def: 4, preis: 30, feld: [2, 2], bis: 4 },
+  schienen: { icon: 'boots', n: 'Beinschienen', slot: 'boots', def: 8, preis: 100, feld: [2, 2], ab: 4 },
   ring: { icon: 'ring', n: 'Ring', slot: 'ring', min: 1, preis: 60 },
   amulett: { icon: 'amulet', n: 'Amulett', slot: 'amulet', min: 1, preis: 80 },
   trank: { icon: 'trank', n: 'Heiltrank', use: 'heal', preis: 18 },
@@ -38,12 +87,36 @@ export const GRUND = {
   juwel: { icon: 'juwel', n: 'Saphir', preis: 150 },
 };
 
-// [Wert, Anzeigename, Namenszusatz, von, bis]
+// Eigenschaften, die direkt auf den Charakterbogen gehen. Alle anderen stehen in daten/boni.js
+export const ATTRIBUTE = {
+  str: 'Stärke',
+  dex: 'Geschick',
+  vit: 'Vitalität',
+  ene: 'Energie',
+  life: 'Leben',
+  def: 'Verteidigung',
+};
+
+// Zufällige Eigenschaften: [Wert, Namenszusatz, von, bis, Plätze (leer: alle)]
 export const ZUSAETZE = [
-  ['str', 'Stärke', 'des Bären', 2, 7],
-  ['dex', 'Geschick', 'der Katze', 2, 7],
-  ['vit', 'Vitalität', 'des Ochsen', 2, 8],
-  ['ene', 'Energie', 'der Eule', 3, 9],
-  ['life', 'Leben', 'der Kraft', 8, 25],
-  ['def', 'Verteidigung', 'der Wacht', 4, 14],
+  ['str', 'des Bären', 2, 7],
+  ['dex', 'der Katze', 2, 7],
+  ['vit', 'des Ochsen', 2, 8],
+  ['ene', 'der Eule', 3, 9],
+  ['life', 'der Kraft', 8, 25],
+  ['def', 'der Wacht', 4, 14, 'helm armor shield gloves boots ring'],
+  ['waffe', 'der Schärfe', 6, 18, 'weapon gloves'],
+  ['zauber', 'der Beschwörung', 6, 18, 'weapon amulet helm'],
+  ['krit', 'des Henkers', 3, 8, 'weapon gloves amulet ring'],
+  ['eile', 'der Hast', 4, 12, 'weapon gloves ring'],
+  ['raub', 'des Egels', 1, 3, 'weapon ring'],
+  ['diener', 'des Rufers', 8, 20, 'weapon amulet'],
+  ['tempo', 'des Windes', 4, 12, 'boots'],
+  ['ausweichen', 'des Nebels', 2, 6, 'boots armor'],
+  ['schutz', 'des Felsens', 2, 5, 'armor shield'],
+  ['dornen', 'der Dornen', 8, 20, 'armor shield'],
+  ['heilt', 'der Quelle', 1, 2, 'armor amulet ring'],
+  ['manaquell', 'der Ebbe', 1, 2, 'helm amulet ring'],
+  ['leben', 'des Lindwurms', 3, 8, 'armor helm'],
+  ['mana', 'des Mondes', 4, 10, 'helm amulet'],
 ];

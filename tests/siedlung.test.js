@@ -13,7 +13,7 @@ import { erwache, pruefeLeichen, leichenHier } from '../src/spiel/tod.js';
 import { ware, kaufe, verkaufe, preis, erloes } from '../src/spiel/handel.js';
 import { lagereEin, nimmHeraus } from '../src/spiel/truhe.js';
 import { pruefeBesuch } from '../src/spiel/leute.js';
-import { benutzen, BEUTEL_GROESSE } from '../src/spiel/inventar.js';
+import { benutzen } from '../src/spiel/inventar.js';
 import { erzeuge } from '../src/spiel/gegenstand.js';
 import { packe, ablage } from '../src/spiel/spielstand.js';
 import { figurenliste } from '../src/spiel/klassenwahl.js';
@@ -105,12 +105,12 @@ test('Belegte Plätze: Ausrüstung vom Leichnam geht in den Beutel, bei vollem B
   erwache();
   betrete('brackwiesen');
   zustand.angelegt.weapon = erzeuge('axt');
-  zustand.beutel = Array.from({ length: BEUTEL_GROESSE }, () => erzeuge('trank'));
+  zustand.beutel = Array.from({ length: 9 }, () => erzeuge('hammer', 1)); // je 2 x 3 Kästchen, einer passt nicht
   const [l] = leichenHier();
   gehe(l.x, l.y);
   pruefeLeichen();
   assert.equal(zustand.leichen.length, 1);
-  zustand.beutel.pop();
+  zustand.beutel.splice(0, 2);
   pruefeLeichen();
   assert.equal(zustand.leichen.length, 0);
   assert.equal(zustand.beutel.at(-1).art, 'hammer');
@@ -135,7 +135,7 @@ test('Spielstand übersteht Speichern und Laden, Leichname liegen danach in Pfah
   Object.assign(zustand, { stufe: 7, erfahrung: 33, punkte: 2, gold: 321 });
   zustand.attribute.str = 44;
   zustand.angelegt.helm = erzeuge('helm', 2);
-  zustand.truhe.push(erzeuge('ring', 1));
+  zustand.truhe.push({ ...erzeuge('ring', 1), ort: [2, 3] });
   const sp = attrappe();
   assert.ok(ablage(sp, 'abc123').schreibe(packe()));
   const vorher = structuredClone({ helm: zustand.angelegt.helm, truhe: zustand.truhe, beutel: zustand.beutel });

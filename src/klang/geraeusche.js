@@ -44,6 +44,16 @@ export const GERAEUSCHE = {
     rausche(k, { von: 1100, nach: 500, q: 2, dauer: 0.08, laut: 0.35 });
     toene(k, { welle: 'triangle', von: 1250, dauer: 0.16, laut: 0.07, spaeter: 0.03 });
   },
+  // Etwas fällt zu Boden. q: Seltenheit. Man soll am Klang hören, ob sich das Hinschauen lohnt
+  beute(k, q) {
+    rausche(k, { von: 700, nach: 260, q: 1.4, dauer: 0.09, laut: q ? 0.3 : 0.6 });
+    if (!q) return toene(k, { welle: 'triangle', von: 310, nach: 210, dauer: 0.1, laut: 0.25 });
+    if (q === 1) return [1480, 2220].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.07 }, f, 0.1, 0.5));
+    if (q === 2) return [988, 1319, 1976].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.09 }, f, 0.13, 1.1));
+    // Einzigartig: ein tiefer Glockenschlag, darüber steigt ein heller Akkord auf
+    glocke(k, 220, 0.4, 2);
+    [659, 880, 1109, 1760].forEach((f, n) => glocke({ ...k, t: k.t + 0.14 + n * 0.11 }, f, 0.13, 1.7));
+  },
   trank(k) {
     for (let n = 0; n < 4; n++)
       toene(k, { von: 210 + n * 25, nach: 460 + n * 40, dauer: 0.08, laut: 0.3, spaeter: n * 0.1, anstieg: 0.015 });

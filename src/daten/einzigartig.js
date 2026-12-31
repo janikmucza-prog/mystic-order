@@ -1,0 +1,102 @@
+// Einzigartige Stücke: art aus GRUND, eigener Name, bonus { Wert: [von, bis] } und ein Satz dazu. ab: Grad, ab dem es fällt (sonst wie die Art).
+export const EINZIGARTIG = {
+  tiefe: {
+    art: 'hammer',
+    n: 'Stimme der Tiefe',
+    bonus: { waffe: [30, 45], eile: [8, 14], str: [8, 12] },
+    text: 'Im Klöppel schläft etwas, das seinen Namen vergessen hat.',
+  },
+  eid: {
+    art: 'breit',
+    n: 'Eidbrecher',
+    bonus: { waffe: [30, 45], raub: [3, 5], vit: [6, 10] },
+    text: 'Der Konvent schwor darauf. Einer nach dem anderen.',
+  },
+  witwe: {
+    art: 'axt',
+    n: 'Salzwitwe',
+    bonus: { waffe: [30, 45], krit: [8, 12], life: [20, 35] },
+    text: 'Sie rostet nicht. Sie wartet.',
+  },
+  kuss: {
+    art: 'armbrust',
+    n: 'Dornenkuss',
+    bonus: { waffe: [28, 42], krit: [9, 14], dex: [8, 12] },
+    text: 'Das Holz treibt jedes Frühjahr neue Triebe.',
+  },
+  schwestern: {
+    art: 'klingen',
+    n: 'Zwei Schwestern',
+    bonus: { eile: [16, 24], krit: [8, 12], ausweichen: [4, 8], waffe: [15, 25] },
+    text: 'Nur eine von beiden hat ein Spiegelbild.',
+  },
+  stern: {
+    art: 'stab',
+    n: 'Der elfte Stern',
+    bonus: { zauber: [30, 45], manaquell: [2, 4], ene: [10, 14] },
+    text: 'Zehn Sterne stehen am Himmel über der Marsch. Dieser fehlt.',
+  },
+  hirtenlied: {
+    art: 'stab',
+    n: 'Hirtenlied',
+    bonus: { diener: [30, 50], zauber: [15, 25], heilt: [2, 3] },
+    text: 'Was es ruft, kommt. Was kommt, bleibt.',
+  },
+  ertrunken: {
+    art: 'platte',
+    n: 'Haut des Ertrunkenen',
+    bonus: { schutz: [6, 9], life: [40, 60], heilt: [2, 4] },
+    text: 'Innen ist sie immer nass.',
+  },
+  kettenbruder: {
+    art: 'harnisch',
+    n: 'Kettenbruder',
+    bonus: { def: [18, 28], dornen: [20, 35], vit: [6, 10] },
+    text: 'Jedes Glied trägt den Namen eines Gebundenen.',
+  },
+  tuer: {
+    art: 'eisen',
+    n: 'Tür von Pfahlheim',
+    bonus: { def: [16, 26], schutz: [5, 8], life: [20, 35] },
+    text: 'In der Nacht, als es klopfte, hat sie gehalten.',
+  },
+  laterne: {
+    art: 'helm',
+    n: 'Laternenkrone',
+    bonus: { zauber: [10, 16], mana: [12, 18], manaquell: [2, 3] },
+    text: 'Das Licht darin brennt seit elf Jahren.',
+  },
+  faehrmann: {
+    art: 'hand',
+    n: 'Hände des Fährmanns',
+    bonus: { eile: [12, 18], raub: [2, 4], str: [5, 9] },
+    text: 'Er sagt, er vermisse sie nicht.',
+  },
+  jahre: {
+    art: 'stiefel',
+    n: 'Elf Jahre Weg',
+    bonus: { tempo: [14, 20], ausweichen: [4, 8], vit: [5, 9] },
+    text: 'Die Sohlen kennen Orte, die auf keiner Karte stehen.',
+  },
+  konvent: {
+    art: 'ring',
+    n: 'Siegel des Konvents',
+    bonus: { schaden: [10, 15], krit: [4, 7] },
+    text: 'Wer ihn trägt, darf befehlen. Fragt sich nur, wem.',
+    ab: 2,
+  },
+  herzfaden: {
+    art: 'ring',
+    n: 'Herzfaden',
+    bonus: { leben: [8, 12], raub: [2, 3], heilt: [1, 2] },
+    text: 'Er schlägt ganz leise, im falschen Takt.',
+    ab: 3,
+  },
+  auge: {
+    art: 'amulett',
+    n: 'Das Auge darunter',
+    bonus: { schaden: [8, 12], zauber: [8, 14], ene: [6, 10] },
+    text: 'Es blinzelt, wenn du wegsiehst.',
+    ab: 2,
+  },
+};

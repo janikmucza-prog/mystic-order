@@ -16,8 +16,11 @@ const HOERWEITE = 11; // Felder
 const SCHRITT = 0.85; // Felder von Tritt zu Tritt
 const MITTELGROSS = 115; // Bildpunkte, Größe mit unveränderter Stimme
 
-const spieleGeraeusch = (name, wert, o) =>
-  GERAEUSCHE[name] && spiele(name, (k) => GERAEUSCHE[name](k, wert), { ...o, laut: PEGEL.geraeusche[name] });
+const FALLZEIT = 0.3; // so lange fliegt Beute, bis sie aufschlägt
+const LAUT_JE_GUETE = [0.45, 0.8, 1.1, 1.5];
+
+const spieleGeraeusch = (name, wert, { laut = 1, ...o } = {}) =>
+  GERAEUSCHE[name] && spiele(name, (k) => GERAEUSCHE[name](k, wert), { ...o, laut: laut * PEGEL.geraeusche[name] });
 const naehe = (m) => Math.max(0, 1 - abstand(m, zustand.held) / HOERWEITE);
 
 // Große Wesen klingen tiefer, und kein Laut gleicht genau dem vorigen
@@ -63,6 +66,8 @@ export function starteKlang() {
   bei('tod', () => spieleGeraeusch('tod'));
   bei('stufe', () => spieleGeraeusch('stufe'));
   bei('aufgehoben', (l) => spieleGeraeusch(l.gold ? 'gold' : 'fund'));
+  // Fällt mehreres zugleich, klingt eines nach dem anderen
+  bei('beute', ({ q, nr }) => spieleGeraeusch('beute', q, { spaeter: FALLZEIT + nr * 0.16, laut: LAUT_JE_GUETE[q] }));
   bei('schatz', () => spieleGeraeusch('schatz'));
   bei('getrunken', () => spieleGeraeusch('trank'));
   bei('portal', () => karte.sicher || spieleGeraeusch('portal'));

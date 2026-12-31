@@ -27,7 +27,7 @@ test('Anlegen tauscht die Waffe und erhöht den Schaden', () => {
 
 test('Beute unter den Füßen landet im Beutel', () => {
   const vorher = zustand.beutel.length;
-  zustand.beute.push({ ...zustand.held, n: 'Probe', c: '#fff', item: erzeuge('helm') });
+  zustand.beute.push({ ...zustand.held, n: 'Probe', c: '#fff', item: erzeuge('helm', 1) });
   sammleEin();
   assert.equal(zustand.beutel.length, vorher + 1);
 });

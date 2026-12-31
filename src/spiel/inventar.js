@@ -5,9 +5,11 @@ import { begrenze } from './werte.js';
 import { melde } from '../kern/ereignisse.js';
 import { karte } from './karte.js';
 import { oeffnePortal } from './portal.js';
+import { BEUTEL, platzFrei, verstaue, nimmAus, ruecke, ordne } from './fachwerk.js';
 import { FARBE_SELTENHEIT } from '../daten/gegenstaende.js';
 
-export const BEUTEL_GROESSE = 40;
+export const passt = (it) => !!platzFrei(zustand.beutel, BEUTEL, it);
+export const nimmAuf = (it) => verstaue(zustand.beutel, BEUTEL, it);
 
 export const platzFuer = (it) =>
   it.slot !== 'ring' ? it.slot : zustand.angelegt.ring1 && !zustand.angelegt.ring2 ? 'ring2' : 'ring1';
@@ -17,21 +19,34 @@ function geaendert() {
   melde('geaendert');
 }
 
+// Das Abgelegte kommt möglichst dorthin, wo das Neue lag. Fehlt dafür der Platz, bleibt alles, wie es war
 export function anlegen(it) {
   const platz = platzFuer(it);
-  const i = zustand.beutel.indexOf(it);
   const alt = zustand.angelegt[platz];
+  const { ort } = it;
+  nimmAus(zustand.beutel, it);
+  if (alt && !nimmAuf(alt)) {
+    zustand.beutel.push(Object.assign(it, { ort }));
+    return sage('Kein Platz für ' + alt.n);
+  }
+  if (alt && ort) ruecke(zustand.beutel, BEUTEL, alt, ...ort);
   zustand.angelegt[platz] = it;
-  if (alt) zustand.beutel[i] = alt;
-  else zustand.beutel.splice(i, 1);
   geaendert();
 }
 
 export function ablegen(platz) {
-  if (zustand.beutel.length >= BEUTEL_GROESSE) return;
-  zustand.beutel.push(zustand.angelegt[platz]);
+  if (!nimmAuf(zustand.angelegt[platz])) return sage('Beutel voll');
   zustand.angelegt[platz] = null;
   geaendert();
+}
+
+export function verschiebe(it, x, y) {
+  if (ruecke(zustand.beutel, BEUTEL, it, x, y)) melde('geaendert');
+}
+
+export function raeumeAuf() {
+  ordne(zustand.beutel, BEUTEL);
+  melde('geaendert');
 }
 
 export function benutzen(it) {
@@ -43,12 +58,12 @@ export function benutzen(it) {
     if (karte.sicher) return sage('Du bist schon in Sicherheit');
     oeffnePortal();
   }
-  zustand.beutel.splice(zustand.beutel.indexOf(it), 1);
+  nimmAus(zustand.beutel, it);
   geaendert();
 }
 
 export function wegwerfen(it) {
-  zustand.beutel.splice(zustand.beutel.indexOf(it), 1);
+  nimmAus(zustand.beutel, it);
   const { x, y } = zustand.held;
   zustand.beute.push({ x, y, n: it.n, c: FARBE_SELTENHEIT[it.q], item: it, hold: true });
   geaendert();

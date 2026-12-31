@@ -53,6 +53,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Neu            | Eintragen in                                                                 |
 | -------------- | ---------------------------------------------------------------------------- |
 | Gegenstand     | `daten/gegenstaende.js` (`GRUND`), bei neuem Bild auch `ui/symbole.js`       |
+| Eigenschaft für Funde | `daten/gegenstaende.js` (`ZUSAETZE`), Wert aus `daten/boni.js`        |
+| Einzigartiges Stück | `daten/einzigartig.js`                                                  |
+| Namen seltener Funde | `daten/namen.js`                                                       |
 | Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilder in `bilder/figuren/`, Maße in `masse.json` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
@@ -85,7 +88,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Frage                            | Datei                |
 | -------------------------------- | -------------------- |
 | Schaden, Verteidigung, Höchstwerte | `spiel/werte.js`     |
-| Zufallsgegenstände               | `spiel/gegenstand.js` |
+| Zufallsgegenstände, Chancen je Seltenheit | `spiel/gegenstand.js` |
+| Platz im Beutel, Größen          | `spiel/fachwerk.js`  |
+| Vergleich mit dem Angelegten     | `spiel/vergleich.js`, Anzeige `ui/stuecke.js` |
 | Anlegen, Ablegen, Benutzen       | `spiel/inventar.js`  |
 | Namen und Figurenplätze          | `spiel/klassenwahl.js` |
 | Treffer und Schaden              | `spiel/kampf.js`     |

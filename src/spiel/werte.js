@@ -1,15 +1,16 @@
 // Einzige Stelle, an der Charakterwerte gerechnet werden. Anzeige und Kampf lesen nur hier.
 import { zustand } from './zustand.js';
 import { boni } from './boni.js';
+import { ATTRIBUTE } from '../daten/gegenstaende.js';
 
 export function berechne(z) {
-  const b = boni();
+  const b = boni(z.angelegt);
   const w = { ...z.attribute, def: b.def, life: 0, boni: b };
   const mehr = (prozent) => 1 + prozent / 100;
   for (const it of Object.values(z.angelegt)) {
     if (!it) continue;
     if (it.def) w.def += it.def;
-    for (const k in it.bonus) w[k] += it.bonus[k];
+    for (const k in it.bonus) if (ATTRIBUTE[k]) w[k] += it.bonus[k];
   }
   const waffe = z.angelegt.weapon;
   const [von, bis] = waffe?.dmg || [1, 3];
@@ -48,4 +49,4 @@ export function begrenze() {
 export const staerkeVon = (grad) => 1 + (grad - 1) * 0.3;
 
 // Womit jeder Schaden am Helden zusätzlich malgenommen wird, denn seine Rüstung wächst schneller als die Gegner
-export const haerteVon = (grad) => 1.3 + (grad - 1) * 0.47;
+export const haerteVon = (grad) => 1.3 + (grad - 1) * 0.68;

@@ -2,6 +2,7 @@
 import { zustand } from './zustand.js';
 import { erzeuge } from './gegenstand.js';
 import { heileGanz } from './werte.js';
+import { nimmAuf } from './inventar.js';
 import { waehleHeld, startwaffen } from './held.js';
 import { betrete } from './level.js';
 import { stelleHer } from './spielstand.js';
@@ -11,7 +12,7 @@ import { SIEDLUNG } from '../daten/level/verzeichnis.js';
 
 function statteAus() {
   for (const [platz, art] of Object.entries(startwaffen())) zustand.angelegt[platz] = erzeuge(art);
-  zustand.beutel.push(...['trank', 'trank', 'mana', 'rolle'].map((a) => erzeuge(a)));
+  for (const art of ['trank', 'trank', 'mana', 'rolle']) nimmAuf(erzeuge(art));
 }
 
 // stand: aus spiel/spielstand.js oder null für eine neue Figur

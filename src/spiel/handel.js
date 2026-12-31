@@ -1,9 +1,11 @@
 // Kaufen und Verkaufen: Preise und die Ware der Händler.
 import { zustand } from './zustand.js';
-import { erzeuge } from './gegenstand.js';
-import { BEUTEL_GROESSE } from './inventar.js';
+import { erzeuge, faelltBei } from './gegenstand.js';
+import { nimmAuf, passt } from './inventar.js';
+import { AUSLAGE, nimmAus, richteEin } from './fachwerk.js';
 import { LEUTE } from '../daten/leute.js';
 import { GRUND } from '../daten/gegenstaende.js';
+import { LEVEL } from '../daten/level/verzeichnis.js';
 import { wuerfle } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
 
@@ -21,10 +23,15 @@ const lager = new Map(); // Händler -> gewürfelte Ware
 // Neue Ware gibt es, sobald man von draußen zurückkommt (siehe level.js)
 export const raeumeLager = () => lager.clear();
 
+// Die Händler führen, was zu den gefährlichsten Orten passt, die man schon kennt
+const erreichterGrad = () => Math.max(1, ...[...zustand.entdeckt].map((id) => LEVEL[id].grad || 1));
+
 function wuerfleWare({ arten, anzahl }) {
+  const grad = erreichterGrad();
+  const moeglich = arten.filter((a) => faelltBei(GRUND[a], grad));
   return Array.from({ length: anzahl }, () => {
     const r = Math.random();
-    return erzeuge(arten[wuerfle(0, arten.length - 1)], r > 0.94 ? 2 : r > 0.5 ? 1 : 0);
+    return erzeuge(moeglich[wuerfle(0, moeglich.length - 1)], r > 0.94 ? 2 : r > 0.5 ? 1 : 0, grad);
   });
 }
 
@@ -33,7 +40,9 @@ export function ware(id) {
   const { immer = [], auswahl } = LEUTE[id];
   if (!lager.has(id)) lager.set(id, { immer: immer.map((a) => erzeuge(a)), rest: auswahl ? wuerfleWare(auswahl) : [] });
   const { immer: stets, rest } = lager.get(id);
-  return [...stets, ...rest];
+  const alles = [...stets, ...rest];
+  richteEin(alles, AUSLAGE);
+  return alles;
 }
 
 export const handelt = (id) => !!(LEUTE[id].immer || LEUTE[id].auswahl);
@@ -42,23 +51,21 @@ export const handelt = (id) => !!(LEUTE[id].immer || LEUTE[id].auswahl);
 export const kaufhindernis = (it) =>
   zustand.gold < preis(it)
     ? 'Dafür reicht dein Gold nicht.'
-    : zustand.beutel.length >= BEUTEL_GROESSE
-      ? 'Dein Beutel ist voll.'
+    : !passt(it)
+      ? 'In deinem Beutel ist dafür kein Platz.'
       : '';
 
 export function kaufe(id, it) {
   if (kaufhindernis(it)) return;
   const { immer, rest } = lager.get(id);
   zustand.gold -= preis(it);
-  if (immer.includes(it)) zustand.beutel.push(erzeuge(it.art));
-  else zustand.beutel.push(...rest.splice(rest.indexOf(it), 1));
+  if (immer.includes(it)) nimmAuf(erzeuge(it.art));
+  else if (nimmAus(rest, it)) nimmAuf(it);
   melde('geaendert');
 }
 
 export function verkaufe(it) {
-  const i = zustand.beutel.indexOf(it);
-  if (i < 0) return;
-  zustand.beutel.splice(i, 1);
+  if (!nimmAus(zustand.beutel, it)) return;
   zustand.gold += erloes(it);
   melde('geaendert');
 }

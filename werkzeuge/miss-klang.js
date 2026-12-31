@@ -6,7 +6,16 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 // Ziel je Gruppe: Lautheit der lautesten 50 Millisekunden oberhalb von 220 Hz
 const ZIEL = { treffer: 0.12, stimmen: 0.07, geraeusche: 0.07, umgebung: 0.028 };
-const EINZELN = { schritt: 0.014, schwung: 0.045, gold: 0.05, fund: 0.035, trank: 0.05, tod: 0.12, getroffen: 0.08 };
+const EINZELN = {
+  schritt: 0.014,
+  schwung: 0.045,
+  gold: 0.05,
+  fund: 0.035,
+  beute: 0.05,
+  trank: 0.05,
+  tod: 0.12,
+  getroffen: 0.08,
+};
 
 const server = createServer(async (q, a) => {
   const text = q.url.endsWith('.js') ? await readFile('.' + q.url).catch(() => '') : '<p>';

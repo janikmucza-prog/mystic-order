@@ -7,7 +7,9 @@ import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { reise } from './reise.js';
 import { tonknopf } from './ton.js';
-import { el, knopf, fach, raster, beschreibung, titel } from './bausteine.js';
+import { BEUTEL } from '../spiel/fachwerk.js';
+import { el, knopf } from './bausteine.js';
+import { fach, raster, beschreibung, titel, vergleich } from './stuecke.js';
 import { oeffne, schliesse, zeige, istOffen, kopfzeile } from './tafel.js';
 
 let wahl = null; // { it, wo: 'beutel' oder Platzname }
@@ -66,23 +68,21 @@ function faehigkeiten() {
 }
 
 function beutel() {
-  const teil = el('section');
-  const felder = raster(zustand.beutel, inventar.BEUTEL_GROESSE, wahl?.it, (it) => waehle(it, 'beutel')());
-  const kopf = `Beutel ${zustand.beutel.length} / ${inventar.BEUTEL_GROESSE}`;
-  teil.append(el('h3', null, kopf), auskunft(), felder);
+  const teil = el('section', 'beutel');
+  const leer = (x, y) => wahl?.wo === 'beutel' && inventar.verschiebe(wahl.it, x, y);
+  const felder = raster(zustand.beutel, BEUTEL, wahl?.it, (it) => waehle(it, 'beutel')(), { leer });
+  const kopf = el('h3', 'mitknopf', 'Beutel');
+  kopf.append(knopf('Aufräumen', 'act', inventar.raeumeAuf));
+  teil.append(kopf, felder, auskunft()); // die Auskunft wächst, das Raster bleibt darüber ruhig stehen
   return teil;
 }
 
 function auskunft() {
-  const feld = el('div', 'info', 'Tippe auf einen Gegenstand.');
+  const feld = el('div', 'info', 'Tippe auf einen Gegenstand. Grüne Pfeile zeigen, was besser ist als das Angelegte.');
   if (!wahl) return feld;
   const { it, wo } = wahl;
   feld.innerHTML = `<strong>${titel(it)}</strong><br>${beschreibung(it)}`;
-  if (wo === 'beutel' && it.slot) {
-    const jetzt = zustand.angelegt[inventar.platzFuer(it)];
-    const text = jetzt ? `Angelegt: ${titel(jetzt)}<br>${beschreibung(jetzt)}` : 'Dieser Platz ist frei.';
-    feld.innerHTML += `<div class="cmp">${text}</div>`;
-  }
+  if (wo === 'beutel') feld.innerHTML += vergleich(it);
   feld.prepend(aktionen(it, wo));
   return feld;
 }

@@ -47,17 +47,21 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
   besonderer Eigenschaft und guter Beute
 - Übersichtskarte über dem Spielbild, die sich beim Laufen aufdeckt und je Ort gemerkt wird
-- Beute am Boden mit Namen auf Knopfdruck
+- Beute in vier Stufen: normal, magisch, selten und einzigartig, mit 20 zufälligen Eigenschaften und 16 einzigartigen
+  Stücken. Jede Stufe klingt anders, wenn sie fällt, Seltenes leuchtet als Lichtsäule
+- Beute am Boden mit Namen auf Knopfdruck. Gold und Tränke fliegen dem Helden zu, Gewöhnliches bleibt liegen, bis man es
+  antippt
 - Reiseliste im Menü, um jeden Ort direkt anzusehen
 - Gegner lassen Gold und Gegenstände fallen
-- Menü für Charakter und Beutel: anlegen, ablegen, vergleichen
+- Menü für Charakter und Beutel: verschieden große Stücke im Raster, grüne Pfeile an allem, was besser ist, und beim
+  Antippen der genaue Vergleich mit dem Angelegten
 - Erfahrung, Stufen, Attributpunkte
 
 ## Offen
 
 Als Nächstes, in dieser Reihenfolge:
 
-1. Beute und Beutel ausbauen, Inventar neu gestalten, Gürtel für Tränke
+1. Gürtel für Tränke
 2. Große offene Marsch mit Wegsteinen
 
 Außerdem:

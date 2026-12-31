@@ -1,15 +1,19 @@
 // Die Truhe in der Siedlung: Gegenstände einlagern und herausnehmen.
-import { zustand } from './zustand.js';
-import { BEUTEL_GROESSE } from './inventar.js';
+import { zustand, sage } from './zustand.js';
+import { BEUTEL, TRUHE, nimmAus, platzFrei, verstaue, ordne } from './fachwerk.js';
 import { melde } from '../kern/ereignisse.js';
 
-export const TRUHE_GROESSE = 80;
-
-function verschiebe(it, von, nach, groesse) {
-  const i = von.indexOf(it);
-  if (i < 0 || nach.length >= groesse) return;
-  nach.push(...von.splice(i, 1));
+function verlege(it, von, nach, kasten) {
+  if (!von.includes(it)) return;
+  if (!platzFrei(nach, kasten, it)) return sage('Kein Platz');
+  nimmAus(von, it);
+  verstaue(nach, kasten, it);
   melde('geaendert');
 }
-export const lagereEin = (it) => verschiebe(it, zustand.beutel, zustand.truhe, TRUHE_GROESSE);
-export const nimmHeraus = (it) => verschiebe(it, zustand.truhe, zustand.beutel, BEUTEL_GROESSE);
+export const lagereEin = (it) => verlege(it, zustand.beutel, zustand.truhe, TRUHE);
+export const nimmHeraus = (it) => verlege(it, zustand.truhe, zustand.beutel, BEUTEL);
+
+export function raeumeTruheAuf() {
+  ordne(zustand.truhe, TRUHE);
+  melde('geaendert');
+}

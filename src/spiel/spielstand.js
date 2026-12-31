@@ -3,6 +3,7 @@ import { zustand } from './zustand.js';
 import { packeErkundung, packeErkundungAus } from './erkundung.js';
 import { istEndgueltig } from './tod.js';
 import { alleFaehigkeiten } from './koennen.js';
+import { BEUTEL, TRUHE, richteEin } from './fachwerk.js';
 import { GRUND, PLAETZE } from '../daten/gegenstaende.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 
@@ -11,10 +12,19 @@ const SCHLUESSEL = 'mystic-order-stand-';
 const ZAHLEN = ['stufe', 'erfahrung', 'punkte', 'gold'];
 
 // Nur das Besondere eines Gegenstands wird gemerkt, der Rest kommt aus GRUND. So wirken neue Werte auch auf alte Funde.
-const packeEin = ({ art, q, n, bonus }) => ({ art, q, n, bonus });
+// ort: Platz im Beutel, einzig: Kennung eines einzigartigen Stücks
+const besonderes = ({ ort, einzig }) => ({ ...(ort && { ort }), ...(einzig && { einzig }) });
+const packeEin = (it) => ({ art: it.art, q: it.q, n: it.n, bonus: it.bonus, ...besonderes(it) });
 const packeAus = (it) =>
   GRUND[it?.art]
-    ? { ...GRUND[it.art], art: it.art, q: it.q || 0, n: it.n || GRUND[it.art].n, bonus: it.bonus || {} }
+    ? {
+        ...GRUND[it.art],
+        art: it.art,
+        q: it.q || 0,
+        n: it.n || GRUND[it.art].n,
+        bonus: it.bonus || {},
+        ...besonderes(it),
+      }
     : null;
 const alle = (liste) => (Array.isArray(liste) ? liste.map(packeAus).filter(Boolean) : []);
 const jePlatz = (sachen, wandle) =>
@@ -63,6 +73,8 @@ export function stelleHer(stand) {
   zustand.angelegt = jePlatz(stand.angelegt, packeAus);
   zustand.beutel = alle(stand.beutel);
   zustand.truhe = alle(stand.truhe);
+  richteEin(zustand.beutel, BEUTEL); // Stände von vor dem Raster haben noch keine Plätze
+  richteEin(zustand.truhe, TRUHE);
   zustand.leichen = (stand.leichen || []).map((l) => ({ angelegt: jePlatz(l.angelegt, packeAus) }));
   zustand.erkundet = packeErkundungAus(stand.erkundet);
   stelleKoennenHer(stand);

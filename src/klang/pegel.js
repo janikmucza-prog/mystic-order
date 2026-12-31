@@ -9,6 +9,7 @@ export const PEGEL = {
     gold: 1.14,
     schatz: 2.29,
     fund: 1.52,
+    beute: 0.15,
     trank: 0.61,
     stufe: 0.55,
     portal: 2.12,

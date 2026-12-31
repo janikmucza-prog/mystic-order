@@ -19,7 +19,8 @@ export function zeichneBeute(g, beute, t) {
   for (const l of beute) {
     const [x, y] = iso(l.x, l.y);
     zeichneStueck(g, l, x, y, t);
-    if (!mitNamen) {
+    // Seltenes zeigt seinen Namen immer
+    if (!mitNamen && !(l.item?.q > 1 && !l.frisch)) {
       kaesten.set(l, [x - 20, y - 22, 40, 34]);
       continue;
     }

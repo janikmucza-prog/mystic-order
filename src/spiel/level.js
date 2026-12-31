@@ -24,7 +24,7 @@ export function betrete(id, ort) {
   // Ein leergeräumtes Level ist bei der Rückkehr wieder bevölkert
   zustand.gegner = alt?.gegner.length ? alt.gegner : stelleAuf(karte, staerkeVon(karte.grad));
   zustand.beute = alt?.beute ?? [];
-  if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
+  if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q, karte.grad));
   zustand.schaetze = alt?.schaetze ?? stelleSchaetze(karte);
   const [x, y] = ort ?? karte.start;
   Object.assign(brichAb(zustand.held), { x, y, fest: 0, langsam: 0 });
