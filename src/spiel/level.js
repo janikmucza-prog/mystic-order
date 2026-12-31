@@ -1,0 +1,29 @@
+// Level betreten und verlassen. Jedes Level merkt sich seine Gegner und seine Beute.
+import { zustand, neuerGegner } from './zustand.js';
+import { karte, ladeKarte } from './karte.js';
+import { lege } from './beute.js';
+import { erzeuge } from './gegenstand.js';
+import { melde } from '../kern/ereignisse.js';
+
+const besucht = new Map(); // Level -> { gegner, beute }
+
+export function betrete(id, ort) {
+  if (karte.id) besucht.set(karte.id, { gegner: zustand.gegner, beute: zustand.beute });
+  ladeKarte(id);
+  const alt = besucht.get(id);
+  // Ein leergeräumtes Level ist bei der Rückkehr wieder bevölkert
+  zustand.gegner = alt?.gegner.length ? alt.gegner : karte.gegner.map(neuerGegner);
+  zustand.beute = alt?.beute ?? [];
+  if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
+  const [x, y] = ort ?? karte.start;
+  Object.assign(zustand.held, { x, y });
+  Object.assign(zustand, { pfad: [], ziel: null, wunsch: null, marke: null, geschosse: [], effekte: [], texte: [] });
+  melde('level');
+}
+
+// Steht der Held auf einem Ausgang, geht es weiter
+export function pruefeAusgang() {
+  const { x, y } = zustand.held;
+  const a = karte.ausgaenge.find((e) => Math.hypot(e.ort[0] - x, e.ort[1] - y) < 0.6);
+  if (a) betrete(a.nach, a.an);
+}

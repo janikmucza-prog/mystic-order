@@ -1,12 +1,12 @@
 // Schaden, Erfahrung und Fähigkeiten.
-import { zustand, sage, neuerGegner } from './zustand.js';
+import { zustand, sage } from './zustand.js';
 import { werte, noetigeErfahrung, FLUCH } from './werte.js';
 import { freieSicht, fluchtpunkt } from './bewegung.js';
 import { benutzen } from './inventar.js';
 import { lasseFallen } from './beute.js';
 import { FAEHIGKEITEN } from '../daten/faehigkeiten.js';
-import { GEGNER } from '../daten/gegner.js';
-import { GEGNER_START } from '../daten/karte.js';
+import { istVerborgen } from './verhalten/verzeichnis.js';
+import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { wuerfle, abstand } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
 
@@ -19,12 +19,17 @@ export function schade(m, menge) {
   zustand.texte.push({ x: m.x, y: m.y, s, t: 1 });
   if (m.hp > 0) return;
   zustand.gegner.splice(zustand.gegner.indexOf(m), 1);
-  lasseFallen(m);
+  if (!m.gerufen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
   zustand.effekte.push({ k: 'staub', x: m.x, y: m.y, t: 0 });
   gibErfahrung(GEGNER[m.art].erfahrung);
-  if (!zustand.gegner.length) setTimeout(() => zustand.gegner.push(...GEGNER_START.map(neuerGegner)), 6000);
   melde('geaendert');
+}
+
+// Schaden am Helden. Er bleibt vorerst immer am Leben.
+export function verletzeHeld(menge) {
+  const w = werte();
+  zustand.leben = Math.max(w.maxLeben * 0.1, zustand.leben - menge * w.durchlass);
 }
 
 function gibErfahrung(menge) {
@@ -41,7 +46,7 @@ function gibErfahrung(menge) {
 
 const sichtbar = (radius) =>
   zustand.gegner
-    .filter((m) => abstand(m, zustand.held) < radius && freieSicht(zustand.held, m))
+    .filter((m) => abstand(m, zustand.held) < radius && !istVerborgen(m, GEGNER[m.art]) && freieSicht(zustand.held, m))
     .sort((a, b) => abstand(a, zustand.held) - abstand(b, zustand.held));
 
 // Das angetippte Ziel, wenn es erreichbar ist, sonst der nächste sichtbare Gegner
@@ -53,7 +58,9 @@ function zielIn(radius) {
 // Steht das angetippte Ziel so, dass der Grundangriff trifft?
 export const kannAngreifen = (f) =>
   !!zustand.ziel &&
-  (f.reichweite ? sichtbar(f.reichweite).includes(zustand.ziel) : abstand(zustand.ziel, zustand.held) < 1.2);
+  (f.reichweite
+    ? sichtbar(f.reichweite).includes(zustand.ziel)
+    : abstand(zustand.ziel, zustand.held) < (GEGNER[zustand.ziel.art].nah || 1) + 0.2);
 
 // Der Anschluss k, mit dem Fähigkeiten in daten/ auf das Spiel wirken
 function anschluss(ziel) {

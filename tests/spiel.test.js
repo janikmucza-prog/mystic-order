@@ -7,9 +7,11 @@ import * as inventar from '../src/spiel/inventar.js';
 import { erzeuge } from '../src/spiel/gegenstand.js';
 import { sammleEin } from '../src/spiel/beute.js';
 import { schade, wirke } from '../src/spiel/kampf.js';
+import { betrete } from '../src/spiel/level.js';
 import { weg } from '../src/spiel/bewegung.js';
 
 starteSpiel();
+betrete('aschegruft');
 
 test('Anlegen tauscht die Waffe und erhöht den Schaden', () => {
   const vorher = werte().dmg[1];

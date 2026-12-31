@@ -1,5 +1,5 @@
 // Zeichnet fliegende Geschosse: Bolzen und Scherben als Form, Zauber als leuchtende Spur.
-import { iso, vieleck } from '../kern/leinwand.js';
+import { iso, linie, vieleck } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
 import { glanz } from './effekte.js';
 
@@ -34,6 +34,20 @@ const FORM = {
   ],
 };
 
+// Kreisendes Wurfnetz mit Bleigewichten am Rand
+function zeichneNetz(g, t) {
+  g.rotate(t * 7);
+  g.scale(1, 0.75);
+  for (let k = 0; k < 8; k++) {
+    const [a, b] = [(k / 8) * 6.283, ((k + 1) / 8) * 6.283];
+    linie(g, 0, 0, Math.cos(a) * 19, Math.sin(a) * 19, '#8d8a70', 1);
+    for (const r of [7, 13, 19])
+      linie(g, Math.cos(a) * r, Math.sin(a) * r, Math.cos(b) * r, Math.sin(b) * r, '#8d8a70', 1);
+    g.fillStyle = '#3c4044';
+    g.fillRect(Math.cos(a) * 19 - 2, Math.sin(a) * 19 - 2, 4, 4);
+  }
+}
+
 export function zeichneGeschoss(g, s, t) {
   const [x, y] = iso(s.x, s.y);
   g.save();
@@ -41,7 +55,8 @@ export function zeichneGeschoss(g, s, t) {
   if (FORM[s.art]) {
     g.rotate(s.winkel);
     vieleck(g, FORM[s.art][1], FORM[s.art][0]);
-  } else if (s.art === 'schwarm' || s.art === 'larve') {
+  } else if (s.art === 'netz') zeichneNetz(g, t);
+  else if (s.art === 'schwarm' || s.art === 'larve') {
     for (let k = 0; k < 16; k++) {
       const a = t * (6 + rnd(k, 1) * 6) + k;
       g.fillStyle = k % 3 ? '#191208' : `rgb(${FARBE[s.art]})`;

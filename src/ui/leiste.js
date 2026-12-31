@@ -4,7 +4,6 @@ import { werte, noetigeErfahrung } from '../spiel/werte.js';
 import { wirke } from '../spiel/kampf.js';
 import { leiste } from '../spiel/held.js';
 import { male } from './symbole.js';
-import { mauerTex } from '../grafik/texturen.js';
 
 const $ = (q) => document.querySelector(q);
 const stand = {};
@@ -33,7 +32,6 @@ export function benutzeFaehigkeit(name) {
 }
 
 export function starteLeiste() {
-  $('#bar').style.background = `linear-gradient(#0003,#000b),url(${mauerTex.toDataURL('image/jpeg', 0.85)})`;
   document.querySelectorAll('.sk:not([data-s="trank"])').forEach((b, i) => {
     const { id, name } = leiste()[i];
     b.dataset.s = b.firstElementChild.dataset.i = id;

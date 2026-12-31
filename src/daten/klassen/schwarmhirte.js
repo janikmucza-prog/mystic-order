@@ -10,6 +10,8 @@ export const schwarmhirte = {
   start: { weapon: 'stab' },
   haut: 0,
   tuch: 5,
+  hoehe: 130, // Bildpunkte in der Welt
+  gang: 'gewand', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Schwarm',

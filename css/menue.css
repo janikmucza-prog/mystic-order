@@ -12,3 +12,4 @@ h3{margin:10px 0 8px;font-variant:small-caps;letter-spacing:.12em;color:#c9b27a}
 .info{background:#0b0907e6;border:1px solid #4d4436;padding:10px;min-height:130px;margin-bottom:8px;line-height:1.45;font-size:15px}.info em{font-style:normal;color:#8fa8ff}.cmp{margin-top:8px;border-top:1px solid #4d4436;padding-top:6px;opacity:.75;font-size:13px}.row{float:right;display:flex;flex-direction:column;gap:6px;margin-left:8px}
 
 .doll:not([style='']) .slot{background-color:#0007}
+#panel{background:linear-gradient(#0003,#000b),url(../bilder/texturen/mauer-halle.webp) 0 0/256px}

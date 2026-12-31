@@ -1,15 +1,19 @@
 // Tippen auf die Spielfläche: Gegner angreifen, Beute holen oder laufen.
 import { zustand } from '../spiel/zustand.js';
 import { weg } from '../spiel/bewegung.js';
-import { istBoden } from '../daten/karte.js';
+import { istBoden } from '../spiel/karte.js';
+import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { ISO_B, ISO_H, iso } from '../kern/leinwand.js';
 import { flaeche, sicht } from '../grafik/sicht.js';
 import { kaesten } from '../grafik/beschriftung.js';
+import { figurVon } from '../grafik/figuren/verzeichnis.js';
 
 const trifftGegner = (px, py) =>
   zustand.gegner.find((m) => {
+    const figur = figurVon(m.art);
+    if (istVerborgen(m, figur)) return false;
     const [x, y] = iso(m.x, m.y);
-    return Math.abs(px - x) < 38 && py > y - 100 && py < y + 14;
+    return Math.abs(px - x) < Math.max(34, figur.hoehe * 0.3) && py > y - figur.hoehe && py < y + 14;
   });
 
 const trifftBeute = (px, py) =>

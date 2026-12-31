@@ -10,6 +10,8 @@ export const glockenschmied = {
   start: { weapon: 'hammer' },
   haut: 2,
   tuch: 3,
+  hoehe: 126, // Bildpunkte in der Welt
+  gang: 'beine', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Hammer',

@@ -22,3 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .orb span{font-variant:small-caps;letter-spacing:.1em}
 .orb i::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#0006,transparent 45%),radial-gradient(ellipse at 72% 70%,#fff2,transparent 40%),radial-gradient(ellipse at 60% 20%,#0005,transparent 35%)}
 #inv{border:5px ridge #756a54;border-radius:2px;background:#15120eee}
+#bar{background:linear-gradient(#0003,#000b),url(../bilder/texturen/mauer-halle.webp) 0 0/256px}
+#titel{position:fixed;left:0;right:0;top:15%;text-align:center;font:bold clamp(26px,5vw,44px) Palatino,Georgia,serif;letter-spacing:.12em;color:#e0cd98;text-shadow:0 2px 10px #000,0 0 30px #000;opacity:0;pointer-events:none}
+#titel.an{animation:titel 3.4s ease-out}
+@keyframes titel{0%{opacity:0}15%,65%{opacity:1}100%{opacity:0}}

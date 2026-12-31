@@ -1,5 +1,6 @@
-// Namen der Beute und aufsteigende Zahlen. Merkt sich die Kästen für das Antippen.
+// Namen der Beute, Ziele der Ausgänge und aufsteigende Zahlen. Merkt sich die Kästen für das Antippen.
 import { iso, oval } from '../kern/leinwand.js';
+import { LEVEL } from '../daten/level/verzeichnis.js';
 
 export const kaesten = new Map(); // Beute -> [x, y, Breite, Höhe] in Weltpunkten
 
@@ -33,5 +34,17 @@ export function zeichneTexte(g, texte) {
     const [x, y] = iso(n.x, n.y);
     g.fillStyle = `rgba(255,225,140,${Math.max(0, n.t)})`;
     g.fillText(n.s, x, y - 70 - (1 - n.t) * 30);
+  }
+}
+
+export function zeichneWegweiser(g, ausgaenge) {
+  g.textAlign = 'center';
+  g.font = 'bold 15px Palatino,Georgia';
+  for (const a of ausgaenge) {
+    const [x, y] = iso(...a.ort);
+    g.fillStyle = '#000a';
+    g.fillText(LEVEL[a.nach].name, x + 1, y - 57);
+    g.fillStyle = '#d9c48a';
+    g.fillText(LEVEL[a.nach].name, x, y - 58);
   }
 }

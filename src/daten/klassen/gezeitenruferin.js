@@ -10,6 +10,8 @@ export const gezeitenruferin = {
   start: { weapon: 'stab' },
   haut: 3,
   tuch: 0,
+  hoehe: 118, // Bildpunkte in der Welt
+  gang: 'gewand', // siehe grafik/figuren/gang.js
   baeume: [
     {
       name: 'Flut',

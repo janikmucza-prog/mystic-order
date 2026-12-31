@@ -1,21 +1,21 @@
-// Gemalte Texturen laden, bevor Welt und Figuren gebaut werden. Fehlt ein Bild, rechnet texturen.js einen Ersatz.
-const NAMEN = ['boden-halle', 'mauer-halle', 'leder', 'tuch', 'rinde', 'bronze', 'eisen'];
+// Lädt gemalte Bilder und gibt sie unter ihrem Pfad heraus, zum Beispiel 'figuren/skelett-vorn'.
 const geladen = new Map();
 
-export const bild = (name) => geladen.get(name);
+export const bild = (pfad) => geladen.get(pfad);
 
-// Über fetch und Blob, damit die Bilder auch in abgeschotteten Rahmen für 3D und toDataURL lesbar bleiben
-async function lade(name) {
-  const antwort = await fetch(`bilder/texturen/${name}.webp`);
-  if (!antwort.ok) throw new Error(`Textur fehlt: ${name}`);
+// Über fetch und Blob, damit die Bilder auch in abgeschotteten Rahmen lesbar bleiben
+async function lade(pfad) {
+  const antwort = await fetch(`bilder/${pfad}.webp`);
+  if (!antwort.ok) throw new Error(`Bild fehlt: ${pfad}`);
   const adresse = URL.createObjectURL(await antwort.blob());
   const b = new Image();
   await new Promise((gut, schlecht) => {
     b.onload = gut;
-    b.onerror = () => schlecht(new Error(`Textur unlesbar: ${name}`));
+    b.onerror = () => schlecht(new Error(`Bild unlesbar: ${pfad}`));
     b.src = adresse;
   });
-  geladen.set(name, b);
+  geladen.set(pfad, b);
 }
 
-export const ladeBilder = () => Promise.all(NAMEN.map((n) => lade(n).catch((e) => console.warn(e.message))));
+export const ladeBilder = (pfade) =>
+  Promise.all([...new Set(pfade)].map((p) => lade(p).catch((e) => console.warn(e.message))));

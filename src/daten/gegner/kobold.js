@@ -1,0 +1,12 @@
+// Aschekobold: flinker Plünderer der Aschegruft.
+export const kobold = {
+  name: 'Aschekobold',
+  verhalten: 'nahkampf',
+  leben: 18,
+  erfahrung: 25,
+  tempo: 1.5,
+  schaden: 4,
+  goldChance: 0.6,
+  hoehe: 92,
+  gang: 'beine',
+};

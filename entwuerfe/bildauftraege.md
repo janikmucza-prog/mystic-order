@@ -28,11 +28,6 @@ Zusatz: `seamless tileable texture, straight top view, even lighting, no shadows
 | --- | --- |
 | `boden-halle.png` | worn irregular slate flagstones, damp joints, fine cracks, traces of salt |
 | `mauer-halle.png` | old rough dark stone blocks, crumbling mortar, thin moss |
-| `leder.png` | dark cracked leather, scuffed, oil stains |
-| `tuch.png` | coarse woven wool, faded, dirt stains, light grey so it can be tinted |
-| `rinde.png` | dry deep-furrowed tree bark |
-| `bronze.png` | tarnished hammered bronze, verdigris in the dents |
-| `eisen.png` | dark forged iron, scratches, light rust |
 
 ## Kulisse
 
@@ -42,11 +37,59 @@ Format 1152×1152.
 | --- | --- |
 | `halle.png` | original dark fantasy interior, empty ancient stone hall seen straight from the front at eye level, symmetrical, massive rough pillars left and right, in the upper centre of the back wall one large round window with pale cold teal light and a plain empty disc, wide empty floor of worn slate flagstones in the foreground, one jagged glowing amber crack running through the floor from the back wall to the viewer, light mist, heavy shadows, muted colours, pre-rendered 3D look of around the year 2000, no people, no statues, no text, no symbols |
 
+## Monster
+
+Format 768×768. Stil wie bei den Figuren.
+
+| Datei | Auftrag |
+| --- | --- |
+| `krustling.png` | small fast vermin monster, the size of a dog, low spiky crab-like body made of jagged white salt crystals grown around a grey skinless rodent, many thin sharp legs, one blind milky eye |
+| `salzbrecher.png` | very broad heavy brute monster, hunched giant salt miner whose back, shoulders and right arm have grown into huge angular blocks of dirty white salt, tiny head sunk between the shoulders, torn leather straps, iron rings in the skin |
+| `netzfischer.png` | tall very thin drowned fisherman monster whose hands have turned into torn hanging fishing nets with lead weights, grey wet skin, salt crust and barnacles, dull green rags, broken neck posture |
+| `siegelbinder.png` | human cultist priest of a salt convent, long stained white robe with lead seals hanging on cords, tall iron frame with a burning ring of candles rising above his head, face hidden behind a flat lead plate, hands raised in ritual |
+| `schlickkriecher.png` | flat lurking monster crawling on the ground, long human torso stretched out like a lizard, covered in dark wet mud and reeds, wide mouth without eyes, long arms with hooked fingers |
+| `skelett.png` | undead skeleton soldier, yellowed cracked bones, remains of rusty chainmail and torn leather, chipped sword in the right hand, round broken wooden shield on the left arm |
+| `kobold.png` | small wiry ash imp, charcoal black cracked skin with faint ember glow in the cracks, short curved horns, long claws, crouched aggressive posture, ragged loincloth |
+| `brocken.png` | massive tomb guardian made of broken gravestones and burnt flesh, huge fists of rubble, hunched, chains around the chest, dull ember light deep between the stones |
+| `mutter-lauge.png` | colossal boss monster, a towering bowed being wrapped in a long heavy mantle of thick white salt crust plates and frozen brine waterfalls that spreads over the ground, dark teal water glowing in the deep cracks, a tall crown of salt spires, face completely hidden behind smooth salt, two huge long arms of dripping brine, rusty ship anchors, chains and broken barrels hanging on her as shackles |
+
+## Ritter
+
+| Datei | Auftrag |
+| --- | --- |
+| `ritter.png` | weary knight in worn dented plate armour, torn dark red cloak, closed helmet, longsword in the right hand, heater shield with scratched paint on the left arm |
+
+## Objekte
+
+Format 512×512.
+
+| Datei | Auftrag |
+| --- | --- |
+| `fass.png` | old wooden barrel with rusty iron hoops, stained planks |
+| `saeule.png` | broken ancient stone pillar on a square base, cracked, rubble at the foot |
+| `salzhaufen.png` | cluster of tall jagged dirty white salt crystals growing from the ground |
+| `reuse.png` | wooden drying rack with torn fishing nets, woven fish traps and hanging dried fish |
+| `wrack.png` | broken bow of a small rotten wooden boat stuck in mud, ribs exposed, salt crust |
+| `siegelstein.png` | upright dark standing stone with a cracked round lead seal and faint amber light in the crack, iron chain around it |
+| `treppe.png` | square stone opening in the ground with worn stone steps leading down into darkness, seen from above at an angle |
+| `fackel.png` | iron tripod brazier with charred wood, not burning, no flame |
+
+## Leveltexturen
+
+| Datei | Auftrag |
+| --- | --- |
+| `boden-stollen.png` | mine floor of trampled grey rock and dirty white salt crust, small salt crystals in cracks |
+| `mauer-stollen.png` | rough hewn mine wall of dark rock with thick bands of dirty white rock salt, chisel marks |
+| `boden-marsch.png` | salt marsh ground, dark wet mud, cracked white salt crust, sparse dull grey green grass tufts |
+| `mauer-marsch.png` | palisade wall of old weathered vertical wooden posts, salt stains, moss |
+
 ## Einbau
 
-- Figurenbilder und Halle sind freigestellt in der Klassenwahl eingebaut (`bilder/klassen/`, `bilder/halle.jpg`).
-  Haut- und Tuchfarbe sind dafür entfallen, sie bräuchten eigene Bildvarianten.
-- Texturen macht `werkzeuge/kachele.py` nahtlos. `src/grafik/bilder.js` lädt sie, `texturen.js` (Boden, Mauer) und
-  `figuren/koerperteile.js` (Leder, Tuch, Rinde, Bronze, Eisen) verwenden sie.
-- Fürs laufende Spiel bleiben 3D-Figuren sinnvoll: Sie brauchen 8 Richtungen und Bewegungen, die ein
-  Bildgenerator nicht zuverlässig gleich aussehen lässt.
+1. `werkzeuge/erzeuge-bilder.js` malt das Vorderbild. Das beste wird auf höchstens 500 Punkte verkleinert unter
+   `entwuerfe/bilder/vorlage/<name>.png` abgelegt.
+2. Mit `--ansichten` entstehen daraus Rücken und Angriff derselben Figur.
+3. `werkzeuge/freistellen.py` schneidet Figuren und Objekte aus und schreibt `bilder/figuren/`, `bilder/objekte/` und
+   `bilder/figuren/masse.json` (Blickrichtung, Größen, Fußpunkt).
+4. `werkzeuge/kachele.py` macht Boden und Mauern nahtlos (`bilder/texturen/`).
+
+Links und rechts sind gespiegelt, das Gehen entsteht in `src/grafik/figuren/gemalt.js` und `gang.js` aus dem stehenden Bild.

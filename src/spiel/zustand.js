@@ -1,6 +1,5 @@
 // Der gesamte veränderliche Spielstand. Es gibt ihn genau einmal.
-import { START, GEGNER_START } from '../daten/karte.js';
-import { GEGNER } from '../daten/gegner.js';
+import { GEGNER } from '../daten/gegner/verzeichnis.js';
 
 export const neuerGegner = ([x, y, art]) => ({
   x,
@@ -13,6 +12,8 @@ export const neuerGegner = ([x, y, art]) => ({
   fest: 0, // Sekunden Stillstand
   fluch: 0, // Sekunden erhöhter Schaden
   gift: null, // { jeSekunde, rest, takt }
+  atk: 0, // Sekunden, die der Angriff noch zu sehen ist
+  takt: 1, // Sekunden bis zur nächsten besonderen Tat (siehe verhalten/)
   wach: false, // wurde getroffen und verfolgt den Helden weiter
 });
 
@@ -20,8 +21,8 @@ export const zustand = {
   klasse: null, // null: der Ritter
   name: 'Held',
   hardcore: false,
-  held: { ...START, atk: 0 },
-  gegner: GEGNER_START.map(neuerGegner),
+  held: { x: 0, y: 0, atk: 0, langsam: 0 },
+  gegner: [],
   beute: [],
   geschosse: [],
   effekte: [],

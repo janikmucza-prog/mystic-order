@@ -7,10 +7,12 @@ import { leiste, waehleHeld } from '../src/spiel/held.js';
 import { wirke, schade, kannAngreifen } from '../src/spiel/kampf.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
 import { lasseWirken } from '../src/spiel/wirkung.js';
-import { freieSicht, bewegeGegner } from '../src/spiel/bewegung.js';
+import { freieSicht } from '../src/spiel/bewegung.js';
+import { bewegeGegner } from '../src/spiel/gegner.js';
+import { betrete } from '../src/spiel/level.js';
 import { alsAnhang, ausAnhang } from '../src/spiel/klassenwahl.js';
 import { klassen } from '../src/daten/klassen/verzeichnis.js';
-import { istBoden } from '../src/daten/karte.js';
+import { istBoden } from '../src/spiel/karte.js';
 
 let uhr = 1e6;
 const gegnerBei = (x, y, hp = 500) => Object.assign(neuerGegner([x, y, 'skelett']), { hp, max: hp });
@@ -18,6 +20,7 @@ const spiele = (klasse) => {
   Object.assign(zustand, { beutel: [], beute: [], angelegt: {}, effekte: [], geschosse: [], staerke: 0, schutz: 0 });
   Object.assign(zustand, { ziel: null, pfad: [], stufe: 1, erfahrung: 0, held: { x: 6, y: 6, atk: 0 } });
   starteSpiel({ klasse, name: 'Vael' });
+  betrete('aschegruft');
 };
 const flieg = () => {
   for (let k = 0; k < 60; k++) bewegeGeschosse(0.05);

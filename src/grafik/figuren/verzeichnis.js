@@ -1,14 +1,12 @@
-// Anmeldung aller Figuren. Neue Figur: Bauplan schreiben und hier eintragen.
+// Welches Bild, welche Größe und welcher Gang zu einer Figur gehören. Die Angaben stehen in daten/klassen/ und daten/gegner/.
 import { zustand } from '../../spiel/zustand.js';
-import { baue } from './geruest.js';
-import { held } from './held.js';
-import { skelett } from './skelett.js';
-import { brocken, kobold } from './daemonen.js';
-import { baueKlasse } from './klassen/verzeichnis.js';
+import { klasseVon } from '../../spiel/held.js';
+import { GEGNER } from '../../daten/gegner/verzeichnis.js';
 
-const plaene = { held, skelett, brocken, kobold };
-const fertig = {};
+const RITTER = { bild: 'ritter', name: 'Ritter', hoehe: 120, gang: 'beine' };
 
-// Der Held trägt die Gestalt der gewählten Klasse
-export const modell = (art) =>
-  (fertig[art] ||= art === 'held' && zustand.klasse ? baueKlasse(zustand.klasse) : baue(plaene[art]));
+export function figurVon(art) {
+  if (art !== 'held') return { bild: art, ...GEGNER[art] };
+  const k = klasseVon(zustand.klasse);
+  return k ? { ...k, bild: k.id } : RITTER;
+}

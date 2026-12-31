@@ -6,16 +6,19 @@ import { leiste, klassenname } from './spiel/held.js';
 import { kannAngreifen } from './spiel/kampf.js';
 import { bewegeGeschosse } from './spiel/geschosse.js';
 import { lasseWirken } from './spiel/wirkung.js';
-import { bewegeHeld, bewegeGegner, erhole } from './spiel/bewegung.js';
+import { bewegeHeld, erhole } from './spiel/bewegung.js';
+import { bewegeGegner } from './spiel/gegner.js';
+import { pruefeAusgang } from './spiel/level.js';
+import { karte } from './spiel/karte.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
 import { zeichne } from './grafik/szene.js';
 import { starteEingabe } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
+import { zeigeTitel } from './ui/titel.js';
 import { starteMenue, zeigeMenue, schliesse } from './ui/menue.js';
 
 starteSpiel(ausAnhang(location.hash));
-if (zustand.klasse) document.querySelector('#top small').textContent = `${zustand.name}, ${klassenname()}`;
 const angriff = leiste()[0];
 starteLeiste();
 starteMenue();
@@ -25,9 +28,21 @@ bei('geaendert', () => {
   zeigeMenue();
 });
 bei('portal', schliesse);
+bei('level', () => {
+  zeigeOrt();
+  zeigeTitel(karte.name);
+});
+zeigeOrt();
+zeigeTitel(karte.name);
+
+function zeigeOrt() {
+  const wer = zustand.klasse ? `${zustand.name}, ${klassenname()}` : klassenname();
+  document.querySelector('#top small').textContent = `${wer} · ${karte.name}`;
+}
 
 function rechne(dt) {
   bewegeHeld(dt);
+  pruefeAusgang();
   const { held } = zustand;
   if (kannAngreifen(angriff)) {
     zustand.pfad = [];

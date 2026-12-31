@@ -208,11 +208,7 @@ function verdrahte() {
 
 async function starteHalle() {
   try {
-    const [{ baueHalle }, { mauerTex }] = await Promise.all([
-      import('../grafik/klassenhalle.js'),
-      import('../grafik/texturen.js'),
-    ]);
-    document.body.style.setProperty('--stein', `url(${mauerTex.toDataURL('image/jpeg', 0.7)})`);
+    const { baueHalle } = await import('../grafik/klassenhalle.js');
     const h = await baueHalle(
       $('bild'),
       klassen.map((k) => k.id),

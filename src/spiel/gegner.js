@@ -1,0 +1,49 @@
+// Gegner bewegen und angreifen lassen. Was eine Art tut, steht in spiel/verhalten/.
+import { zustand, neuerGegner } from './zustand.js';
+import { istBoden } from './karte.js';
+import { freieSicht } from './bewegung.js';
+import { verletzeHeld } from './kampf.js';
+import { VERHALTEN } from './verhalten/verzeichnis.js';
+import { GEGNER } from '../daten/gegner/verzeichnis.js';
+import { abstand } from '../kern/mathe.js';
+
+// Der Anschluss k, mit dem ein Verhalten auf das Spiel wirkt
+function anschluss(m, art, dt) {
+  const { held } = zustand;
+  const l = abstand(m, held);
+  const tempo = art.tempo * (m.cold > 0 ? 0.3 : 1) * dt;
+  return {
+    dt,
+    abstand: l,
+    nah: art.nah || 1,
+    sieht: () => freieSicht(m, held),
+    // richtung 1: auf den Helden zu, -1: von ihm weg
+    gehe(richtung) {
+      const s = (richtung * tempo) / (l || 1);
+      if (istBoden(m.x + (held.x - m.x) * s, m.y)) m.x += (held.x - m.x) * s;
+      if (istBoden(m.x, m.y + (held.y - m.y) * s)) m.y += (held.y - m.y) * s;
+    },
+    verletze: verletzeHeld,
+    wirf: (form, menge, danach) =>
+      zustand.geschosse.push({ x: m.x, y: m.y, ziel: held, art: form, menge, danach, winkel: 0 }),
+    verbuendete: (r) => zustand.gegner.filter((o) => o !== m && abstand(o, m) < r),
+    rufe(name) {
+      const [x, y] = [m.x + Math.random() - 0.5, m.y + Math.random() - 0.5];
+      if (istBoden(x, y)) zustand.gegner.push(Object.assign(neuerGegner([x, y, name]), { wach: true, gerufen: true }));
+    },
+    effekt: (k) => zustand.effekte.push({ k, x: m.x, y: m.y, t: 0 }),
+    held,
+  };
+}
+
+export function bewegeGegner(dt) {
+  for (const m of [...zustand.gegner]) {
+    m.hit -= dt;
+    m.cold -= dt;
+    m.atk -= dt;
+    if (m.fest > 0) continue;
+    const art = GEGNER[m.art];
+    const k = anschluss(m, art, dt);
+    if (k.abstand < (m.wach ? 9 : art.sinne || 4.5)) VERHALTEN[art.verhalten](m, art, k);
+  }
+}

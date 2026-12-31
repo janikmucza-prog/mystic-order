@@ -1,70 +1,77 @@
-// Erzeugt Figuren und Texturen aus entwuerfe/bildauftraege.md mit FLUX.2 klein über Cloudflare Workers AI.
-// Aufruf: CF_KONTO=<Konto-ID> node werkzeuge/erzeuge-bilder.js [Dateiname ...] [--varianten 4] [--probe]
+// Erzeugt Bilder aus entwuerfe/bildauftraege.md mit FLUX.2 klein über Cloudflare Workers AI, vier zugleich.
+// Aufruf: CF_KONTO=<Konto-ID> node werkzeuge/erzeuge-bilder.js [name.png ...] [--varianten 2] [--ansichten] [--probe]
+// --ansichten malt hinten und schlag nach entwuerfe/bilder/vorlage/<name>.png (höchstens 500 Punkte groß).
 // Den Schlüssel fügt in der Cloud-Umgebung der Netzwerk-Proxy ein. Am eigenen Rechner: CF_TOKEN setzen, nie einchecken.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { join } from 'node:path';
+import { leseAuftraege, ANSICHTEN, ANSICHTSTIL } from './auftraege.js';
 
 const MODELL = '@cf/black-forest-labs/flux-2-klein-4b';
 const ZIEL = 'entwuerfe/bilder';
 const { CF_KONTO, CF_TOKEN } = process.env;
 const args = process.argv.slice(2);
-const probe = args.includes('--probe');
 const v = args.indexOf('--varianten');
 const varianten = v >= 0 ? Number(args[v + 1]) : 1;
-const nur = args.filter((a, i) => a.endsWith('.png') && (v < 0 || i !== v + 1));
-
-// Liest beide Tabellen: Figuren im Hochformat mit Grundstil, Texturen quadratisch mit Kachelzusatz
-export function leseAuftraege(text) {
-  const [figuren, texturen, kulisse] = text.split(/## Kachelbare Texturen|## Kulisse/);
-  const stil = figuren.match(/^> (.+)$/m)[1];
-  const zusatz = texturen.match(/Zusatz: `(.+?)`/)[1];
-  const zeilen = (t) => [...t.matchAll(/^\| `(.+?\.png)` \| (.+?) \|$/gm)].map(([, datei, was]) => [datei, was]);
-  return [
-    ...zeilen(figuren).map(([datei, was]) => ({ datei, prompt: `${was}, ${stil}`, breite: 768, hoehe: 1152 })),
-    ...zeilen(texturen).map(([datei, was]) => ({ datei, prompt: `${was}, ${zusatz}`, breite: 1024, hoehe: 1024 })),
-    ...zeilen(kulisse).map(([datei, was]) => ({ datei, prompt: was, breite: 1152, hoehe: 1152 })),
-  ];
-}
+const nur = args.filter((a) => a.endsWith('.png'));
 
 // curl statt fetch, weil es den Proxy der Cloud-Umgebung von selbst nutzt
-function hole(auftrag, seed) {
-  const felder = { prompt: auftrag.prompt, width: auftrag.breite, height: auftrag.hoehe, seed };
-  const kopf = CF_TOKEN ? ['-H', `Authorization: Bearer ${CF_TOKEN}`] : [];
-  const roh = execFileSync(
+async function hole({ prompt, breite, hoehe, vorlage }, seed) {
+  const felder = { prompt, width: breite, height: hoehe, seed };
+  const { stdout } = await promisify(execFile)(
     'curl',
     [
       '-sS',
       '--max-time',
       '120',
-      ...kopf,
+      ...(CF_TOKEN ? ['-H', `Authorization: Bearer ${CF_TOKEN}`] : []),
       ...Object.entries(felder).flatMap(([k, w]) => ['--form-string', `${k}=${w}`]),
+      ...(vorlage ? ['-F', `input_image_0=@${vorlage}`] : []),
       `https://api.cloudflare.com/client/v4/accounts/${CF_KONTO}/ai/run/${MODELL}`,
     ],
     { maxBuffer: 64e6 },
   );
-  if (roh[0] !== 0x7b) return roh; // kein JSON: Bild kam direkt
-  const antwort = JSON.parse(roh);
-  const bild = antwort.result?.image ?? antwort.image;
-  if (!bild) throw new Error(JSON.stringify(antwort.errors ?? antwort).slice(0, 400));
+  const antwort = JSON.parse(stdout);
+  const bild = antwort.result?.image;
+  if (!bild) throw new Error(JSON.stringify(antwort.errors ?? antwort).slice(0, 300));
   return Buffer.from(bild, 'base64');
 }
 
-const endung = (b) => (b[0] === 0xff ? 'jpg' : b[0] === 0x52 ? 'webp' : 'png');
-
-function start() {
+function plane() {
   const alle = leseAuftraege(readFileSync('entwuerfe/bildauftraege.md', 'utf8'));
   const auswahl = alle.filter((a) => !nur.length || nur.includes(a.datei));
-  if (probe) return auswahl.forEach((a) => console.log(`${a.datei} ${a.breite}x${a.hoehe}\n  ${a.prompt}`));
-  if (!CF_KONTO) throw new Error('CF_KONTO fehlt (Konto-ID aus der Cloudflare-Adresse)');
-  mkdirSync(ZIEL, { recursive: true });
-  for (const a of auswahl)
-    for (let n = 1; n <= varianten; n++) {
-      const bild = hole(a, 1000 + n);
-      const name = `${a.datei.replace('.png', '')}-${n}.${endung(bild)}`;
-      writeFileSync(join(ZIEL, name), bild);
-      console.log(`${name} ${Math.round(bild.length / 1024)} KB`);
-    }
+  const einzeln = args.includes('--ansichten')
+    ? auswahl.flatMap((a) =>
+        Object.entries(ANSICHTEN).map(([name, was]) => ({
+          datei: a.datei.replace('.png', `-${name}.png`),
+          prompt: `${was}. ${a.prompt.split(', original dark fantasy character')[0]}. ${ANSICHTSTIL}`,
+          breite: a.breite,
+          hoehe: a.hoehe,
+          vorlage: join(ZIEL, 'vorlage', a.datei),
+        })),
+      )
+    : auswahl;
+  return einzeln.flatMap((a) => Array.from({ length: varianten }, (_, n) => ({ ...a, n: n + 1 })));
 }
 
-if (process.argv[1]?.endsWith('erzeuge-bilder.js')) start();
+async function start() {
+  const liste = plane();
+  if (args.includes('--probe')) return liste.forEach((a) => console.log(`${a.datei}\n  ${a.prompt}`));
+  if (!CF_KONTO) throw new Error('CF_KONTO fehlt (Konto-ID aus der Cloudflare-Adresse)');
+  mkdirSync(ZIEL, { recursive: true });
+  const arbeite = async () => {
+    for (let a = liste.shift(); a; a = liste.shift()) {
+      const name = `${a.datei.replace('.png', '')}-${a.n}.jpg`;
+      try {
+        writeFileSync(join(ZIEL, name), await hole(a, 1000 + a.n));
+        console.log(name);
+      } catch (e) {
+        console.log(`${name} fehlgeschlagen: ${e.message.replaceAll(CF_TOKEN || '-', '[Schlüssel]').slice(0, 300)}`);
+      }
+    }
+  };
+  await Promise.all([1, 2, 3, 4].map(arbeite));
+}
+
+start();

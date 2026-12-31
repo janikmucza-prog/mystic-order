@@ -2,9 +2,9 @@
 import { zustand, sage } from './zustand.js';
 import { zufallsGegenstand } from './gegenstand.js';
 import { BEUTEL_GROESSE } from './inventar.js';
-import { GEGNER } from '../daten/gegner.js';
+import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { FARBE_GOLD, FARBE_SELTENHEIT } from '../daten/gegenstaende.js';
-import { istBoden } from '../daten/karte.js';
+import { istBoden } from './karte.js';
 import { wuerfle, abstand } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
 

@@ -1,0 +1,14 @@
+// Siegelbinder: Priester des Salzkonvents: heilt Verbündete und ruft Krustlinge.
+export const siegelbinder = {
+  name: 'Siegelbinder',
+  verhalten: 'rufer',
+  leben: 38,
+  erfahrung: 55,
+  tempo: 0.9,
+  schaden: 5,
+  goldChance: 1,
+  bonusBeute: true,
+  hoehe: 150,
+  gang: 'gewand',
+  ruft: 'krustling',
+};

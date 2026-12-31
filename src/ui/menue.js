@@ -5,7 +5,6 @@ import { leiste, klassenname } from '../spiel/held.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { el, knopf, fach, beschreibung, titel } from './bausteine.js';
-import { mauerTex } from '../grafik/texturen.js';
 
 const tafel = document.getElementById('panel');
 let wahl = null; // { it, wo: 'beutel' oder Platzname }
@@ -128,6 +127,5 @@ export function zeigeMenue() {
 }
 
 export function starteMenue() {
-  tafel.style.background = `linear-gradient(#0003,#000b),url(${mauerTex.toDataURL('image/jpeg', 0.85)})`;
   document.getElementById('inv').onclick = () => (istOffen() ? schliesse() : oeffne());
 }

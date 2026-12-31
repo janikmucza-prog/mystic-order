@@ -1,6 +1,6 @@
 // Dunkelheit mit Lichtkreisen um Held, Fackeln und Zauber.
 import { iso } from '../kern/leinwand.js';
-import { FACKELN } from '../daten/karte.js';
+import { karte } from '../spiel/karte.js';
 import { rund } from './effekte.js';
 
 const dunkel = document.createElement('canvas');
@@ -10,19 +10,21 @@ const loch = rund([
   [0.45, '#000c'],
   [1, '#0000'],
 ]);
-const warm = rund([
-  [0, '#ff7a1855'],
-  [1, '#0000'],
-]);
+const scheine = {};
+const schein = (farbe) =>
+  (scheine[farbe] ||= rund([
+    [0, `rgba(${farbe},.33)`],
+    [1, `rgba(${farbe},0)`],
+  ]));
 
-export function zeichneLicht(g, sicht, t, held, effekte) {
+export function zeichneLicht(g, sicht, t, held, effekte, thema) {
   const { W, H, Z, cx, cy } = sicht;
   const LW = Math.ceil(W / 4);
   const LH = Math.ceil(H / 4);
   if (dunkel.width !== LW || dunkel.height !== LH) Object.assign(dunkel, { width: LW, height: LH });
   d.globalCompositeOperation = 'source-over';
   d.clearRect(0, 0, LW, LH);
-  d.fillStyle = 'rgba(3,2,4,.95)';
+  d.fillStyle = thema.dunkel;
   d.fillRect(0, 0, LW, LH);
   d.globalCompositeOperation = 'destination-out';
   const kreis = (wx, wy, r) => {
@@ -33,7 +35,7 @@ export function zeichneLicht(g, sicht, t, held, effekte) {
     d.drawImage(loch, sx - R, sy - R, 2 * R, 2 * R);
   };
   kreis(held.x, held.y, 310);
-  FACKELN.forEach(([i, j]) => kreis(i + 0.5, j + 0.5, 170 + Math.sin(t * 9 + i * j) * 9));
+  karte.fackeln.forEach(([i, j]) => kreis(i + 0.5, j + 0.5, 170 + Math.sin(t * 9 + i * j) * 9));
   effekte.forEach((f) => kreis(f.x, f.y, 360 * (1 - f.t)));
   g.drawImage(dunkel, 0, 0, LW * 4, LH * 4);
 
@@ -41,9 +43,9 @@ export function zeichneLicht(g, sicht, t, held, effekte) {
   g.translate(cx, cy);
   g.scale(Z, Z);
   g.globalCompositeOperation = 'lighter';
-  FACKELN.forEach(([i, j]) => {
+  karte.fackeln.forEach(([i, j]) => {
     const [x, y] = iso(i + 0.5, j + 0.5);
-    if (sicht.sieht(x, y)) g.drawImage(warm, x - 80, y - 114, 160, 160);
+    if (sicht.sieht(x, y)) g.drawImage(schein(thema.glut), x - 80, y - 114, 160, 160);
   });
   g.restore();
 }

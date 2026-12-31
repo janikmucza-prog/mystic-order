@@ -1,6 +1,7 @@
 // Feuer, Frost, Staub und Fackelflammen.
-import { backe, linie, vieleck } from '../kern/leinwand.js';
+import { backe } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
+import { zeichneObjekt } from './objekte.js';
 
 export const rund = (stopps) =>
   backe(128, 128, (g) => {
@@ -37,6 +38,8 @@ const ART = {
   spiegel: funkeln('190,210,235', 280, 60, 13),
   schwere: funkeln('130,100,235', 170, 80, 22),
   omen: funkeln('160,80,210', 340, 90, 16),
+  siegel: funkeln('235,195,110', 150, 60, 14),
+  sole: funkeln('110,220,195', 200, 120, 20),
   feuer: {
     bild: rund([
       [0, 'rgba(255,240,190,.95)'],
@@ -58,6 +61,16 @@ const ART = {
     anzahl: 70,
     groesse: 18,
     modus: 'lighter',
+  },
+  schlamm: {
+    bild: rund([
+      [0, 'rgba(52,56,40,.95)'],
+      [1, 'rgba(30,32,24,0)'],
+    ]),
+    weite: 60,
+    anzahl: 26,
+    groesse: 13,
+    modus: 'source-over',
   },
   staub: {
     bild: rund([
@@ -86,19 +99,7 @@ export function zeichneEffekt(g, f, x, y) {
 }
 
 export function zeichneFackel(g, x, y, t, i, j) {
-  linie(g, x, y, x, y - 34, '#15100c', 5);
-  linie(g, x - 8, y, x, y - 10, '#15100c', 3);
-  linie(g, x + 8, y, x, y - 10, '#15100c', 3);
-  vieleck(
-    g,
-    [
-      [x - 10, y - 42],
-      [x + 10, y - 42],
-      [x + 5, y - 32],
-      [x - 5, y - 32],
-    ],
-    '#241a12',
-  );
+  zeichneObjekt(g, 'fackel', x, y);
   g.globalCompositeOperation = 'lighter';
   for (let k = 0; k < 9; k++) {
     const p = (t * 1.5 + k / 9 + i * 0.37) % 1;

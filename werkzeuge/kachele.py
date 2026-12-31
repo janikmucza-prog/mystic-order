@@ -8,11 +8,10 @@ from PIL import Image, ImageFilter
 TEXTUREN = {
     'boden-halle': ('boden-halle-1.jpg', 0, 512, 74, 0.35, (1.08, 1.0, 0.9)),
     'mauer-halle': ('mauer-halle-1.jpg', 0, 512, 78, 0.8, (1.04, 1.0, 0.94)),
-    'leder': ('leder-1.jpg', 16, 384, 165, 0.3, (1, 1, 1)),
-    'tuch': ('tuch-1.jpg', 0, 384, 185, 0.8, (1, 1, 1)),
-    'rinde': ('rinde-1.jpg', 0, 384, 170, 0.6, (1, 1, 1)),
-    'bronze': ('bronze-1.jpg', 40, 384, 165, 0.7, (1, 1, 1)),
-    'eisen': ('eisen-1.jpg', 60, 384, 165, 0.3, (1, 1, 1)),
+    'boden-stollen': ('boden-stollen-1.jpg', 0, 512, 82, 0.35, (1.0, 1.0, 1.0)),
+    'mauer-stollen': ('mauer-stollen-1.jpg', 0, 512, 84, 0.6, (1.0, 1.02, 1.05)),
+    'boden-marsch': ('boden-marsch-1.jpg', 0, 512, 80, 0.8, (1.0, 1.02, 0.98)),
+    'mauer-marsch': ('mauer-marsch-1.jpg', 0, 512, 86, 0.7, (1.02, 1.0, 0.96)),
 }
 
 
