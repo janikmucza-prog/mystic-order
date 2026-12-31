@@ -48,6 +48,6 @@ export function baue(plan) {
   plan.waffe(griff, { stoff });
   plan.extras({ stoff, chest, body, arms, legs, kopf });
   root.scale.setScalar(m.groesse);
-  root.userData = { legs, arms, chest, body, base: m.huefte };
+  root.userData = { legs, arms, chest, body, kopf, base: m.huefte };
   return root;
 }

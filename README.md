@@ -13,6 +13,8 @@ Dann `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht
 nicht, weil das Spiel aus Modulen besteht. Es braucht eine Internetverbindung,
 weil three.js (r128) von cdnjs geladen wird.
 
+Der Entwurf der Klassenwahl liegt daneben: `http://localhost:8000/klassenwahl.html`.
+
 ## Entwickeln
 
 `npm test` prüft die Spielregeln und den Aufbau (Schichten, Dateilänge).
