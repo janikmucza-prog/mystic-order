@@ -2,6 +2,7 @@
 import { zustand } from './zustand.js';
 import { packeErkundung, packeErkundungAus } from './erkundung.js';
 import { istEndgueltig } from './tod.js';
+import { alleFaehigkeiten } from './koennen.js';
 import { GRUND, PLAETZE } from '../daten/gegenstaende.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 
@@ -35,7 +36,24 @@ export function packe() {
     leichen: zustand.leichen.map((l) => ({ angelegt: jePlatz(l.angelegt, packeEin) })),
     entdeckt: [...zustand.entdeckt],
     erkundet: packeErkundung(),
+    rang: { ...zustand.rang },
+    koennenpunkte: zustand.koennenpunkte,
+    belegung: [...zustand.belegung],
+    aura: zustand.aura,
+    bezwungen: [...zustand.bezwungen],
   };
+}
+
+// Fähigkeiten aus dem Stand. Stände von vor den Bäumen bekommen ihre Punkte nachträglich, einen je Stufe
+function stelleKoennenHer({ stufe, rang, koennenpunkte, belegung, aura, bezwungen }) {
+  zustand.bezwungen = new Set(bezwungen || []);
+  if (!rang) return (zustand.koennenpunkte = Math.max(0, (stufe || 1) - 1));
+  const eigene = new Set(alleFaehigkeiten().map((f) => f.id));
+  for (const id in rang) if (eigene.has(id) && rang[id] > 0) zustand.rang[id] = rang[id];
+  zustand.koennenpunkte = koennenpunkte || 0;
+  const gueltig = (id) => (eigene.has(id) && zustand.rang[id] ? id : null);
+  if (gueltig(belegung?.[0])) zustand.belegung = zustand.belegung.map((_, i) => gueltig(belegung[i]));
+  zustand.aura = gueltig(aura);
 }
 
 export function stelleHer(stand) {
@@ -47,6 +65,7 @@ export function stelleHer(stand) {
   zustand.truhe = alle(stand.truhe);
   zustand.leichen = (stand.leichen || []).map((l) => ({ angelegt: jePlatz(l.angelegt, packeAus) }));
   zustand.erkundet = packeErkundungAus(stand.erkundet);
+  stelleKoennenHer(stand);
   zustand.entdeckt = new Set((stand.entdeckt || []).filter((id) => LEVEL[id]));
 }
 

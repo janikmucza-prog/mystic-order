@@ -3,6 +3,7 @@ import { zustand, neuerGegner } from './zustand.js';
 import { istBoden } from './karte.js';
 import { freieSicht } from './wegsuche.js';
 import { verletzeHeld } from './kampf.js';
+import { verletzeDiener } from './diener.js';
 import { VERHALTEN } from './verhalten/verzeichnis.js';
 import { artVon, nachTreffer } from './elite.js';
 import { weckeRudel } from './aufstellung.js';
@@ -16,8 +17,9 @@ const RUDELWEITE = 11; // Felder, aus denen ein gewecktes Rudel herbeiläuft
 const RUFT = 0.45; // Anteil der Schläge, bei denen ein Gegner laut wird
 
 // Der Anschluss k, mit dem ein Verhalten auf das Spiel wirkt
-function anschluss(m, art, dt) {
-  const { held } = zustand;
+// held: wen er angreift, den Helden oder einen seiner Diener
+function anschluss(m, art, dt, held) {
+  const schwach = m.schwach > 0 ? m.schwachkraft : 1;
   const l = abstand(m, held);
   const tempo = art.tempo * (m.cold > 0 ? 0.3 : 1) * dt;
   return {
@@ -36,9 +38,21 @@ function anschluss(m, art, dt) {
       if (istBoden(m.x + (held.x - m.x) * s, m.y)) m.x += (held.x - m.x) * s;
       if (istBoden(m.x, m.y + (held.y - m.y) * s)) m.y += (held.y - m.y) * s;
     },
-    verletze: (menge) => nachTreffer(m, held, verletzeHeld(menge)),
+    verletze(menge) {
+      if (held.diener) verletzeDiener(held, menge * schwach);
+      else nachTreffer(m, held, verletzeHeld(menge * schwach, m, true));
+    },
     wirf: (form, menge, danach) =>
-      zustand.geschosse.push({ x: m.x, y: m.y, ziel: held, art: form, menge, danach, winkel: 0 }),
+      zustand.geschosse.push({
+        x: m.x,
+        y: m.y,
+        ziel: held,
+        art: form,
+        menge: menge * schwach,
+        danach,
+        von: m,
+        winkel: 0,
+      }),
     verbuendete: (r) => zustand.gegner.filter((o) => o !== m && abstand(o, m) < r),
     rufe(name) {
       const [x, y] = [m.x + Math.random() - 0.5, m.y + Math.random() - 0.5];
@@ -54,11 +68,18 @@ function anschluss(m, art, dt) {
   };
 }
 
+// Er greift an, wer ihm am nächsten steht
+function opferVon(m) {
+  let opfer = zustand.held;
+  for (const d of zustand.diener) if (abstand(m, d) < abstand(m, opfer)) opfer = d;
+  return opfer;
+}
+
 export function bewegeGegner(dt) {
   for (const m of [...zustand.gegner]) {
     m.hit -= dt;
     m.cold -= dt;
-    m.ruhe -= dt;
+    m.ruhe -= m.cold > 0 ? dt / 2 : dt;
     if (m.fest > 0) brichAb(m);
     if (taumle(m, dt) || m.fest > 0) continue;
     if (rechneSchlag(m, dt)) {
@@ -66,7 +87,7 @@ export function bewegeGegner(dt) {
       continue;
     }
     const art = artVon(m);
-    const k = anschluss(m, art, dt);
+    const k = anschluss(m, art, dt, opferVon(m));
     const weit = m.rudel && m.wach ? RUDELWEITE : m.wach ? 9 : 0;
     if (k.abstand >= Math.max(weit, art.sinne || 4.5)) continue;
     weckeRudel(m, zustand.gegner);

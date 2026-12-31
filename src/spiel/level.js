@@ -7,6 +7,7 @@ import { staerkeVon } from './werte.js';
 import { beginneUmwelt } from './umwelt.js';
 import { erzeuge } from './gegenstand.js';
 import { portalAusgaenge } from './portal.js';
+import { versammle } from './diener.js';
 import { raeumeLager } from './handel.js';
 import { brichAb } from './schlag.js';
 import { melde } from '../kern/ereignisse.js';
@@ -25,6 +26,7 @@ export function betrete(id, ort) {
   if (!alt) for (const [x, y, art, q] of karte.beute) lege(x, y, erzeuge(art, q));
   const [x, y] = ort ?? karte.start;
   Object.assign(brichAb(zustand.held), { x, y, fest: 0, langsam: 0 });
+  versammle();
   beginneUmwelt();
   Object.assign(zustand, {
     pfad: [],
@@ -36,6 +38,8 @@ export function betrete(id, ort) {
     gefallene: [],
     vorgemerkt: null,
     effekte: [],
+    zonen: [],
+    spaeter: [],
     texte: [],
   });
   melde('level');

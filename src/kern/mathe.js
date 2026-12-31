@@ -10,3 +10,6 @@ export const rnd = (x, y) => {
 export const wuerfle = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
 export const abstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+// Abnehmender Ertrag: die ersten Ränge bringen am meisten, bis wird nie ganz erreicht.
+export const abnehmend = (rang, von, bis) => von + ((bis - von) * 1.1 * (rang - 1)) / (rang + 5);

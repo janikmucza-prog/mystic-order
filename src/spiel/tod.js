@@ -26,6 +26,10 @@ export function stirb() {
     tot: { ort: karte.name, verloren, heim, t: 0 },
     angelegt: {},
     traenke: {},
+    segen: {},
+    diener: [],
+    zonen: [],
+    spaeter: [],
     leben: 0,
     pfad: [],
     ziel: null,
@@ -39,7 +43,6 @@ export function stirb() {
 export function erwache() {
   if (!zustand.tot || zustand.hardcore) return;
   zustand.tot = null;
-  Object.assign(zustand, { staerke: 0, schutz: 0 });
   betrete(SIEDLUNG);
   heileGanz();
   melde('geaendert');

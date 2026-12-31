@@ -20,6 +20,7 @@ export const neuerGegner = ([x, y, art, elite = null], kraft = 1) => ({
   cold: 0, // Sekunden gebremst
   fest: 0, // Sekunden Stillstand
   fluch: 0, // Sekunden erhöhter Schaden
+  schwach: 0, // Sekunden, in denen er weniger Schaden macht
   gift: null, // { jeSekunde, rest, takt }
   atk: 0, // Sekunden, die der Angriff noch zu sehen ist
   takt: 1, // Sekunden bis zur nächsten besonderen Tat (siehe verhalten/)
@@ -51,8 +52,15 @@ export const zustand = {
   gold: 0,
   attribute: { str: 20, dex: 20, vit: 20, ene: 15 },
   grund: { leben: 100, mana: 65, vit: 20, ene: 15 }, // Leben und Mana bei diesen Startattributen
-  staerke: 0, // Sekunden mit mehr Schaden
-  schutz: 0, // Sekunden mit weniger Schaden
+  rang: {}, // Fähigkeit -> Punkte darin, siehe spiel/koennen.js
+  koennenpunkte: 0, // noch zu verteilen
+  belegung: [], // Fähigkeiten auf der Leiste, leere Plätze null
+  aura: null, // die eine laufende Aura
+  segen: {}, // Fähigkeit -> { rest, bonus, farbe }, zeitweilige Boni
+  bezwungen: new Set(), // Elite- und Endgegner, die ihren Punkt schon gebracht haben
+  zonen: [], // siehe spiel/zonen.js
+  spaeter: [], // { rest, tu }
+  diener: [], // siehe spiel/diener.js
   traenke: {}, // noch wirkende Tränke, siehe spiel/trank.js
   angelegt: {},
   beutel: [],

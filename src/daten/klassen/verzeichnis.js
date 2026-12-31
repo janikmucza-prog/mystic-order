@@ -7,7 +7,8 @@ import { spiegeltaenzer } from './spiegeltaenzer.js';
 import { sternenleser } from './sternenleser.js';
 
 export const WERTNAMEN = ['Stärke', 'Geschick', 'Vitalität', 'Energie', 'Leben', 'Mana'];
-export const BAUMSTUFEN = [1, 6, 12, 18, 24, 30];
+// Ab welcher Stufe sich die sechs Reihen eines Fähigkeitenbaums öffnen
+export const BAUMSTUFEN = [1, 3, 6, 9, 12, 15];
 export const HAUT = [
   ['sehr hell', '#a98068'],
   ['hell', '#8f6248'],

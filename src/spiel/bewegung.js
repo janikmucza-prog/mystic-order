@@ -28,7 +28,7 @@ export function bewegeHeld(dt) {
   held.hit -= dt;
   held.standfest -= dt;
   if (held.fest > 0 || held.schlaegt) return;
-  let strecke = TEMPO * (held.langsam > 0 ? 0.5 : 1) * dt;
+  let strecke = TEMPO * (1 + werte().boni.tempo / 100) * (held.langsam > 0 ? 0.5 : 1) * dt;
   // Was an einem Wegpunkt übrig bleibt, geht gleich in die nächste Richtung weiter, sonst ruckelt es an jeder Ecke
   while (pfad.length && strecke > 0) {
     const [px, py] = pfad[0];
@@ -58,7 +58,7 @@ export function verfolge(dt) {
 
 export function erhole(dt) {
   const w = werte();
-  zustand.mana = Math.min(w.maxMana, zustand.mana + 4 * dt);
-  zustand.leben = Math.min(w.maxLeben, zustand.leben + dt);
+  zustand.mana = Math.min(w.maxMana, zustand.mana + (4 + w.boni.manaquell) * dt);
+  zustand.leben = Math.min(w.maxLeben, zustand.leben + (1 + w.boni.heilt) * dt);
   lasseTraenkeWirken(dt);
 }

@@ -1,7 +1,7 @@
-// Wer gespielt wird: Klasse, Name, Startwerte und die Fähigkeiten auf der Leiste.
+// Wer gespielt wird: Klasse, Name und Startwerte.
 import { zustand } from './zustand.js';
 import { klassen } from '../daten/klassen/verzeichnis.js';
-import { RITTER_LEISTE } from '../daten/faehigkeiten.js';
+import { startraenge, grundbelegung } from './koennen.js';
 
 export const klasseVon = (id) => klassen.find((k) => k.id === id);
 
@@ -16,15 +16,10 @@ export function waehleHeld(figur) {
     hardcore: !!figur.hardcore,
     attribute: { str, dex, vit, ene },
     grund: { leben, mana, vit, ene },
+    rang: startraenge(k),
+    belegung: grundbelegung(k),
   });
 }
 
 export const klassenname = () => klasseVon(zustand.klasse)?.name ?? 'Ritter';
 export const startwaffen = () => klasseVon(zustand.klasse)?.start ?? { weapon: 'schwert', shield: 'schild' };
-
-// Die drei Fähigkeiten auf der Leiste, zuerst der Grundangriff
-export function leiste() {
-  const k = klasseVon(zustand.klasse);
-  if (!k) return RITTER_LEISTE;
-  return k.leiste.map((f, i) => ({ ...f, name: k.baeume[i].faehigkeiten[0] }));
-}

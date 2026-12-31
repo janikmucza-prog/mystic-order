@@ -1,8 +1,11 @@
 // Einzige Stelle, an der Charakterwerte gerechnet werden. Anzeige und Kampf lesen nur hier.
 import { zustand } from './zustand.js';
+import { boni } from './boni.js';
 
 export function berechne(z) {
-  const w = { ...z.attribute, def: 0, life: 0 };
+  const b = boni();
+  const w = { ...z.attribute, def: b.def, life: 0, boni: b };
+  const mehr = (prozent) => 1 + prozent / 100;
   for (const it of Object.values(z.angelegt)) {
     if (!it) continue;
     if (it.def) w.def += it.def;
@@ -10,16 +13,18 @@ export function berechne(z) {
   }
   const waffe = z.angelegt.weapon;
   const [von, bis] = waffe?.dmg || [1, 3];
-  const glut = z.staerke > 0 ? 1.5 : 1;
-  const faktor = (1 + w[waffe?.skala || 'str'] / 100) * glut;
+  const faktor = mehr(w[waffe?.skala || 'str']) * mehr(b.schaden + b.waffe);
   w.dmg = [Math.round(von * faktor), Math.round(bis * faktor)];
-  w.zauber = [Math.round((6 + w.ene * 0.35) * glut), Math.round((11 + w.ene * 0.55) * glut)];
+  w.waffe = w.dmg;
+  const kraft = mehr(b.schaden + b.zauber);
+  w.zauber = [Math.round((6 + w.ene * 0.35) * kraft), Math.round((11 + w.ene * 0.55) * kraft)];
   w.def += Math.floor(w.dex / 4);
-  w.maxLeben = z.grund.leben + (w.vit - z.grund.vit) * 3 + w.life + (z.stufe - 1) * 8;
-  w.maxMana = z.grund.mana + (w.ene - z.grund.ene) * 3 + (z.stufe - 1) * 3;
+  w.def = Math.round(w.def);
+  w.maxLeben = Math.round((z.grund.leben + (w.vit - z.grund.vit) * 3 + w.life + (z.stufe - 1) * 8) * mehr(b.leben));
+  w.maxMana = Math.round((z.grund.mana + (w.ene - z.grund.ene) * 3 + (z.stufe - 1) * 3) * mehr(b.mana));
   w.block = z.angelegt.shield ? Math.min(60, 15 + Math.floor(w.dex / 3)) : 0;
   // Anteil des Gegnerschadens, der durchkommt
-  w.durchlass = (1 - w.block / 100) * (60 / (60 + w.def)) * (z.schutz > 0 ? 0.5 : 1);
+  w.durchlass = (1 - w.block / 100) * (60 / (60 + w.def)) * (1 - b.schutz / 100);
   return w;
 }
 

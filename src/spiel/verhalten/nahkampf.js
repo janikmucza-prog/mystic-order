@@ -5,7 +5,7 @@ const NACHSETZEN = 0.4; // so viele Felder reicht der Schlag weiter als der Schr
 
 export function nahkampf(m, art, k) {
   if (k.abstand > k.nah) return k.gehe(1);
-  if (m.cold > 0 || m.ruhe > 0) return;
+  if (m.ruhe > 0) return;
   m.ruhe = TAKT * (0.9 + Math.random() * 0.2);
   // art.schaden ist der Schaden je Sekunde, ein Schlag trägt den Anteil seines Takts
   k.holeAus(DAUER, () => {

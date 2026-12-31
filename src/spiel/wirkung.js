@@ -1,15 +1,20 @@
-// Was über Zeit läuft: Gift, Stillstand und Fluch auf Gegnern, Stärkung und Schutz auf dem Helden.
+// Was über Zeit läuft: Gift, Stillstand und Fluch auf Gegnern, Segen, Aura und Zonen des Helden.
 import { zustand } from './zustand.js';
 import { schade } from './kampf.js';
+import { lasseSegenVergehen } from './boni.js';
+import { pulsiere } from './faehigkeit.js';
+import { rechneZonen } from './zonen.js';
 
 const GIFT_TAKT = 0.5;
 
 export function lasseWirken(dt) {
-  zustand.staerke = Math.max(0, zustand.staerke - dt);
-  zustand.schutz = Math.max(0, zustand.schutz - dt);
+  lasseSegenVergehen(dt);
+  pulsiere(dt);
+  rechneZonen(dt);
   for (const m of [...zustand.gegner]) {
     m.fest -= dt;
     m.fluch -= dt;
+    m.schwach -= dt;
     if (!m.gift) continue;
     m.gift.rest -= dt;
     m.gift.takt -= dt;
