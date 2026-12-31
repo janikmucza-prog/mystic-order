@@ -13,6 +13,7 @@ import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
+import { zeichneSpritzer } from './spritzer.js';
 import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
 import { zeichneBeute, zeichneTexte, zeichneWegweiser, zeichneNamen } from './beschriftung.js';
@@ -21,6 +22,8 @@ import { zeichneLeichnam, zeichneGlimmen } from './leichnam.js';
 import { masse } from './masse.js';
 import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
+
+const ZEICHNER = { schwung: zeichneSchwung, spritzer: zeichneSpritzer }; // Effekte mit eigenem Bild, sonst effekte.js
 
 function zeichneMarke() {
   const m = zustand.marke;
@@ -111,7 +114,7 @@ export function zeichne(t) {
   zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {
     zeichneUmwelt('luft', g, t);
-    for (const f of effekte) (f.k === 'schwung' ? zeichneSchwung : zeichneEffekt)(g, f, ...iso(f.x, f.y));
+    for (const f of effekte) (ZEICHNER[f.k] || zeichneEffekt)(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());
     zeichneNamen(g, benannte());

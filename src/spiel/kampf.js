@@ -25,7 +25,9 @@ export function schade(m, menge, schleichend = false) {
   m.wach = true;
   m.hit = 0.25;
   zustand.texte.push({ x: m.x, y: m.y, s, t: 1 });
-  if (m.hp > 0) return schleichend || erschuettere(m, s, zustand.held);
+  if (!schleichend) erschuettere(m, s, zustand.held);
+  if (m.hp > 0) return;
+  melde('gefallen', m);
   zustand.gegner.splice(zustand.gegner.indexOf(m), 1);
   if (!m.gerufen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
@@ -54,6 +56,7 @@ function gibErfahrung(menge) {
     zustand.punkte += 5;
     heileGanz();
     sage('Stufe ' + zustand.stufe + '!', 2.5);
+    melde('stufe');
   }
 }
 
@@ -89,13 +92,18 @@ function anschluss(ziel) {
     naechste: (anzahl, r) => sichtbar(r).slice(0, anzahl),
     umZiel: (r) => zustand.gegner.filter((m) => abstand(m, ziel) < r),
     schaden: schade,
-    schiesse: (m, art, menge, danach) =>
-      zustand.geschosse.push({ x: held.x, y: held.y, ziel: m, art, menge, danach, winkel: 0 }),
+    schiesse(m, art, menge, danach) {
+      zustand.geschosse.push({ x: held.x, y: held.y, ziel: m, art, menge, danach, winkel: 0 });
+      melde('schuss', art);
+    },
     vergifte: (m, jeSekunde, rest) => (m.gift = { jeSekunde, rest, takt: 0.5 }),
     kuehle: (m, s) => (m.cold = Math.max(m.cold, s)),
     halte: (m, s) => (m.fest = Math.max(m.fest, s)),
     verfluche: (m, s) => (m.fluch = s),
-    effekt: (k, ort = held) => zustand.effekte.push({ k, x: ort.x, y: ort.y, t: 0 }),
+    effekt(k, ort = held) {
+      zustand.effekte.push({ k, x: ort.x, y: ort.y, t: 0 });
+      melde('zauber', k);
+    },
     staerke: (s) => (zustand.staerke = s),
     schuetze: (s) => (zustand.schutz = s),
     weiche(weite) {
@@ -143,8 +151,10 @@ export function wirke(name, jetzt = Date.now()) {
     return 0;
   }
   zustand.mana -= f.mana;
-  if (f.schlag) holeAus(zustand.held, schlagdauer(f.abklingzeit), () => triff(f, ziel));
-  else f.wirke(anschluss(ziel));
+  if (f.schlag) {
+    const bis = holeAus(zustand.held, schlagdauer(f.abklingzeit), () => triff(f, ziel));
+    melde('schlag', { nah: !f.reichweite, bis });
+  } else f.wirke(anschluss(ziel));
   abklingen[name] = jetzt + f.abklingzeit;
   return f.abklingzeit;
 }

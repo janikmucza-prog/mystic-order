@@ -8,6 +8,8 @@ export const rippenspinne = {
   schaden: 5,
   goldChance: 0.4,
   sinne: 6,
+  stoff: 'knochen',
+  stimme: 'klappern',
   hoehe: 88,
   gang: 'laufen',
 };

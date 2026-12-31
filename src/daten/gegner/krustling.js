@@ -7,6 +7,8 @@ export const krustling = {
   tempo: 1.9,
   schaden: 2.2,
   goldChance: 0.2,
+  stoff: 'fleisch',
+  stimme: 'quieken',
   hoehe: 62,
   gang: 'laufen',
 };

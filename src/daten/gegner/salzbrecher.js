@@ -8,6 +8,8 @@ export const salzbrecher = {
   schaden: 9,
   goldChance: 1,
   bonusBeute: true,
+  stoff: 'fleisch',
+  stimme: 'knurren',
   hoehe: 128,
   gang: 'laufen',
   nah: 1.15,

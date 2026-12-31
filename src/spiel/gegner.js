@@ -8,6 +8,9 @@ import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { abstand } from '../kern/mathe.js';
 import { holeAus, rechneSchlag, brichAb } from './schlag.js';
 import { taumle } from './treffer.js';
+import { melde } from '../kern/ereignisse.js';
+
+const RUFT = 0.45; // Anteil der Schläge, bei denen ein Gegner laut wird
 
 // Der Anschluss k, mit dem ein Verhalten auf das Spiel wirkt
 function anschluss(m, art, dt) {
@@ -18,7 +21,10 @@ function anschluss(m, art, dt) {
     dt,
     abstand: l,
     entfernung: () => abstand(m, held), // jetzt gerade, für den Augenblick eines Treffers
-    holeAus: (dauer, tu) => holeAus(m, dauer, tu),
+    holeAus(dauer, tu) {
+      holeAus(m, dauer, tu);
+      if (Math.random() < RUFT) melde('gegnerschlag', m);
+    },
     nah: art.nah || 1,
     sieht: () => freieSicht(m, held),
     // richtung 1: auf den Helden zu, -1: von ihm weg

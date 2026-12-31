@@ -8,6 +8,8 @@ export const siegelbinder = {
   schaden: 5,
   goldChance: 1,
   bonusBeute: true,
+  stoff: 'fleisch',
+  stimme: 'aechzen',
   hoehe: 150,
   gang: 'laufen',
   ruft: 'krustling',

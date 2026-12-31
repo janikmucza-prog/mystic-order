@@ -8,6 +8,8 @@ export const laternengeist = {
   schaden: 16,
   goldChance: 0.4,
   sinne: 6,
+  stoff: 'geist',
+  stimme: 'hauchen',
   hoehe: 142,
   gang: 'schweben',
 };

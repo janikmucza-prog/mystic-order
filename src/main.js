@@ -28,6 +28,8 @@ import { zeigeTitel } from './ui/titel.js';
 import { starteMenue } from './ui/menue.js';
 import { zeige, schliesse } from './ui/tafel.js';
 import { besuche } from './ui/besuch.js';
+import { starteKlang, hoereSchritte } from './klang/anschluss.js';
+import { ladeTon } from './ui/ton.js';
 import { zeigeTod } from './ui/tod.js';
 
 const figur = ausAnhang(location.hash);
@@ -46,6 +48,8 @@ const zurKlassenwahl = () => {
   else location.href = 'klassenwahl.html';
 };
 const angriff = leiste()[0];
+ladeTon(speicher);
+starteKlang();
 starteLeiste();
 starteMenue(() => gesichert);
 starteEingabe();
@@ -91,6 +95,7 @@ function greifeAn(dt) {
 
 function rechne(dt) {
   bewegeHeld(dt);
+  hoereSchritte();
   pruefeAusgang();
   pruefeBesuch();
   pruefeLeichen();

@@ -9,6 +9,8 @@ export const herz = {
   goldChance: 1,
   bonusBeute: true,
   sinne: 10,
+  stoff: 'fleisch',
+  stimme: 'grollen',
   hoehe: 236,
   gang: 'pochen',
   nah: 2.1,

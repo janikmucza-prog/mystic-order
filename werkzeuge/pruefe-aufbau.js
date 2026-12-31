@@ -9,7 +9,8 @@ const ERLAUBT = {
   daten: ['daten', 'kern'],
   spiel: ['spiel', 'daten', 'kern'],
   grafik: ['grafik', 'spiel', 'daten', 'kern'],
-  ui: ['ui', 'grafik', 'spiel', 'daten', 'kern'],
+  klang: ['klang', 'spiel', 'daten', 'kern'],
+  ui: ['ui', 'klang', 'grafik', 'spiel', 'daten', 'kern'],
 };
 
 const dateien = (ordner) =>

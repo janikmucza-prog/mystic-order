@@ -7,6 +7,8 @@ export const skelett = {
   tempo: 0.9,
   schaden: 4,
   goldChance: 0.6,
+  stoff: 'knochen',
+  stimme: 'klappern',
   hoehe: 116,
   gang: 'laufen',
 };

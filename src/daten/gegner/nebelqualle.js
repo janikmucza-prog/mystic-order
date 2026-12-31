@@ -8,6 +8,8 @@ export const nebelqualle = {
   schaden: 8,
   goldChance: 0.4,
   sinne: 6.5,
+  stoff: 'geist',
+  stimme: 'gurgeln',
   hoehe: 112,
   gang: 'schweben',
   wurf: 'lauge',

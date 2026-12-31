@@ -8,6 +8,8 @@ export const brocken = {
   schaden: 9,
   goldChance: 1,
   bonusBeute: true,
+  stoff: 'stein',
+  stimme: 'grollen',
   hoehe: 124,
   gang: 'laufen',
   nah: 1.15,

@@ -22,6 +22,7 @@ const nachschwung = (o) => (o.schlaegt ? Math.max(0, Math.min(1, o.atk / (o.schl
 // Von hinten gibt es kein Angriffsbild, dort trägt die Neigung den ganzen Schlag.
 function neige(o, schlaegt, holtAus, weg) {
   if (o.taumelt > 0) return -0.16;
+  if (o.zuckt > 0) return -0.09;
   if (holtAus) return weg ? -0.14 : -0.1;
   return schlaegt ? 0.2 * nachschwung(o) : 0;
 }

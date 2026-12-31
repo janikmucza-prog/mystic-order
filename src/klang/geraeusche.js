@@ -1,0 +1,98 @@
+// Geräusche des Helden, seiner Zauber und der Beute. Jedes Geräusch: (k, angabe). Neues Geräusch: hier eintragen, in klang/anschluss.js auslösen.
+import { rausche, toene } from './synth.js';
+
+const luft = (k, von, nach, dauer, laut) => rausche(k, { von, nach, q: 1.6, dauer, laut, anstieg: dauer * 0.55 });
+
+function glocke(k, hoehe, laut, dauer) {
+  [1, 2.01, 2.76, 4.1].forEach((f, n) =>
+    toene(k, { von: hoehe * f, dauer: dauer / (n * 0.6 + 1), laut: laut / (n + 1), anstieg: 0.006 }),
+  );
+}
+
+const flirren = (k, von, nach, dauer = 0.6) => {
+  rausche(k, { von, nach, q: 3, dauer, laut: 0.4, anstieg: 0.05 });
+  toene(k, { von: von / 3, nach: nach / 3, dauer, laut: 0.1, anstieg: 0.06, beben: [9, 0.04] });
+};
+
+export const GERAEUSCHE = {
+  schwung: (k) => luft(k, 480, 1900, 0.2, 0.42),
+  getroffen(k, wucht) {
+    toene(k, { welle: 'triangle', von: 240, nach: 80, dauer: 0.16, laut: 0.4 + wucht * 0.4 });
+    rausche(k, { von: 800, nach: 300, q: 1.5, dauer: 0.1, laut: 0.35 });
+  },
+  tod(k) {
+    toene(k, { welle: 'triangle', von: 190, nach: 48, dauer: 1.6, laut: 0.7, anstieg: 0.02 });
+    glocke(k, 184, 0.3, 3);
+  },
+  // Helles Klimpern: mehrere Münzen kurz nacheinander
+  gold(k) {
+    for (let n = 0; n < 4; n++) {
+      const von = 2300 + Math.random() * 1500;
+      toene(k, { welle: 'triangle', von, dauer: 0.13, laut: 0.12, spaeter: n * 0.042, anstieg: 0.001 });
+      toene(k, { von: von * 1.52, dauer: 0.08, laut: 0.05, spaeter: n * 0.042, anstieg: 0.001 });
+    }
+  },
+  fund(k) {
+    rausche(k, { von: 1100, nach: 500, q: 2, dauer: 0.08, laut: 0.35 });
+    toene(k, { welle: 'triangle', von: 1250, dauer: 0.16, laut: 0.07, spaeter: 0.03 });
+  },
+  trank(k) {
+    for (let n = 0; n < 4; n++)
+      toene(k, { von: 210 + n * 25, nach: 460 + n * 40, dauer: 0.08, laut: 0.3, spaeter: n * 0.1, anstieg: 0.015 });
+  },
+  stufe(k) {
+    [1, 1.5, 2].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.16 }, 262 * f, 0.13, 1.8));
+  },
+  portal: (k) => flirren(k, 300, 1500, 1.3),
+  schritt(k, holz) {
+    if (holz) toene(k, { von: 250 + Math.random() * 50, nach: 120, dauer: 0.07, laut: 0.16 });
+    rausche(k, { filter: 'lowpass', von: holz ? 900 : 520, nach: 180, dauer: 0.08, laut: holz ? 0.1 : 0.17 });
+  },
+  // Geschosse des Helden
+  bolzen(k) {
+    toene(k, { welle: 'triangle', von: 210, nach: 95, dauer: 0.12, laut: 0.35, anstieg: 0.002 });
+    luft(k, 2600, 900, 0.16, 0.3);
+  },
+  wasser: (k) => luft(k, 700, 2100, 0.24, 0.4),
+  dampf: (k) => luft(k, 3800, 1700, 0.42, 0.34),
+  scherbe(k) {
+    for (let n = 0; n < 3; n++)
+      toene(k, { von: 2600 + Math.random() * 1900, dauer: 0.1, laut: 0.07, spaeter: n * 0.02, anstieg: 0.001 });
+    luft(k, 1800, 3400, 0.14, 0.22);
+  },
+  funke(k) {
+    toene(k, {
+      welle: 'sawtooth',
+      von: 1500,
+      nach: 240,
+      dauer: 0.13,
+      laut: 0.12,
+      beben: [70, 0.35],
+      formant: { von: 2400, nach: 900, q: 1 },
+    });
+    rausche(k, { von: 4200, q: 2, dauer: 0.07, laut: 0.24, anstieg: 0.001 });
+  },
+  schwarm: (k) =>
+    toene(k, {
+      welle: 'sawtooth',
+      von: 205,
+      nach: 255,
+      dauer: 0.34,
+      laut: 0.24,
+      anstieg: 0.05,
+      beben: [31, 0.14],
+      formant: { von: 1300, nach: 900, q: 1.4 },
+    }),
+  larve: (k) => rausche(k, { von: 500, nach: 1300, q: 6, dauer: 0.16, laut: 0.4 }),
+  // Zauber, benannt nach ihrem Bild in grafik/effekte.js
+  klang: (k) => glocke(k, 220, 0.34, 2.4),
+  feuer: (k) => rausche(k, { filter: 'lowpass', von: 300, nach: 1500, dauer: 0.7, laut: 0.6, anstieg: 0.08 }),
+  glut: (k) => rausche(k, { filter: 'lowpass', von: 260, nach: 1100, dauer: 0.55, laut: 0.5, anstieg: 0.06 }),
+  frost: (k) => flirren(k, 5200, 1900, 0.6),
+  welle: (k) => rausche(k, { von: 380, nach: 1500, q: 0.8, dauer: 0.6, laut: 0.45, anstieg: 0.16 }),
+  ranke: (k) => rausche(k, { von: 700, nach: 260, q: 4, dauer: 0.4, laut: 0.45, anstieg: 0.03 }),
+  panzer: (k) => glocke(k, 330, 0.14, 0.7),
+  spiegel: (k) => glocke(k, 990, 0.1, 1.1),
+  schwere: (k) => toene(k, { welle: 'triangle', von: 240, nach: 52, dauer: 0.7, laut: 0.7, anstieg: 0.02 }),
+  omen: (k) => flirren(k, 900, 260, 1),
+};

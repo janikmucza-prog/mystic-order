@@ -3,6 +3,8 @@ import { oval } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
 import { bild } from './bilder.js';
 import { glanz } from './effekte.js';
+import { GEGNER } from '../daten/gegner/verzeichnis.js';
+import { STOFFE } from '../daten/stoffe.js';
 import { figurVon } from './figuren/verzeichnis.js';
 
 export const LIEGT = 14; // Sekunden, die besiegte Gegner zu sehen sind
@@ -20,7 +22,7 @@ export function zeichneLeichnam(g, x, y, art, seit) {
   const seite = art === 'held' || rnd(x, y) > 0.5 ? 1 : -1;
   const gross = figur.hoehe / 120;
   g.globalAlpha = Math.min(1, (LIEGT - seit) / 3);
-  oval(g, x, y, 46 * p * gross, 21 * p * gross, 'rgba(34,4,3,.75)');
+  oval(g, x, y, 46 * p * gross, 21 * p * gross, STOFFE[GEGNER[art]?.stoff || 'fleisch'].lache);
   g.save();
   g.translate(x, y);
   // Bildachsen von aufrecht zu flach auf dem Boden: der Kopf zeigt am Ende nach hinten

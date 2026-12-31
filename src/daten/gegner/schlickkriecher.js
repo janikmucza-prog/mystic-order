@@ -7,6 +7,8 @@ export const schlickkriecher = {
   tempo: 1.8,
   schaden: 6,
   goldChance: 0.5,
+  stoff: 'schlick',
+  stimme: 'gurgeln',
   hoehe: 58,
   gang: 'laufen',
 };

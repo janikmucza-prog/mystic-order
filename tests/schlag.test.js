@@ -64,6 +64,7 @@ test('Harte Treffer stoßen zurück und brechen den Schlag ab, leichte und Gift 
   schade(m, 20);
   schade(m, 200, true);
   assert.ok(!(m.taumelt > 0));
+  bewegeGegner(0.15); // zuckt noch
   bewegeGegner(0.05);
   assert.ok(m.hieb, 'holt aus');
   schade(m, 200);

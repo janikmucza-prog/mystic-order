@@ -9,6 +9,7 @@ export const neuerGegner = ([x, y, art], kraft = 1) => ({
   hp: Math.round(GEGNER[art].leben * kraft),
   max: Math.round(GEGNER[art].leben * kraft),
   hit: 0,
+  zuckt: 0, // Sekunden, die er nach einem Treffer stillsteht
   taumelt: 0, // Sekunden, die ein harter Treffer noch nachwirkt, siehe treffer.js
   standfest: 0, // Sekunden, in denen er nicht noch einmal taumelt
   ruhe: 0, // Sekunden bis zum nächsten Nahkampfschlag

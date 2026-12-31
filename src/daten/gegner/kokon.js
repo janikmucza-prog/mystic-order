@@ -9,6 +9,8 @@ export const kokon = {
   goldChance: 1,
   bonusBeute: true,
   sinne: 6,
+  stoff: 'schlick',
+  stimme: 'gurgeln',
   hoehe: 96,
   gang: 'pochen',
   ruft: 'krustling',

@@ -5,6 +5,7 @@ import { leiste, klassenname } from '../spiel/held.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { reise } from './reise.js';
+import { tonknopf } from './ton.js';
 import { el, knopf, fach, raster, beschreibung, titel } from './bausteine.js';
 import { oeffne, schliesse, zeige, istOffen, kopfzeile } from './tafel.js';
 
@@ -101,7 +102,9 @@ function ansicht() {
   const spalten = el('div', 'cols');
   spalten.append(charakter(), beutel());
   const hinweis = el('p', 'hinweis', speichert() ? SICHER : UNSICHER);
-  return [kopfzeile(`${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`), spalten, hinweis, reise(schliesse)];
+  const kopf = kopfzeile(`${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`);
+  kopf.lastChild.before(tonknopf(zeige));
+  return [kopf, spalten, hinweis, reise(schliesse)];
 }
 
 const SICHER = 'Dein Fortschritt wird von selbst in diesem Browser gespeichert.';

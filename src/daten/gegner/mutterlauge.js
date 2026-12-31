@@ -8,6 +8,8 @@ export const mutterlauge = {
   schaden: 8,
   goldChance: 1,
   bonusBeute: true,
+  stoff: 'salz',
+  stimme: 'grollen',
   hoehe: 235,
   gang: 'laufen',
   nah: 1.7,

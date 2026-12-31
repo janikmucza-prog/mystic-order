@@ -37,7 +37,8 @@ export function benutzen(it) {
   const w = werte();
   if (it.use === 'heal') zustand.leben = Math.min(w.maxLeben, zustand.leben + 60);
   if (it.use === 'mana') zustand.mana = Math.min(w.maxMana, zustand.mana + 50);
-  if (it.use === 'portal') {
+  if (it.use !== 'portal') melde('getrunken');
+  else {
     melde('portal');
     if (karte.sicher) return sage('Du bist schon in Sicherheit');
     oeffnePortal();

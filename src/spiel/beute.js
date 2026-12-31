@@ -30,6 +30,7 @@ function nimm(l) {
     zustand.beutel.push(l.item);
   }
   sage('+ ' + l.n);
+  melde('aufgehoben', l);
   zustand.beute.splice(zustand.beute.indexOf(l), 1);
   if (zustand.wunsch === l) zustand.wunsch = null;
   melde('geaendert');

@@ -22,6 +22,7 @@ src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang, Schrittbilder
+src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), anschluss (wann)
 src/ui/              Leiste, Menü, Eingabe, Symbole
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
@@ -37,7 +38,8 @@ werkzeuge/gehen/     Schrittbilder aus gemalten Figuren: Gelenke, Lauf, Zerlegen
 | daten   | daten, kern                   |
 | spiel   | spiel, daten, kern            |
 | grafik  | grafik, spiel, daten, kern    |
-| ui      | ui, grafik, spiel, daten, kern |
+| klang   | klang, spiel, daten, kern     |
+| ui      | ui, klang, grafik, spiel, daten, kern |
 
 Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 (`melde` und `bei`). Sie ruft die Oberfläche nie direkt auf.
@@ -54,6 +56,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gefahr         | eigene Datei in `spiel/umwelt/` und in `grafik/umwelt/`, je dort in `verzeichnis.js`; im Level unter `umwelt` nennen |
 | Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Wetter in `grafik/teilchen.js` |
 | Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
+| Stoff (Blut, Knochen, Salz) | `daten/stoffe.js` und Trefferklang in `klang/stoffe.js`; beim Gegner unter `stoff` nennen |
+| Stimme         | `klang/stimmen.js`, beim Gegner unter `stimme` nennen |
+| Geräusch       | `klang/geraeusche.js`; Auslöser in `klang/anschluss.js`. Geschosse und Zauber klingen von selbst, wenn der Name gleich ist |
 | Gangart        | `grafik/figuren/gang.js` |
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |

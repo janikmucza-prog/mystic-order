@@ -7,6 +7,8 @@ export const netzfischer = {
   tempo: 1,
   schaden: 7,
   goldChance: 0.6,
+  stoff: 'fleisch',
+  stimme: 'aechzen',
   hoehe: 124,
   gang: 'laufen',
   wurf: 'netz',
