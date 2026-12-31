@@ -7,18 +7,19 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #kopf b{letter-spacing:.16em;font-size:17px;color:var(--bernstein)}#kopf small{display:block;font-size:14px;opacity:.85}
 #kopf nav{display:flex;gap:8px;pointer-events:auto}
 #kopf button,.tat{min-height:44px;min-width:44px;padding:6px 16px;background:linear-gradient(#2f4046,#172327);border:2px solid var(--kupfer);border-radius:4px;box-shadow:inset 0 0 0 1px #0b1518,0 2px 6px #000a}
-.saeule{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:30px;height:min(46vh,330px);border:3px solid var(--kupfer);border-radius:15px;background:#0b1518d0;overflow:hidden;box-shadow:0 0 0 2px var(--tinte),0 0 16px #000,inset 0 0 10px #000}
-#lebenSaeule{left:max(12px,env(safe-area-inset-left))}#manaSaeule{right:max(12px,env(safe-area-inset-right))}
-.saeule i{position:absolute;left:0;right:0;bottom:0;box-shadow:0 -2px 6px #e3dcc855}
-#lebenSaeule i{background:linear-gradient(90deg,#4a0a12,#a0222f 45%,#3c070e)}
-#manaSaeule i{background:linear-gradient(90deg,#123b3a,#3f8f86 45%,#0e2c30)}
-.saeule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 18%,#e3dcc833 26%,transparent 36%),linear-gradient(112deg,transparent 29%,#e3dcc866 29.4%,transparent 29.9%),linear-gradient(64deg,transparent 57%,#e3dcc855 57.4%,transparent 58%),linear-gradient(128deg,transparent 71%,#0b1518aa 71.5%,transparent 72%)}
-.saeule span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;z-index:1;text-shadow:0 1px 3px #000}
+.kugel{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));width:clamp(104px,13vw,140px);aspect-ratio:1;border-radius:50%;border:8px ridge #756a54;background:#100c0c;overflow:hidden;box-shadow:0 0 0 3px #0c0a08,0 0 0 7px #4a4236,0 0 22px #000,inset 0 0 14px #000}
+#lebenKugel{left:max(18px,env(safe-area-inset-left))}#manaKugel{right:max(18px,env(safe-area-inset-right))}
+.kugel i{position:absolute;left:0;right:0;bottom:0;box-shadow:0 -2px 8px #fff3}
+#lebenKugel i{background:radial-gradient(#e0362c,#5a0808)}
+#manaKugel i{background:radial-gradient(#3a6fe0,#0a1650)}
+.kugel i::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#0006,transparent 45%),radial-gradient(ellipse at 72% 70%,#fff2,transparent 40%),radial-gradient(ellipse at 60% 20%,#0005,transparent 35%)}
+.kugel::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff6 0 5%,#fff1 18%,transparent 34%),radial-gradient(circle,transparent 45%,#000b 75%)}
+.kugel span{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;z-index:1;text-shadow:0 1px 3px #000}
 #risse{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 90px 20px #6d0f1c;background:linear-gradient(24deg,transparent 6%,#d1364a99 6.15%,transparent 6.4%),linear-gradient(158deg,transparent 8%,#d1364a99 8.15%,transparent 8.4%),linear-gradient(64deg,transparent 93%,#d1364a88 93.15%,transparent 93.4%),linear-gradient(118deg,transparent 91%,#d1364a88 91.15%,transparent 91.4%)}
 #risse.an{opacity:.9}
 #erfahrung{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(360px,34vw);height:7px;background:#0b1518;border:1px solid var(--kupfer)}
 #erfahrung i{display:block;height:100%;width:0;background:var(--bernstein)}
-#knoepfe{position:fixed;right:max(54px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:0;height:0}
+#knoepfe{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + clamp(104px,13vw,140px) + 22px);width:0;height:0}
 .siegel{position:absolute;width:70px;height:70px;padding:0;border-radius:50%;border:3px solid var(--kupfer);background:radial-gradient(circle at 40% 30%,#3a4d52,#121d20 70%);box-shadow:0 0 0 2px var(--tinte),0 4px 12px #000b,inset 0 0 10px #000;overflow:hidden}
 .siegel canvas{width:80%;height:80%;margin:auto;pointer-events:none}
 .siegel:active,.siegel.gedrueckt{transform:scale(.94);border-color:var(--knochen)}

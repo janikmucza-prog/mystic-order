@@ -15,7 +15,7 @@ src/ai/              Verhalten der Gegner
 src/spiel/           neues Spiel, Befehle des Spielers, ein Takt
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/figuren/  Baupläne der 3D Figuren und ihr Bildspeicher
-src/ui/              Säulen, Knöpfe, Fingereingabe, Tasche, Übersichtskarte
+src/ui/              Kugeln, Knöpfe, Fingereingabe, Tasche, Übersichtskarte
 tests/               Tests der Regeln
 werkzeuge/           Prüfung des Aufbaus
 docs/KONZEPT.md      das Konzept, nach dem gebaut wird

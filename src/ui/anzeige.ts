@@ -1,4 +1,4 @@
-// Säulen, Erfahrung, Knopfzustände und Kopfzeile. Schreibt nur, wenn sich etwas ändert.
+// Kugeln, Erfahrung, Knopfzustände und Kopfzeile. Schreibt nur, wenn sich etwas ändert.
 import fertigkeiten from '../../data/fertigkeiten.json';
 import gegenstaende from '../../data/gegenstaende.json';
 import { erfahrungBisNaechste } from '../combat/formeln';
@@ -15,7 +15,7 @@ function setze(schluessel: string, wert: string, tun: () => void) {
   tun();
 }
 
-function saeule(id: string, ist: number, max: number) {
+function kugel(id: string, ist: number, max: number) {
   const hoehe = Math.round((100 * ist) / max) + '%';
   const zahl = String(Math.ceil(ist));
   setze(id, hoehe + zahl, () => {
@@ -43,8 +43,8 @@ function trank(s: Spielstand, art: 'leben' | 'mana') {
 
 export function aktualisiereAnzeige(s: Spielstand) {
   const w = werte(s);
-  saeule('lebenSaeule', s.leben, w.maxLeben);
-  saeule('manaSaeule', s.mana, w.maxMana);
+  kugel('lebenKugel', s.leben, w.maxLeben);
+  kugel('manaKugel', s.mana, w.maxMana);
   $('#risse').classList.toggle('an', s.leben < w.maxLeben * 0.25);
   const xp = Math.round((100 * s.erfahrung) / erfahrungBisNaechste(s.stufe)) + '%';
   setze('xp', xp, () => ($('#erfahrung i').style.width = xp));

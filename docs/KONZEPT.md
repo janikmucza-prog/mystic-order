@@ -439,7 +439,7 @@ Entwirf mindestens 60 Affixstufen, 40 einzigartige Gegenstände und 8 Sets mit e
 **Maus und Tastatur (optional)**
 - Linksklick bewegt oder greift an, Rechtsklick nutzt die aktive Fertigkeit, Umschalt hält die Position.
 - F1–F8 Schnellwahl, Alt zeigt Beute am Boden, Tab Karte, I Inventar, C Charakter, T Fertigkeiten, W Waffenset.
-- Lebenskugel und Manakugel vermeiden; stattdessen zwei senkrechte, rissige Glassäulen links und rechts.
+- Leben und Mana als Kugeln unten links und rechts (geändert am 31.12.2026, vorher rissige Glassäulen).
 - Beutefilter, einstellbare Schriftgröße, Farben zusätzlich mit Symbolen, abschaltbares Bildwackeln.
 
 ## 13. Endspiel
@@ -561,7 +561,7 @@ Effekte des Spielers decken nie mehr als 40 % des Bildes. Gegnerische Angriffe l
 
 ### 15.10 Oberfläche
 - Rahmen aus angelaufenem Kupfer und Schiefer, mit genieteten Ecken und einem einzigen Bernsteinriss. Die Spielfläche bleibt frei, alles Dauerhafte liegt am Rand.
-- **Leben und Mana:** zwei senkrechte, rissige Glassäulen. Leben ist dunkelrote, träge Flüssigkeit, Mana blaugrüner Rauch. Unter 25 % Leben breiten sich die Risse zum Bildrand aus.
+- **Leben und Mana:** zwei Glaskugeln mit Steinfassung in den unteren Ecken (geändert am 31.12.2026). Leben ist rot, Mana blau. Unter 25 % Leben breiten sich Risse vom Bildrand aus.
 - **Knöpfe:** runde Metallsiegel mit geprägtem Motiv; die Abklingzeit läuft als Schatten im Kreis.
 - **Schrift:** Überschriften in einer kantigen Serifenschrift mit freier Lizenz, Fließtext in einer gut lesbaren Serifenlosen, mindestens 16 Punkt.
 - **Karte:** wirkt wie eine Tuschezeichnung, die sich beim Erkunden selbst zeichnet.
