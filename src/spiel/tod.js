@@ -22,6 +22,7 @@ export function stirb() {
   Object.assign(zustand, {
     tot: { ort: karte.name, verloren, t: 0 },
     angelegt: {},
+    traenke: {},
     leben: 0,
     pfad: [],
     ziel: null,

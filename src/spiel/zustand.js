@@ -53,6 +53,7 @@ export const zustand = {
   grund: { leben: 100, mana: 65, vit: 20, ene: 15 }, // Leben und Mana bei diesen Startattributen
   staerke: 0, // Sekunden mit mehr Schaden
   schutz: 0, // Sekunden mit weniger Schaden
+  traenke: {}, // noch wirkende Tränke, siehe spiel/trank.js
   angelegt: {},
   beutel: [],
   truhe: [],

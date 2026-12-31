@@ -87,6 +87,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Aufstellung, Größe der Rudel     | `spiel/aufstellung.js` |
 | Abstand der Gegner voneinander   | `spiel/gedraenge.js` |
 | Werte der Elite-Gegner           | `spiel/elite.js`     |
+| Wirkung und Dauer der Tränke     | `spiel/trank.js`     |
 | Sterben, Leichname, Erwachen     | `spiel/tod.js`       |
 | Speichern und Laden              | `spiel/spielstand.js`, Figurenliste in `spiel/klassenwahl.js` |
 | Preise und Ware                  | `spiel/handel.js`    |

@@ -1,4 +1,5 @@
 // Kleine HTML-Bausteine für das Menü.
+import { TRANK, DAUER } from '../spiel/trank.js';
 import { male } from './symbole.js';
 import { FARBE_SELTENHEIT, ZUSAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 
@@ -38,8 +39,8 @@ export function raster(liste, groesse, gewaehlt, waehle) {
 }
 
 const WIRKUNG = {
-  heal: 'Stellt 60 Leben her',
-  mana: 'Stellt 50 Mana her',
+  heal: `Stellt über ${DAUER} Sekunden ${TRANK.heal.menge} Leben her`,
+  mana: `Stellt über ${DAUER} Sekunden ${TRANK.mana.menge} Mana her`,
   portal: 'Öffnet ein Tor nach Pfahlheim und zurück',
 };
 

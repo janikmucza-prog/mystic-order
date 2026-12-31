@@ -21,7 +21,7 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 ## Stand
 
-- Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke
+- Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke, die Leben und Mana über vier Sekunden auffüllen
 - Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
 - Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
 - Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig
@@ -43,10 +43,9 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 Als Nächstes, in dieser Reihenfolge:
 
-1. Heiltränke füllen das Leben nach und nach statt auf einen Schlag
-2. Fähigkeitenbäume für alle sechs Klassen
-3. Beute ausbauen, Gürtel für Tränke
-4. Große offene Marsch mit Wegsteinen
+1. Fähigkeitenbäume für alle sechs Klassen
+2. Beute ausbauen, Gürtel für Tränke
+3. Große offene Marsch mit Wegsteinen
 
 Außerdem:
 

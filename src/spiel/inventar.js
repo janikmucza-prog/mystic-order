@@ -1,6 +1,7 @@
 // Beutel und Ausrüstung: anlegen, ablegen, benutzen, wegwerfen.
+import { trinke, TRANK } from './trank.js';
 import { zustand, sage } from './zustand.js';
-import { werte, begrenze } from './werte.js';
+import { begrenze } from './werte.js';
 import { melde } from '../kern/ereignisse.js';
 import { karte } from './karte.js';
 import { oeffnePortal } from './portal.js';
@@ -34,11 +35,10 @@ export function ablegen(platz) {
 }
 
 export function benutzen(it) {
-  const w = werte();
-  if (it.use === 'heal') zustand.leben = Math.min(w.maxLeben, zustand.leben + 60);
-  if (it.use === 'mana') zustand.mana = Math.min(w.maxMana, zustand.mana + 50);
-  if (it.use !== 'portal') melde('getrunken');
-  else {
+  if (TRANK[it.use]) {
+    trinke(it.use);
+    melde('getrunken');
+  } else {
     melde('portal');
     if (karte.sicher) return sage('Du bist schon in Sicherheit');
     oeffnePortal();

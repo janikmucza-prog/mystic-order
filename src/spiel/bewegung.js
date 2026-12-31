@@ -1,4 +1,5 @@
 // Bewegung des Helden, Fluchtpunkte und Erholung.
+import { lasseTraenkeWirken } from './trank.js';
 import { zustand } from './zustand.js';
 import { werte } from './werte.js';
 import { istBoden } from './karte.js';
@@ -59,4 +60,5 @@ export function erhole(dt) {
   const w = werte();
   zustand.mana = Math.min(w.maxMana, zustand.mana + 4 * dt);
   zustand.leben = Math.min(w.maxLeben, zustand.leben + dt);
+  lasseTraenkeWirken(dt);
 }
