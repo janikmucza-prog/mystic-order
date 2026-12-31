@@ -108,7 +108,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Wegsuche und Sichtlinie          | `spiel/wegsuche.js`  |
 | Ausholen, Treffpunkt, Schlagdauer | `spiel/schlag.js` |
 | Rückstoß, Zucken, Taumeln, wie weit Gefallene fliegen | `spiel/treffer.js`  |
-| Stillstand und Beben beim Einschlag | `spiel/wucht.js` |
+| Stillstand und Beben beim Einschlag, langsame Zeit nach Siegen | `spiel/wucht.js` |
 | Härte der Gegner je Grad         | `haerteVon` in `spiel/werte.js` |
 | Aufstellung, Größe der Rudel     | `spiel/aufstellung.js` |
 | Abstand der Gegner voneinander   | `spiel/gedraenge.js` |

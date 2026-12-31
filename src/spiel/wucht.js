@@ -24,6 +24,15 @@ export function lande() {
 }
 export const vergissEinschlag = () => (einschlag = null);
 
+const [LANGSAM, ANLAUF] = [0.3, 0.35]; // so schnell läuft die Zeit nach einem Sieg, und so lange braucht sie zurück
+
+// Je Bild: die vergangene Zeit, nach einem großen Sieg gedehnt
+export function dehneZeit(dt) {
+  if (!(zustand.zeitlupe > 0)) return dt;
+  zustand.zeitlupe -= dt;
+  return dt * Math.min(1, LANGSAM + (1 - LANGSAM) * Math.max(0, 1 - zustand.zeitlupe / ANLAUF));
+}
+
 // Je Bild. Gibt zurück, ob die Welt gerade stillsteht
 export function halteInne(dt) {
   if (zustand.beben && (zustand.beben.t += dt) > BEBT) zustand.beben = null;

@@ -58,8 +58,16 @@ export const GERAEUSCHE = {
     for (let n = 0; n < 4; n++)
       toene(k, { von: 210 + n * 25, nach: 460 + n * 40, dauer: 0.08, laut: 0.3, spaeter: n * 0.1, anstieg: 0.015 });
   },
+  // Drei steigende Glocken, dann ein voller Akkord mit einem Rauschen von Licht
   stufe(k) {
-    [1, 1.5, 2].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.16 }, 262 * f, 0.13, 1.8));
+    [1, 1.25, 1.5].forEach((f, n) => glocke({ ...k, t: k.t + n * 0.13 }, 262 * f, 0.11, 1.4));
+    [2, 2.5, 3].forEach((f) => glocke({ ...k, t: k.t + 0.42 }, 262 * f, 0.09, 2.6));
+    rausche(k, { von: 1200, nach: 5200, q: 1.2, dauer: 1.1, laut: 0.12, anstieg: 0.4, spaeter: 0.3 });
+  },
+  // Ein tiefer Schlag und ein ernster Dreiklang. ende: der Sieg über einen Endgegner klingt länger nach
+  sieg(k, ende) {
+    toene(k, { welle: 'triangle', von: 130, nach: 65, dauer: 0.7, laut: 0.6 });
+    [196, 233, 294, 392].forEach((f, n) => glocke({ ...k, t: k.t + 0.12 + n * 0.12 }, f, 0.13, ende ? 4 : 2.2));
   },
   portal: (k) => flirren(k, 300, 1500, 1.3),
   schritt(k, holz) {

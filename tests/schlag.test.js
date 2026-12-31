@@ -24,7 +24,15 @@ beforeEach(() => {
   uhr += 1e6;
   starteSpiel();
   betrete('arena');
-  Object.assign(zustand, { tot: null, beutel: [], ziel: null, halt: 0, beben: null, leben: werte().maxLeben });
+  Object.assign(zustand, {
+    tot: null,
+    beutel: [],
+    ziel: null,
+    halt: 0,
+    zeitlupe: 0,
+    beben: null,
+    leben: werte().maxLeben,
+  });
   Object.assign(zustand.held, { x: 6, y: 6 });
 });
 

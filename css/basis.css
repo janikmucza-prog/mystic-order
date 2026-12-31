@@ -35,3 +35,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #plaetze{display:flex;gap:8px;align-items:center}.sk[hidden]{display:none}.sk:disabled{opacity:.35}.sk.an{border-color:#e6c46a;box-shadow:0 0 14px #e0a030}
 #plaetze .sk:last-child{margin-left:10px}
 @media(max-width:700px){#bar{height:112px}#plaetze{display:grid;grid-template-columns:repeat(3,46px);gap:4px;margin-bottom:8px}#plaetze .sk{width:46px;border-width:3px}#plaetze .sk:last-child{margin-left:0}.orb{width:clamp(84px,24vw,120px)}#top nav button{padding:8px 10px;font-size:12px;letter-spacing:.1em}#beutenamen{bottom:128px}}
+#titel{padding:0 16px}#titel small{display:block;margin-top:4px;font-size:.42em;letter-spacing:.06em;color:#d9cba4}
+#titel.aufstieg{color:#ffd978;text-shadow:0 2px 8px #000,0 0 34px #ffb93a}#titel.sieg{color:#e9d6b0;text-shadow:0 2px 8px #000,0 0 30px #a83a1e}#titel.fund{color:#f09a4c;text-shadow:0 2px 8px #000,0 0 30px #e2863a}
+#inv.frei{color:#ffe9a8;border-color:#e0b050;box-shadow:0 0 18px #e0a03099}

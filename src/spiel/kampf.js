@@ -18,9 +18,19 @@ function raube(menge) {
   if (w.boni.raub) zustand.leben = Math.min(w.maxLeben, zustand.leben + (menge * w.boni.raub) / 100);
 }
 
+const istEndgegner = (m) => BESONDERE.includes(GEGNER[m.art].verhalten);
+
+// Nach einem großen Sieg hält die Welt kurz den Atem an
+function feiere(m) {
+  if (!m.elite && !istEndgegner(m)) return;
+  zustand.zeitlupe = istEndgegner(m) ? 1.6 : 0.8;
+  zustand.effekte.push({ k: 'sieg', x: m.x, y: m.y, t: 0, lang: 2.2 });
+  melde('sieg', { name: m.elite?.name ?? GEGNER[m.art].name, ende: istEndgegner(m) });
+}
+
 // Der erste Sieg über einen Elite-Gegner oder Endgegner bringt einen Punkt für den Fähigkeitenbaum
 function belohne(m) {
-  const wer = m.elite?.name ?? (BESONDERE.includes(GEGNER[m.art].verhalten) && m.art);
+  const wer = m.elite?.name ?? (istEndgegner(m) && m.art);
   if (!wer || zustand.bezwungen.has(wer)) return;
   zustand.bezwungen.add(wer);
   zustand.koennenpunkte++;
@@ -41,6 +51,7 @@ export function schade(m, menge, schleichend = false) {
   zustand.gegner.splice(zustand.gegner.indexOf(m), 1);
   melde('gefallen', m);
   belohne(m);
+  feiere(m);
   if (!m.gerufen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;
   // Wer Beine hat, stürzt und bleibt liegen, alles andere zerstiebt
@@ -75,7 +86,7 @@ function gibErfahrung(menge) {
     zustand.punkte += 5;
     zustand.koennenpunkte++;
     heileGanz();
-    sage('Stufe ' + zustand.stufe + '!', 2.5);
+    zustand.effekte.push({ k: 'aufstieg', an: zustand.held, x: 0, y: 0, t: 0, lang: 3.2 });
     melde('stufe');
   }
 }

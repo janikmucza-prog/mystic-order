@@ -39,7 +39,7 @@ export const zustand = {
   schaetze: [], // { x, y, guete, offen }, siehe schatz.js
   saat: 1, // entscheidet, wie die gebauten Höhlen in diesem Spiel aussehen
   geschosse: [],
-  effekte: [],
+  effekte: [], // { k, x, y, t: 0 bis 1, lang: so viel mal länger, an: wem der Effekt folgt }
   texte: [],
   umwelt: {}, // Stand der Gefahren des Ortes, siehe spiel/umwelt/
   pfad: [],
@@ -50,6 +50,7 @@ export const zustand = {
   marke: null, // Ziel-Ring am Boden
   pause: false,
   halt: 0, // Sekunden, die alles stillsteht, weil ein Hieb eingeschlagen ist, siehe wucht.js
+  zeitlupe: 0, // Sekunden, die nach einem großen Sieg noch langsam laufen
   beben: null, // { t, staerke, weg }, Erschütterung des Bildes
   stufe: 1,
   erfahrung: 0,

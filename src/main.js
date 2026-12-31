@@ -4,7 +4,7 @@ import { starteSpiel } from './spiel/start.js';
 import { ausAnhang, figurenliste } from './spiel/klassenwahl.js';
 import { ablage, packe } from './spiel/spielstand.js';
 import { pruefeLeichen, istEndgueltig } from './spiel/tod.js';
-import { halteInne } from './spiel/wucht.js';
+import { halteInne, dehneZeit } from './spiel/wucht.js';
 import { pruefeSchaetze } from './spiel/schatz.js';
 import { pruefeBesuch } from './spiel/leute.js';
 import { browserspeicher } from './kern/speicher.js';
@@ -31,8 +31,8 @@ import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
 import { starteUebersicht, aktualisiereUebersicht } from './ui/uebersicht.js';
-import { zeigeTitel } from './ui/titel.js';
-import { starteMenue } from './ui/menue.js';
+import { zeigeTitel, zeigeMoment } from './ui/titel.js';
+import { starteMenue, aktualisiereMenueknopf } from './ui/menue.js';
 import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
 import { zeige, schliesse } from './ui/tafel.js';
 import { besuche } from './ui/besuch.js';
@@ -67,9 +67,15 @@ bei('geaendert', () => {
   aktualisiereLeiste();
   belegeLeiste();
   aktualisiereKoennen();
+  aktualisiereMenueknopf();
   zeige();
   sichere();
 });
+bei('stufe', () =>
+  zeigeMoment(`Stufe ${zustand.stufe}`, '5 Attributpunkte und 1 Fähigkeitspunkt für dich', 'aufstieg'),
+);
+bei('sieg', ({ name }) => zeigeMoment(name, 'bezwungen', 'sieg'));
+bei('aufgehoben', ({ n, item }) => item?.einzig && zeigeMoment(n, 'Einzigartiger Fund', 'fund'));
 bei('portal', schliesse);
 bei('besuch', besuche);
 bei('tod', () => {
@@ -127,7 +133,7 @@ function rechne(dt) {
 // Läuft auch weiter, wenn der Held gefallen ist
 function lasseVergehen(dt) {
   if (zustand.marke) zustand.marke.t -= dt * 1.4;
-  for (const f of zustand.effekte) f.t += dt * 1.5;
+  for (const f of zustand.effekte) f.t += (dt * 1.5) / (f.lang || 1);
   for (const l of zustand.gefallene) l.t += dt;
   if (zustand.tot) zustand.tot.t += dt;
   for (const n of zustand.texte) n.t -= dt;
@@ -138,7 +144,8 @@ function lasseVergehen(dt) {
 
 let vorher = performance.now();
 function bild(jetzt) {
-  const dt = Math.max(0, Math.min(0.05, (jetzt - vorher) / 1000)); // der erste Schritt kann negativ sein
+  const vergangen = Math.max(0, Math.min(0.05, (jetzt - vorher) / 1000)); // der erste Schritt kann negativ sein
+  const dt = zustand.pause ? 0 : dehneZeit(vergangen);
   vorher = jetzt;
   passeFeinheitAn(jetzt);
   folgeFinger(jetzt);

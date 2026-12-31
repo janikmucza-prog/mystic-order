@@ -55,7 +55,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Gegner lassen Gold und Gegenstände fallen
 - Menü für Charakter und Beutel: verschieden große Stücke im Raster, grüne Pfeile an allem, was besser ist, und beim
   Antippen der genaue Vergleich mit dem Angelegten
-- Erfahrung, Stufen, Attributpunkte
+- Erfahrung, Stufen, Attributpunkte. Beim Aufstieg fällt goldenes Licht auf den Helden, nach dem Sieg über einen
+  Elite-Gegner läuft die Zeit kurz langsamer
 
 ## Offen
 

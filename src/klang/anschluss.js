@@ -64,6 +64,7 @@ export function starteKlang() {
   bei('gegnerschlag', (m) => stimme(m, false));
   bei('getroffen', (wucht) => spieleGeraeusch('getroffen', wucht));
   bei('tod', () => spieleGeraeusch('tod'));
+  bei('sieg', ({ ende }) => spieleGeraeusch('sieg', ende));
   bei('stufe', () => spieleGeraeusch('stufe'));
   bei('aufgehoben', (l) => spieleGeraeusch(l.gold ? 'gold' : 'fund'));
   // Fällt mehreres zugleich, klingt eines nach dem anderen

@@ -108,6 +108,9 @@ function ansicht() {
   return [kopf, spalten, hinweis, reise(schliesse)];
 }
 
+// Der Knopf leuchtet, solange Attributpunkte frei sind
+export const aktualisiereMenueknopf = () => document.getElementById('inv').classList.toggle('frei', zustand.punkte > 0);
+
 const SICHER = 'Dein Fortschritt wird von selbst in diesem Browser gespeichert.';
 const UNSICHER = 'Dein Fortschritt wird hier nicht gespeichert. Er geht verloren, wenn du das Spiel schließt.';
 let speichert = () => false;

@@ -16,6 +16,7 @@ import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFlamme, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
 import { zeichneStrahl } from './strahl.js';
+import { zeichneAufstieg, zeichneSieg } from './lichtmoment.js';
 import { zeichneZonen, stehendeZonen } from './zonen.js';
 import { zeichneSpritzer } from './spritzer.js';
 import { zeichneGeschoss } from './geschosse.js';
@@ -27,7 +28,14 @@ import { masse } from './masse.js';
 import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
 
-const ZEICHNER = { schwung: zeichneSchwung, spritzer: zeichneSpritzer, strahl: zeichneStrahl }; // Effekte mit eigenem Bild, sonst effekte.js
+// Effekte mit eigenem Bild, sonst effekte.js
+const ZEICHNER = {
+  schwung: zeichneSchwung,
+  spritzer: zeichneSpritzer,
+  strahl: zeichneStrahl,
+  aufstieg: zeichneAufstieg,
+  sieg: zeichneSieg,
+};
 
 const SCHATTEN = { schatten: true };
 
@@ -138,7 +146,8 @@ export function zeichne(t) {
     g.imageSmoothingQuality = 'low';
   });
   zeichneNebel(g, sicht, t, thema.nebel);
-  const { held, effekte } = zustand;
+  const { held } = zustand;
+  const effekte = zustand.effekte.map((f) => (f.an ? { ...f, x: f.an.x, y: f.an.y } : f));
   const alleLichter = [
     ...lichter,
     ...offeneAusgaenge()
