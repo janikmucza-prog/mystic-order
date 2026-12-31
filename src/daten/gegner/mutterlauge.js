@@ -2,7 +2,7 @@
 export const mutterlauge = {
   name: 'Mutter Lauge',
   verhalten: 'boss',
-  leben: 650,
+  leben: 1100,
   erfahrung: 600,
   tempo: 0.7,
   schaden: 8,

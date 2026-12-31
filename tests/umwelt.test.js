@@ -12,7 +12,8 @@ import { bewegeGegner } from '../src/spiel/gegner.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
 import { bewegeHeld } from '../src/spiel/bewegung.js';
 import { staerkeVon } from '../src/spiel/werte.js';
-import { wirke, kannAngreifen } from '../src/spiel/kampf.js';
+import { wirke } from '../src/spiel/faehigkeit.js';
+import { kannAngreifen } from '../src/spiel/ziele.js';
 import { starteSpiel } from '../src/spiel/start.js';
 
 starteSpiel({ klasse: 'dornenjaeger', name: 'Vael' });

@@ -32,8 +32,7 @@ export function zeichneRing(g, x, y, farbe, r, breite = 1.8) {
 function zeichneRinge(g, o, istHeld, x, y, r) {
   if (zustand.ziel === o) zeichneRing(g, x, y, '#a3231a', r);
   if (o.fest > 0) zeichneRing(g, x, y, '#d8b45a', r + 5);
-  if (istHeld && zustand.staerke > 0) zeichneRing(g, x, y, '#ff8a2a', r + 3);
-  if (istHeld && zustand.schutz > 0) zeichneRing(g, x, y, '#b89a5a', r + 8);
+  if (istHeld) Object.values(zustand.segen).forEach((s, nr) => zeichneRing(g, x, y, s.farbe, r + 3 + nr * 4));
   if (istHeld && o.langsam > 0) zeichneRing(g, x, y, '#7d9a86', r - 4, 3);
 }
 
@@ -78,21 +77,22 @@ function zeichneLeben(g, o, figur, x, y) {
   if (o.hp >= o.max) return;
   g.fillStyle = '#000c';
   g.fillRect(x - b / 2, oben, b, 6);
-  g.fillStyle = '#8e160f';
+  g.fillStyle = o.diener ? '#4f8a3a' : '#8e160f';
   g.fillRect(x - b / 2 + 1, oben + 1, ((b - 2) * o.hp) / o.max, 4);
 }
 
 export function zeichneFigur(g, o, art, t) {
-  const figur = figurVon(art, o.elite);
+  const figur = figurVon(art, o.elite, o.diener && o);
   if (istVerborgen(o, figur)) return zeichneBlasen(g, o, t);
   const [x, y] = iso(o.x, o.y);
-  const istHeld = art === 'held';
+  const istHeld = art === 'held' && !o.diener;
   const r = Math.max(20, figur.hoehe * 0.24);
   const lage = haltung(o, istHeld, figur, t);
   if (o.welle != null) zeichneWelle(g, o, x, y);
   if (o.ansage > 0) zeichneAnsage(g, o, x, y);
   g.drawImage(schatten, x - r * 1.5, y - r * 0.7, r * 3, r * 1.4);
   if (o.elite) zeichneAura(g, x, y, r, t, zugVon(o).farbe);
+  if (istHeld && zustand.aura) zeichneAura(g, x, y, r + 16, t, '#e0b050');
   zeichneRinge(g, o, istHeld, x, y, r);
   const tauche = figur.gang === 'schweben' ? 0 : wasserBei(zustand.umwelt.gezeiten, o.x, o.y) * 16;
   const bild = { ...lage, toenung: toenung(o), ton: figur.ton || '', tauche };

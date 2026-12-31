@@ -4,7 +4,7 @@ import { rund } from './effekte.js';
 
 const dunkel = document.createElement('canvas');
 const d = dunkel.getContext('2d');
-const OHNE_LICHT = ['schwung', 'spritzer'];
+const OHNE_LICHT = ['schwung', 'spritzer', 'strahl', 'ring', 'wucht', 'blut', 'gift', 'schwarm', 'scherben'];
 const FEIN = 4; // die Dunkelheit wird viermal gröber gezeichnet
 const loch = rund([
   [0, '#000'],

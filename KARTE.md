@@ -6,12 +6,13 @@ klassenwahl.html     Startseite mit der Klassenwahl; öffnet index.html und übe
 bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur vorn, hinten, schlag und die Schrittraster geht-vorn, geht-hinten)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
-css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel)
+css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel, koennen: Fähigkeitenbäume)
 src/laden.js         lädt zuerst Bilder und Maße, dann main.js
 src/main.js          verdrahtet alles und hält die Spielschleife
 src/kern/            Werkzeuge ohne Spielwissen: Rechnen, Ereignisse, Zeichenhilfen
 src/daten/           reine Werte: Gegenstände, Fähigkeiten
-src/daten/klassen/   je Klasse eine Datei: Werte, Fertigkeitsbäume, Startfähigkeiten, Größe und Gang
+src/daten/klassen/   je Klasse eine Datei: Werte, Größe und Gang und welche drei Bäume sie hat
+src/daten/koennen/   je Klasse ein Ordner, darin je Fähigkeitenbaum eine Datei mit sechs Fähigkeiten
 src/daten/gegner/    je Gegner eine Datei
 src/daten/leute.js   Bewohner der Siedlung: was sie sagen, verkaufen und tun
 src/daten/level/     je Level eine Datei: Gelände, Objekte, Gegner, Beute, Gefahren, Ausgänge
@@ -23,7 +24,8 @@ src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  gemalte Figuren: Ansicht, Haltung, Gang, Schrittbilder
 src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), anschluss (wann)
-src/ui/              Leiste, Menü, Eingabe, Symbole
+src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Symbole
+src/ui/zeichen/      je Klasse eine Datei: die Zeichen ihrer Fähigkeiten
 tests/               Tests der Spielregeln
 werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
 werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, gerendert mit rendere.py und rendere-gang.py
@@ -66,7 +68,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Zeichen auf der Übersichtskarte | `ui/uebersicht.js`; was aufgedeckt ist, weiß `spiel/erkundung.js` |
 | Tafel im Spiel | Ansicht an `oeffne` in `ui/tafel.js` geben, wie in `ui/besuch.js` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
-| Fähigkeit      | `leiste` der Klasse in `daten/klassen/`, Zeichen in `ui/klassensymbole.js`; neue Wirkung im Anschluss in `spiel/kampf.js` |
+| Fähigkeit      | im Baum unter `daten/koennen/<klasse>/`, alle Felder erklärt `daten/faehigkeiten.js`; Zeichen in `ui/zeichen/<klasse>.js`; neue Wirkung im Anschluss `k` in `spiel/anschluss.js` |
+| Bonus (Aura, Segen, dauerhaft) | `daten/boni.js`, wirkt in `spiel/boni.js` und dort, wo er abgefragt wird |
+| Bild einer Zone | `grafik/zonen.js`; Zauberwirkung in `grafik/effekte.js`, Geschoss in `grafik/geschosse.js` |
 
 ## Wo eine Rechnung liegt
 
@@ -76,7 +80,13 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Zufallsgegenstände               | `spiel/gegenstand.js` |
 | Anlegen, Ablegen, Benutzen       | `spiel/inventar.js`  |
 | Namen und Figurenplätze          | `spiel/klassenwahl.js` |
-| Treffer und Fähigkeiten          | `spiel/kampf.js`     |
+| Treffer und Schaden              | `spiel/kampf.js`     |
+| Fähigkeit auslösen               | `spiel/faehigkeit.js`, was sie tun kann in `spiel/anschluss.js` |
+| Punkte, Voraussetzungen, Ränge, gegenseitige Stärkung, Umlernen | `spiel/koennen.js` |
+| Zahlen, die der Baum anzeigt     | `spiel/auskunft.js`  |
+| Belegung der Leiste, Grundangriff | `spiel/leiste.js`   |
+| Diener, Zonen am Boden           | `spiel/diener.js`, `spiel/zonen.js` |
+| Leben der Gegner je Grad         | `volleLeben` in `spiel/elite.js` |
 | Gift, Fluch, Stärkung über Zeit  | `spiel/wirkung.js`   |
 | Flug und Treffer von Geschossen  | `spiel/geschosse.js` |
 | Wer gespielt wird, Startwerte    | `spiel/held.js`      |

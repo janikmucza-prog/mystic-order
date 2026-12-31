@@ -21,7 +21,10 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 ## Stand
 
-- Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke, die Leben und Mana über vier Sekunden auffüllen
+- Sechs Klassen mit je drei Fähigkeitenbäumen zu sechs Fähigkeiten: Voraussetzungen, Stufen, gegenseitige Stärkung,
+  dauerhafte Boni, Auren, Diener und Zonen am Boden. Ein Punkt je Stufe und je zum ersten Mal besiegtem Elite-Gegner oder
+  Endgegner; neu verteilen kostet Gold in Pfahlheim
+- Leiste mit fünf frei belegbaren Plätzen, dazu Tränke, die Leben und Mana über vier Sekunden auffüllen
 - Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
 - Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
 - Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig.
@@ -46,12 +49,12 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 Als Nächstes, in dieser Reihenfolge:
 
-1. Fähigkeitenbäume für alle sechs Klassen
-2. Beute und Beutel ausbauen, Gürtel für Tränke
-3. Große offene Marsch mit Wegsteinen
+1. Beute und Beutel ausbauen, Inventar neu gestalten, Gürtel für Tränke
+2. Große offene Marsch mit Wegsteinen
 
 Außerdem:
 
+- Fähigkeiten im echten Spiel abstimmen; gemessen wurde bisher nur mit einem einfachen Rechenspieler
 - Lauftempo am iPad beurteilen (jetzt 3,4 Felder je Sekunde, zur Wahl stehen 4 bis 4,5)
 - Klang und Lautstärke der Geräusche am iPad beurteilen
 - Angelegte Ausrüstung am Helden sichtbar machen

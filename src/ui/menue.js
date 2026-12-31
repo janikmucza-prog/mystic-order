@@ -1,7 +1,8 @@
 // Menü für Charakter und Beutel. Liest nur den Stand, ändert ihn über spiel/inventar.js.
 import { zustand } from '../spiel/zustand.js';
 import { werte, noetigeErfahrung } from '../spiel/werte.js';
-import { leiste, klassenname } from '../spiel/held.js';
+import { klassenname } from '../spiel/held.js';
+import { leiste } from '../spiel/leiste.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
 import { reise } from './reise.js';

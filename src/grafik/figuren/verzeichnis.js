@@ -8,7 +8,12 @@ import { GEGNER } from '../../daten/gegner/verzeichnis.js';
 const RITTER = { bild: 'ritter', name: 'Ritter', hoehe: 120, gang: 'laufen' };
 
 // elite: { zug, name } eines Elite-Gegners, er ist größer, getönt und trägt seinen eigenen Namen
-export function figurVon(art, elite) {
+// diener: ein Diener des Helden in der Gestalt eines Gegners oder des Helden selbst
+export function figurVon(art, elite, diener) {
+  if (diener) {
+    const { name, ton, hoehe } = diener;
+    return { ...figurVon(art), name, ton, hoehe, verhalten: null };
+  }
   if (art !== 'held') {
     const figur = { bild: art, ...GEGNER[art] };
     if (!elite) return figur;

@@ -16,7 +16,7 @@ export const gift = {
       reichweite: 5.5,
       schlag: true,
       macht: ['waffe', 0.55],
-      zahlen: (r) => ({ gift: 0.45, dauer: 5 + r * 0.1 }),
+      zahlen: (r) => ({ gift: 0.6, dauer: 5 + r * 0.1 }),
       wirke: (k) => k.schiesse(k.ziel, 'bolzen', (m) => k.vergifte(m)),
     },
     {
@@ -30,7 +30,7 @@ export const gift = {
       abklingzeit: 3000,
       reichweite: 6,
       macht: ['zauber', 0.1],
-      zahlen: (r) => ({ gift: 0.5, radius: 1.9, dauer: 4 + r * 0.1 }),
+      zahlen: (r) => ({ gift: 1, radius: 1.9, dauer: 4 + r * 0.1 }),
       wirke: (k) => {
         k.effekt('gift', k.ziel);
         k.zone(k.ziel, { bild: 'gift', dauer: 4, tu: (nah) => nah.forEach((m) => k.vergifte(m)) });
@@ -43,7 +43,7 @@ export const gift = {
       art: 'passiv',
       braucht: ['giftspitze'],
       text: 'Meisterschaft: Dein Gift frisst sich tiefer.',
-      bonus: (r) => ({ gift: 12 + r * 11 }),
+      bonus: (r) => ({ gift: 15 + r * 14 }),
     },
     {
       id: 'laehmsaft',
@@ -75,7 +75,7 @@ export const gift = {
       text: 'Stirbt ein Vergifteter, springt das Gift auf die Nachbarn über.',
       hilfe: { sporensack: 6, faeulnis: 3 },
       macht: ['zauber', 0.1],
-      zahlen: (r) => ({ gift: 0.4, radius: 2.4 + r * 0.05, dauer: 4 }),
+      zahlen: (r) => ({ gift: 0.6, radius: 2.4 + r * 0.05, dauer: 4 }),
       beiTod: (k, m) => {
         if (!m.gift) return;
         k.effekt('gift', m);
@@ -92,7 +92,7 @@ export const gift = {
       mana: 26,
       abklingzeit: 8000,
       macht: ['zauber', 0.8],
-      zahlen: (r) => ({ gift: 1.5, radius: 5, dauer: 5 + r * 0.1 }),
+      zahlen: (r) => ({ gift: 2, radius: 5, dauer: 5 + r * 0.1 }),
       wirke: (k) => {
         k.effekt('gift');
         k.effekt('omen');

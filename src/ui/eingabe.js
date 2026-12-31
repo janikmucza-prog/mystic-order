@@ -1,6 +1,6 @@
 // Finger auf der Spielfläche: antippen greift an, spricht an, holt Beute oder läuft hin, liegen lassen läuft dem Finger nach.
 import { zustand } from '../spiel/zustand.js';
-import { naechsterGegner } from '../spiel/kampf.js';
+import { naechsterGegner } from '../spiel/ziele.js';
 import { wegInDieNaehe } from '../spiel/wegsuche.js';
 import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { ISO_B, ISO_H, iso } from '../kern/leinwand.js';

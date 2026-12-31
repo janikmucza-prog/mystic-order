@@ -10,10 +10,10 @@ export const klang = {
       name: 'Grundton',
       spalte: 1,
       text: 'Glockenschlag: Gegner ringsum stehen still.',
-      hilfe: { totenstille: 6, letzterschlag: 5 },
+      hilfe: { totenstille: 8, letzterschlag: 5 },
       mana: 7,
       abklingzeit: 5000,
-      macht: ['zauber', 0.5],
+      macht: ['zauber', 0.8],
       zahlen: (r) => ({ radius: 3.4, dauer: 2 + r * 0.07 }),
       wirke: (k) => {
         k.effekt('klang');
@@ -45,7 +45,7 @@ export const klang = {
       hilfe: { grundton: 3, glutbeschlag: 3 },
       mana: 0,
       abklingzeit: 500,
-      bonus: (r) => ({ schaden: 18 + r * 7 }),
+      bonus: (r) => ({ schaden: 25 + r * 12 }),
     },
     {
       id: 'gegenklang',
@@ -81,7 +81,7 @@ export const klang = {
       hilfe: { grundton: 8, zornhall: 5 },
       mana: 0,
       abklingzeit: 500,
-      macht: ['zauber', 0.5],
+      macht: ['zauber', 0.9],
       zahlen: (r) => ({ radius: 4.6, schwach: Math.round(abnehmend(r, 20, 55)) }),
       puls: (k) => {
         const nah = k.naheGegner(k.z.radius);

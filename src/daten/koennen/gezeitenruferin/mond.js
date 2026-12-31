@@ -10,6 +10,7 @@ export const mond = {
       name: 'Ebbeschritt',
       spalte: 1,
       text: 'Du gleitest von den Gegnern weg und bremst alle in der Nähe.',
+      hilfe: { gezeitenwechsel: 4, springflut: 4 },
       mana: 9,
       abklingzeit: 5000,
       zahlen: (r) => ({ radius: 3, dauer: 2.5 + r * 0.15 }),
@@ -83,7 +84,7 @@ export const mond = {
       hilfe: { mondhaut: 5, eisschelle: 4 },
       mana: 26,
       abklingzeit: 16000,
-      macht: ['zauber', 1.2],
+      macht: ['zauber', 2],
       zahlen: (r) => ({ radius: 5.2, dauer: 2.4 + r * 0.1, fluch: Math.round(abnehmend(r, 30, 80)) }),
       wirke: (k) => {
         k.effekt('omen');

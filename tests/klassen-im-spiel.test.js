@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import { zustand, neuerGegner } from '../src/spiel/zustand.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { werte } from '../src/spiel/werte.js';
-import { leiste, waehleHeld } from '../src/spiel/held.js';
-import { wirke, schade, kannAngreifen } from '../src/spiel/kampf.js';
+import { waehleHeld } from '../src/spiel/held.js';
+import { leiste } from '../src/spiel/leiste.js';
+import { segne } from '../src/spiel/boni.js';
+import { wirke } from '../src/spiel/faehigkeit.js';
+import { schade } from '../src/spiel/kampf.js';
+import { kannAngreifen } from '../src/spiel/ziele.js';
 import { bewegeGeschosse } from '../src/spiel/geschosse.js';
 import { rechneSchlag } from '../src/spiel/schlag.js';
 import { lasseWirken } from '../src/spiel/wirkung.js';
@@ -18,7 +22,16 @@ import { istBoden } from '../src/spiel/karte.js';
 let uhr = 1e6;
 const gegnerBei = (x, y, hp = 500) => Object.assign(neuerGegner([x, y, 'skelett']), { hp, max: hp });
 const spiele = (klasse) => {
-  Object.assign(zustand, { beutel: [], beute: [], angelegt: {}, effekte: [], geschosse: [], staerke: 0, schutz: 0 });
+  Object.assign(zustand, {
+    beutel: [],
+    beute: [],
+    angelegt: {},
+    effekte: [],
+    geschosse: [],
+    segen: {},
+    zonen: [],
+    diener: [],
+  });
   Object.assign(zustand, { ziel: null, pfad: [], stufe: 1, erfahrung: 0, held: { x: 6, y: 6, atk: 0 } });
   starteSpiel({ klasse, name: 'Vael' });
   betrete('aschegruft');
@@ -53,8 +66,8 @@ test('Jede Startfähigkeit ist bezahlbar und bewirkt etwas', () => {
     spiele(k.id);
     for (const f of leiste()) {
       Object.assign(zustand, { gegner: [gegnerBei(6.9, 6), gegnerBei(7, 7)], mana: werte().maxMana });
-      Object.assign(zustand, { staerke: 0, schutz: 0, held: { x: 6, y: 6, atk: 0 } });
-      const bild = () => JSON.stringify([zustand.gegner, zustand.staerke, zustand.schutz, zustand.held.x]);
+      Object.assign(zustand, { segen: {}, held: { x: 6, y: 6, atk: 0 } });
+      const bild = () => JSON.stringify([zustand.gegner, Object.keys(zustand.segen), zustand.held.x]);
       const vorher = bild();
       assert.equal(wirke(f.id, uhr), f.abklingzeit, f.id);
       flieg();
@@ -93,10 +106,10 @@ test('Gift schadet weiter, Fluch verstärkt, Stillstand hält fest', () => {
   assert.equal(m.x, 8);
 });
 
-test('Stärkung erhöht den Schaden, Schutz halbiert den erlittenen', () => {
+test('Ein Segen erhöht den Schaden und senkt den erlittenen', () => {
   spiele('glockenschmied');
   const { dmg, durchlass } = werte();
-  Object.assign(zustand, { staerke: 5, schutz: 5 });
+  segne('probe', 5, { waffe: 50, schutz: 50 }, '#fff');
   assert.ok(werte().dmg[1] > dmg[1] * 1.4);
   assert.equal(werte().durchlass, durchlass / 2);
 });

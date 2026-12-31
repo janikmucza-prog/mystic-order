@@ -1,0 +1,19 @@
+/* Fähigkeitenbäume */
+.reiter{display:flex;gap:8px;justify-content:center;margin:12px auto 4px;max-width:1056px}.reiter .act{flex:1;min-height:46px;max-width:240px}.reiter small{opacity:.7;margin-left:4px}
+.reiter .on,.plaetze [aria-pressed=true]{border-color:#e6c46a;color:#ffe9a8;background:#3a2c18}
+.baumtext{margin:4px 0 8px;text-align:center;font-style:italic;opacity:.85}
+.baum{position:relative;display:grid;grid-template-columns:46px repeat(3,1fr);grid-template-rows:repeat(6,86px);place-items:center;background:#0b0907cc;border:1px solid #4d4436;padding:8px 8px 8px 0}
+.baum svg{position:absolute;left:46px;right:8px;top:8px;bottom:8px;width:calc(100% - 54px);height:calc(100% - 16px)}
+.baum path{fill:none;stroke:#4d4436;stroke-width:4;vector-effect:non-scaling-stroke}.baum path.an{stroke:#b8924a}
+.baum span{font-size:12px;line-height:1.2;text-align:center;color:#c9b27a}.baum span.zu{opacity:.45}
+.knoten{position:relative;width:66px;height:66px;padding:0;background:radial-gradient(#2a2119,#070504);border:3px solid #756a54;border-radius:3px}.knoten canvas{width:88%;height:88%;margin:auto;display:block}
+.knoten b{position:absolute;right:-9px;bottom:-9px;min-width:26px;box-sizing:border-box;padding:1px 4px;font-size:15px;background:#0b0907;border:1px solid #756a54;color:#d8c9a3}
+.knoten i{position:absolute;left:-9px;top:-9px;width:22px;height:22px;line-height:20px;font-style:normal;font-weight:bold;background:#6a4a14;border:1px solid #e0b050;color:#ffe9a8}
+.knoten.gelernt{border-color:#c9a45c}.knoten.gelernt b{color:#ffe9a8;border-color:#c9a45c}.knoten.zu canvas{opacity:.4;filter:grayscale(.8)}.knoten.on{box-shadow:0 0 0 3px #e6c46a}
+.koennen{margin-top:36px;min-height:0;align-self:flex-start}.koennen h3{margin:0;font-size:20px;color:#e6c46a}.koennen>small{color:#9fd0a0}.koennen p{margin:6px 0 10px}
+.lernen{min-height:48px;width:100%;font-size:17px}.lernen:not(:disabled){border-color:#e0b050;color:#ffe9a8}.grund{color:#f0a878}
+.plaetze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.plaetze .act{min-width:46px;min-height:44px;padding:4px 10px}
+.raenge{display:flex;flex-wrap:wrap;gap:6px 24px}.raenge>div{flex:1 1 200px}.raenge h4{margin:6px 0 2px;color:#c9b27a}.raenge div div{display:flex;gap:10px;border-bottom:1px solid #4d443666}.raenge span{margin-right:auto}
+.zusammenhang{font-size:14px;opacity:.95;border-top:1px solid #4d4436;padding-top:8px}
+.umlernen{text-align:center;margin:12px 0}.umlernen .act{min-height:46px}
+@media(max-width:700px){.koennen{margin-top:0}.baum{grid-template-rows:repeat(6,76px)}.knoten{width:58px;height:58px}}

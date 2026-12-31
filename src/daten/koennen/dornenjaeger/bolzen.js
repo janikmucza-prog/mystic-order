@@ -10,12 +10,12 @@ export const bolzen = {
       name: 'Doppelbolzen',
       spalte: 1,
       text: 'Zwei Bolzen auf die nächsten Gegner, sonst beide auf dein Ziel.',
-      hilfe: { durchschuss: 4, hagelfaecher: 4 },
+      hilfe: { durchschuss: 4, hagelfaecher: 4, giftspitze: 7 },
       mana: 0,
       abklingzeit: 650,
       reichweite: 5.5,
       schlag: true,
-      macht: ['waffe', 0.62],
+      macht: ['waffe', 0.68],
       wirke: (k) => {
         const zweites = k.naechste(2, 5.5).find((m) => m !== k.ziel) || k.ziel;
         [k.ziel, zweites].forEach((m) => k.schiesse(m, 'bolzen'));
@@ -32,7 +32,7 @@ export const bolzen = {
       abklingzeit: 1500,
       reichweite: 6,
       schlag: true,
-      macht: ['waffe', 1.35],
+      macht: ['waffe', 1.6],
       wirke: (k) => {
         k.strahl(6.8, '215,195,150');
         k.schiesse(k.ziel, 'bolzen', null, 0.01);
@@ -50,7 +50,7 @@ export const bolzen = {
       abklingzeit: 1800,
       reichweite: 5.5,
       schlag: true,
-      macht: ['waffe', 1],
+      macht: ['waffe', 1.2],
       zahlen: (r) => ({ radius: 1.8, anzahl: 4 + Math.floor(r / 4) }),
       wirke: (k) =>
         k.schiesse(k.ziel, 'bolzen', (m) =>
@@ -77,7 +77,7 @@ export const bolzen = {
       abklingzeit: 2600,
       reichweite: 6,
       schlag: true,
-      macht: ['waffe', 1],
+      macht: ['waffe', 1.2],
       zahlen: (r) => ({ anzahl: 7 + Math.floor(r / 2) }),
       wirke: (k) => k.naechste(k.z.anzahl, 6.3).forEach((m) => k.schiesse(m, 'bolzen')),
     },
@@ -92,7 +92,7 @@ export const bolzen = {
       abklingzeit: 3500,
       reichweite: 7,
       schlag: true,
-      macht: ['waffe', 3.6],
+      macht: ['waffe', 4.2],
       zahlen: () => ({ krit: 35 }),
       wirke: (k) => {
         k.effekt('blut', k.ziel);

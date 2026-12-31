@@ -8,7 +8,8 @@ export const ERFAHRUNG = 5; // so viel mal mehr als ein gewöhnlicher Gegner sei
 export const GROESSE = 1.28;
 
 const grundleben = (art, elite) => GEGNER[art].leben + (elite ? LEBEN : 0);
-export const volleLeben = (art, elite, kraft) => Math.round(grundleben(art, elite) * kraft);
+const ZAEH = 0.5; // Leben wächst mit der Kraft schneller als Schaden und Erfahrung, denn die Fähigkeitenbäume machen den Helden stark
+export const volleLeben = (art, elite, kraft) => Math.round(grundleben(art, elite) * kraft * (1 + (kraft - 1) * ZAEH));
 
 export const zugVon = (m) => ELITE[m.elite?.zug];
 

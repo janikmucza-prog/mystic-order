@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="css/basis.css">
 <link rel="stylesheet" href="css/menue.css">
+<link rel="stylesheet" href="css/koennen.css">
 </head><body>
 <canvas id="c"></canvas><div id="vig"></div><canvas id="uebersicht" hidden></canvas>
-<div id="top"><div><b>MYSTIC ORDER</b><small>Tippe auf den Boden zum Laufen</small></div><nav><button id="karte" aria-pressed="false">KARTE</button><button id="inv">CHARAKTER &amp; BEUTEL</button></nav></div>
+<div id="top"><div><b>MYSTIC ORDER</b><small>Tippe auf den Boden zum Laufen</small></div><nav><button id="karte" aria-pressed="false">KARTE</button><button id="koennen">FÄHIGKEITEN</button><button id="inv">CHARAKTER &amp; BEUTEL</button></nav></div>
 <div id="titel"></div>
 <button id="beutenamen" hidden>Beute</button>
 <div id="panel"></div>
 <div id="tod" role="alertdialog" hidden></div>
 <div id="bar">
 <div class="orb" style="margin-right:auto"><i id="hp" style="height:82%;background:radial-gradient(#e0362c,#5a0808)"></i><span>Leben</span></div>
-<button class="sk" data-s="hieb" aria-label="Hieb"><canvas width="96" height="96" data-i="hieb"></canvas><u></u></button>
-<button class="sk" data-s="feuer" aria-label="Feuerring"><canvas width="96" height="96" data-i="feuer"></canvas><u></u></button>
-<button class="sk" data-s="frost" aria-label="Frostnova"><canvas width="96" height="96" data-i="frost"></canvas><u></u></button>
-<button class="sk" data-s="trank" aria-label="Heiltrank"><canvas width="96" height="96" data-i="trank"></canvas><u></u></button>
+<div id="plaetze">
+<button class="sk" data-platz="0"><canvas width="96" height="96"></canvas><u></u></button>
+<button class="sk" data-platz="1"><canvas width="96" height="96"></canvas><u></u></button>
+<button class="sk" data-platz="2"><canvas width="96" height="96"></canvas><u></u></button>
+<button class="sk" data-platz="3"><canvas width="96" height="96"></canvas><u></u></button>
+<button class="sk" data-platz="4"><canvas width="96" height="96"></canvas><u></u></button>
+<button class="sk" data-s="trank" aria-label="Heiltrank"><canvas width="96" height="96"></canvas><u></u></button>
+</div>
 <div class="orb" style="margin-left:auto"><i id="mp" style="height:70%;background:radial-gradient(#3a6fe0,#0a1650)"></i><span>Mana</span></div>
 </div>
 <div id="xp"><i></i></div>

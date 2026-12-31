@@ -6,8 +6,10 @@ import { ablage, packe } from './spiel/spielstand.js';
 import { pruefeLeichen, istEndgueltig } from './spiel/tod.js';
 import { pruefeBesuch } from './spiel/leute.js';
 import { browserspeicher } from './kern/speicher.js';
-import { leiste, klassenname } from './spiel/held.js';
-import { kannAngreifen } from './spiel/kampf.js';
+import { klassenname } from './spiel/held.js';
+import { grundangriff } from './spiel/leiste.js';
+import { kannAngreifen } from './spiel/ziele.js';
+import { bewegeDiener } from './spiel/diener.js';
 import { bewegeGeschosse } from './spiel/geschosse.js';
 import { lasseWirken } from './spiel/wirkung.js';
 import { bewegeHeld, verfolge, erhole } from './spiel/bewegung.js';
@@ -24,11 +26,12 @@ import { LIEGT } from './grafik/leichnam.js';
 import { passeFeinheitAn } from './grafik/feinheit.js';
 import { halteGangbilder } from './grafik/figuren/gangbilder.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
-import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
+import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
 import { starteUebersicht, aktualisiereUebersicht } from './ui/uebersicht.js';
 import { zeigeTitel } from './ui/titel.js';
 import { starteMenue } from './ui/menue.js';
+import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
 import { zeige, schliesse } from './ui/tafel.js';
 import { besuche } from './ui/besuch.js';
 import { starteKlang, hoereSchritte } from './klang/anschluss.js';
@@ -50,16 +53,18 @@ const zurKlassenwahl = () => {
   if (parent !== window) parent.postMessage('mystic-order-ende', '*');
   else location.href = 'klassenwahl.html';
 };
-const angriff = leiste()[0];
 ladeTon(speicher);
 starteKlang();
 starteLeiste();
 starteMenue(() => gesichert);
+starteKoennen();
 starteEingabe();
 starteBeutenamen();
 starteUebersicht();
 bei('geaendert', () => {
   aktualisiereLeiste();
+  belegeLeiste();
+  aktualisiereKoennen();
   zeige();
   sichere();
 });
@@ -90,6 +95,7 @@ function zeigeOrt() {
 function greifeAn(dt) {
   if (rechneSchlag(zustand.held, dt)) return;
   const { vorgemerkt } = zustand;
+  const angriff = grundangriff();
   zustand.vorgemerkt = null;
   if (vorgemerkt) benutzeFaehigkeit(vorgemerkt);
   else if (kannAngreifen(angriff)) {
@@ -108,6 +114,7 @@ function rechne(dt) {
   greifeAn(dt);
   lasseWirken(dt);
   bewegeGeschosse(dt);
+  bewegeDiener(dt);
   bewegeGegner(dt);
   rechneUmwelt(dt);
   erhole(dt);

@@ -63,6 +63,16 @@ export const staerkt = (id) =>
 export const machtVon = (id, r = Math.max(1, rang(id))) => (1 + JE_RANG * (r - 1)) * verstaerkung(id);
 export const manaVon = (f, r = Math.max(1, rang(f.id))) => Math.round(f.mana * (1 + MANA_JE_RANG * (r - 1)));
 
+// Die Zahlen einer Fähigkeit auf einem Rang. Heilung wächst immer durch die Hilfe anderer, die Dauer nur,
+// wenn die Fähigkeit weder Schaden noch Boni hat, die davon stärker würden
+export function zahlenVon(f, r = Math.max(1, rang(f.id))) {
+  const z = f.zahlen?.(r) || {};
+  const mehr = verstaerkung(f.id);
+  if (z.heilung) z.heilung = Math.min(100, Math.round(z.heilung * mehr));
+  if (z.dauer && !f.macht && !f.segen) z.dauer *= mehr;
+  return z;
+}
+
 export const startraenge = (k) => Object.fromEntries(k.baeume.map((b) => [b.faehigkeiten[0].id, 1]));
 const vergeben = () => Object.values(zustand.rang).reduce((a, b) => a + b, 0) - baeume().length;
 

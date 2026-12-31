@@ -8,7 +8,9 @@ const FELD = ISO_B * Math.SQRT1_2; // Bildpunkte je Feld
 const gemerkt = new WeakMap(); // Figur -> letzte Haltung
 
 function wohin(o, istHeld, dx, dy, laeuft) {
-  const { held, ziel } = zustand;
+  const { held } = zustand;
+  const ziel = o.diener ? o.ziel : zustand.ziel;
+  istHeld ||= !!o.diener; // Diener schauen wie der Held auf ihr eigenes Ziel
   if (istHeld && o.atk > 0 && ziel) return [ziel.x - o.x, ziel.y - o.y];
   if (laeuft) return [dx, dy];
   if (istHeld) return ziel ? [ziel.x - o.x, ziel.y - o.y] : null;

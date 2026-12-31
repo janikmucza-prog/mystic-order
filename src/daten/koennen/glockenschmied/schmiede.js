@@ -41,7 +41,7 @@ export const schmiede = {
       macht: ['waffe', 0.55],
       zahlen: (r) => ({ dauer: 9 + r * 0.3, anzahl: 2 + Math.floor(r / 5) }),
       wirke: (k) => {
-        const ort = { x: k.held.x, y: k.held.y };
+        const ort = k.neben();
         k.effekt('glut');
         const tu = () => k.naechsteZu(ort, k.z.anzahl, 5).forEach((m) => k.schiesse(m, 'glut', null, 1, ort));
         k.zone(ort, { bild: 'amboss', radius: 0.8, r: 0.8, takt: 0.9, tu });

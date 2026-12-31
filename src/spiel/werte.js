@@ -48,4 +48,4 @@ export function begrenze() {
 export const staerkeVon = (grad) => 1 + (grad - 1) * 0.3;
 
 // Womit jeder Schaden am Helden zusätzlich malgenommen wird, denn seine Rüstung wächst schneller als die Gegner
-export const haerteVon = (grad) => 1.3 + (grad - 1) * 0.35;
+export const haerteVon = (grad) => 1.3 + (grad - 1) * 0.47;

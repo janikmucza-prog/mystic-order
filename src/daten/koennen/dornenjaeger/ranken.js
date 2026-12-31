@@ -33,7 +33,7 @@ export const ranken = {
       mana: 9,
       abklingzeit: 3000,
       reichweite: 6,
-      macht: ['waffe', 0.36],
+      macht: ['waffe', 0.48],
       zahlen: (r) => ({ radius: 1.9, dauer: 5 + r * 0.15 }),
       wirke: (k) => {
         k.effekt('ranke', k.ziel);
@@ -57,7 +57,7 @@ export const ranken = {
       abklingzeit: 2500,
       reichweite: 6,
       schlag: true,
-      macht: ['waffe', 1.2],
+      macht: ['waffe', 1.4],
       zahlen: (r) => ({ anzahl: 3 + Math.floor(r / 5) }),
       wirke: (k) =>
         k.naechste(k.z.anzahl, 6).forEach((m) => {
@@ -76,10 +76,10 @@ export const ranken = {
       hilfe: { dornenteppich: 6, splitterbolzen: 6 },
       mana: 10,
       abklingzeit: 1800,
-      macht: ['waffe', 2.2],
+      macht: ['waffe', 2.8],
       zahlen: (r) => ({ radius: 2, dauer: 20 + r }),
       wirke: (k) => {
-        const ort = { x: k.held.x, y: k.held.y };
+        const ort = k.neben();
         const tu = (nah) => {
           if (!nah.length) return;
           k.effekt('gift', ort);
@@ -100,7 +100,7 @@ export const ranken = {
       mana: 20,
       abklingzeit: 9000,
       reichweite: 6,
-      macht: ['waffe', 0.55],
+      macht: ['waffe', 0.75],
       zahlen: (r) => ({ radius: 2.7, dauer: 4 + r * 0.12 }),
       wirke: (k) => {
         k.effekt('ranke', k.ziel);

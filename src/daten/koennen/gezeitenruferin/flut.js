@@ -9,7 +9,7 @@ export const flut = {
       name: 'Frostgischt',
       spalte: 1,
       text: 'Eisiges Geschoss, das den Gegner bremst.',
-      hilfe: { eisschelle: 5, polarwoge: 4 },
+      hilfe: { eisschelle: 5, polarwoge: 4, ebbeschritt: 8 },
       mana: 0,
       abklingzeit: 700,
       reichweite: 5,

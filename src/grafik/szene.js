@@ -13,6 +13,8 @@ import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFackel, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
+import { zeichneStrahl } from './strahl.js';
+import { zeichneZonen, stehendeZonen } from './zonen.js';
 import { zeichneSpritzer } from './spritzer.js';
 import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
@@ -23,7 +25,7 @@ import { masse } from './masse.js';
 import { anwesende } from '../spiel/leute.js';
 import { leichenHier } from '../spiel/tod.js';
 
-const ZEICHNER = { schwung: zeichneSchwung, spritzer: zeichneSpritzer }; // Effekte mit eigenem Bild, sonst effekte.js
+const ZEICHNER = { schwung: zeichneSchwung, spritzer: zeichneSpritzer, strahl: zeichneStrahl }; // Effekte mit eigenem Bild, sonst effekte.js
 
 function zeichneMarke() {
   const m = zustand.marke;
@@ -52,6 +54,8 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   if (!zustand.tot) liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
+  liste.push(...stehendeZonen(g, t));
+  for (const d of zustand.diener) liste.push([d.x + d.y, () => zeichneFigur(g, d, d.art, t)]);
   // Rote und gelbe Flammen nutzen das Feuerbild, andere Farben ihren eigenen Schein
   const flamme = thema.glut.startsWith('255') ? null : thema.glut;
   for (const [i, j] of karte.fackeln)
@@ -97,6 +101,7 @@ export function zeichne(t) {
   inWelt(() => {
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);
     zeichneUmwelt('boden', g, t);
+    zeichneZonen(g, t, 'boden');
     zeichneMarke();
     g.imageSmoothingQuality = 'medium';
     zeichneNachTiefe(t, welt);
@@ -114,6 +119,7 @@ export function zeichne(t) {
   zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {
     zeichneUmwelt('luft', g, t);
+    zeichneZonen(g, t, 'luft');
     for (const f of effekte) (ZEICHNER[f.k] || zeichneEffekt)(g, f, ...iso(f.x, f.y));
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());

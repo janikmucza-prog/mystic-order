@@ -6,7 +6,8 @@ import { werte } from '../src/spiel/werte.js';
 import * as inventar from '../src/spiel/inventar.js';
 import { erzeuge } from '../src/spiel/gegenstand.js';
 import { sammleEin } from '../src/spiel/beute.js';
-import { schade, wirke } from '../src/spiel/kampf.js';
+import { wirke } from '../src/spiel/faehigkeit.js';
+import { schade } from '../src/spiel/kampf.js';
 import { betrete } from '../src/spiel/level.js';
 import { weg } from '../src/spiel/wegsuche.js';
 

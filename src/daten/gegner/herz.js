@@ -2,7 +2,7 @@
 export const herz = {
   name: 'Das Herz der Lauge',
   verhalten: 'herz',
-  leben: 760,
+  leben: 1100,
   erfahrung: 900,
   tempo: 0,
   schaden: 9,

@@ -43,7 +43,7 @@ function zeige() {
     el.setAttribute('aria-selected', i === b);
   });
   $('baum').innerHTML = `<p>${k.baeume[b].text}</p><ol>${k.baeume[b].faehigkeiten
-    .map((f, i) => `<li><b title="ab Stufe ${BAUMSTUFEN[i]}">${BAUMSTUFEN[i]}</b>${f}</li>`)
+    .map((f, i) => `<li><b title="ab Stufe ${BAUMSTUFEN[i]}">${BAUMSTUFEN[i]}</b>${f.name}</li>`)
     .join('')}</ol>`;
   druecke($('hardcore'), stand.hardcore);
   $('liste').textContent = `Figuren ${figuren.alle().length}/8`;

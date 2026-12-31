@@ -1,4 +1,8 @@
-// Gezeitenruferin: Magierin aus Kälte, Dampf und Mond. Werte, Fertigkeitsbäume und Startfähigkeiten.
+// Gezeitenruferin: Magierin aus Kälte, Dampf und Mond. Werte, und welche Fähigkeitenbäume dazugehören.
+import { flut } from '../koennen/gezeitenruferin/flut.js';
+import { dampf } from '../koennen/gezeitenruferin/dampf.js';
+import { mond } from '../koennen/gezeitenruferin/mond.js';
+
 export const gezeitenruferin = {
   id: 'gezeitenruferin',
   name: 'Gezeitenruferin',
@@ -12,58 +16,5 @@ export const gezeitenruferin = {
   tuch: 0,
   hoehe: 118, // Bildpunkte in der Welt
   gang: 'laufen', // siehe grafik/figuren/gang.js
-  baeume: [
-    {
-      name: 'Flut',
-      text: 'Kälte, die Gegner bremst und einschließt.',
-      faehigkeiten: ['Frostgischt', 'Eisschelle', 'Springflut', 'Reifwand', 'Tiefensog', 'Polarwoge'],
-    },
-    {
-      name: 'Dampf',
-      text: 'Siedende Hitze für große Gruppen.',
-      faehigkeiten: ['Siedestrahl', 'Dampfwolke', 'Geysir', 'Kesselplatzen', 'Glutregen', 'Weißer Druck'],
-    },
-    {
-      name: 'Mond',
-      text: 'Schutz, Ortswechsel und Mana.',
-      faehigkeiten: ['Ebbeschritt', 'Mondhaut', 'Manazug', 'Gezeitenwechsel', 'Spiegelsee', 'Neumond'],
-    },
-  ],
-  // Je Baum die erste Fähigkeit, zuerst der Grundangriff. Anschluss k siehe daten/faehigkeiten.js
-  leiste: [
-    {
-      id: 'frostgischt',
-      text: 'Eisiges Geschoss, das den Gegner bremst.',
-      mana: 0,
-      abklingzeit: 700,
-      reichweite: 5,
-      schlag: true,
-      wirke: (k) => {
-        k.schiesse(k.ziel, 'wasser', k.zauber(0.55), (m) => k.kuehle(m, 1));
-      },
-    },
-    {
-      id: 'siedestrahl',
-      text: 'Siedender Strahl auf bis zu vier Gegner.',
-      mana: 14,
-      abklingzeit: 2500,
-      reichweite: 5,
-      schlag: true,
-      wirke: (k) => {
-        k.naechste(4, 5).forEach((m) => k.schiesse(m, 'dampf', k.zauber(1)));
-      },
-    },
-    {
-      id: 'ebbeschritt',
-      text: 'Du gleitest von den Gegnern weg und bremst alle in der Nähe.',
-      mana: 10,
-      abklingzeit: 5000,
-      wirke: (k) => {
-        k.naheGegner(3).forEach((m) => k.kuehle(m, 2.5));
-        k.effekt('welle');
-        k.weiche(4);
-        k.effekt('welle');
-      },
-    },
-  ],
+  baeume: [flut, dampf, mond], // je Baum die erste Fähigkeit kann der Held von Anfang an, die allererste ist sein Grundangriff
 };

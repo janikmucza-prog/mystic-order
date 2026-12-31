@@ -10,7 +10,7 @@ export const hammer = {
       name: 'Dröhnhieb',
       spalte: 1,
       text: 'Schwerer Schlag, der alle Gegner direkt um dich trifft.',
-      hilfe: { schmelzschlag: 4 },
+      hilfe: { schmelzschlag: 4, grundton: 8, zornhall: 6 },
       mana: 0,
       abklingzeit: 650,
       schlag: true,
@@ -28,7 +28,7 @@ export const hammer = {
       abklingzeit: 1600,
       reichweite: 4.2,
       schlag: true,
-      macht: ['waffe', 1.3],
+      macht: ['waffe', 1.5],
       wirke: (k) => {
         k.strahl(4.6, '235,170,90');
         k.effekt('glut', k.ziel);
@@ -87,7 +87,7 @@ export const hammer = {
       abklingzeit: 2400,
       reichweite: 2.2,
       schlag: true,
-      macht: ['waffe', 2.6],
+      macht: ['waffe', 3],
       zahlen: (r) => ({ fluch: Math.round(abnehmend(r, 20, 70)), dauer: 5 }),
       wirke: (k) => {
         k.effekt('feuerstoss', k.ziel);
@@ -104,7 +104,7 @@ export const hammer = {
       hilfe: { rissstoss: 5, kettenschwung: 5, grundton: 8 },
       mana: 28,
       abklingzeit: 16000,
-      macht: ['waffe', 3.4],
+      macht: ['waffe', 4],
       zahlen: (r) => ({ radius: 4.6, dauer: 1.6 + r * 0.08 }),
       wirke: (k) => {
         k.effekt('klang');

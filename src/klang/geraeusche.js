@@ -95,4 +95,28 @@ export const GERAEUSCHE = {
   spiegel: (k) => glocke(k, 990, 0.1, 1.1),
   schwere: (k) => toene(k, { welle: 'triangle', von: 240, nach: 52, dauer: 0.7, laut: 0.7, anstieg: 0.02 }),
   omen: (k) => flirren(k, 900, 260, 1),
+  ring: (k) => luft(k, 420, 1500, 0.22, 0.4),
+  wucht: (k) => {
+    toene(k, { welle: 'triangle', von: 130, nach: 38, dauer: 0.45, laut: 0.8, anstieg: 0.004 });
+    rausche(k, { filter: 'lowpass', von: 900, nach: 160, dauer: 0.4, laut: 0.6, anstieg: 0.004 });
+  },
+  feuerstoss: (k) => rausche(k, { filter: 'lowpass', von: 1800, nach: 260, dauer: 0.45, laut: 0.7, anstieg: 0.01 }),
+  blut: (k) => rausche(k, { von: 900, nach: 300, q: 2, dauer: 0.16, laut: 0.4, anstieg: 0.01 }),
+  gift: (k) => {
+    for (const s of [0, 0.09, 0.2])
+      toene({ ...k, t: k.t + s }, { von: 190 + s * 500, nach: 420, dauer: 0.12, laut: 0.4 });
+    rausche(k, { von: 1500, nach: 600, q: 1.5, dauer: 0.5, laut: 0.25, anstieg: 0.08 });
+  },
+  scherben: (k) => {
+    for (const s of [0, 0.04, 0.1, 0.17]) glocke({ ...k, t: k.t + s }, 1500 + s * 5200, 0.1, 0.4);
+  },
+  bruch: (k) => {
+    glocke(k, 1250, 0.14, 0.6);
+    rausche(k, { von: 3200, nach: 900, q: 1, dauer: 0.22, laut: 0.4, anstieg: 0.004 });
+  },
+  blitz: (k) => {
+    rausche(k, { von: 5200, nach: 700, q: 0.8, dauer: 0.3, laut: 0.6, anstieg: 0.004 });
+    toene(k, { welle: 'sawtooth', von: 900, nach: 70, dauer: 0.22, laut: 0.2, anstieg: 0.004 });
+  },
+  stein: (k) => rausche(k, { filter: 'lowpass', von: 700, nach: 220, dauer: 0.3, laut: 0.5, anstieg: 0.04 }),
 };

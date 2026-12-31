@@ -20,12 +20,13 @@ test('Jeder Gegner hat Stoff und Stimme, jeder Stoff einen Trefferklang', () => 
 });
 
 test('Jedes Geschoss und jeder Zauber der Helden hat ein Geräusch', () => {
-  const ordner = 'src/daten/klassen/';
-  const text = readdirSync(ordner)
+  const ordner = 'src/daten/koennen/';
+  const text = readdirSync(ordner, { recursive: true })
+    .filter((n) => n.endsWith('.js'))
     .map((n) => readFileSync(ordner + n, 'utf8'))
     .join('\n');
-  const namen = [...text.matchAll(/k\.(?:schiesse\(\w+(?:\.\w+)?, |effekt\()'(\w+)'/g)].map((t) => t[1]);
-  assert.ok(namen.length > 12);
+  const namen = [...text.matchAll(/k\.(?:schiesse\(\s*\w+(?:\.\w+)?,\s*|effekt\()'(\w+)'/g)].map((t) => t[1]);
+  assert.ok(namen.length > 100);
   for (const n of namen) assert.ok(GERAEUSCHE[n], n);
 });
 

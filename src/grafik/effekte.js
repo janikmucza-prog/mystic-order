@@ -20,13 +20,18 @@ export const glanz = (farbe) =>
     [1, `rgba(${farbe},0)`],
   ]));
 
+// Funken ohne weißen Kern. Je dichter sie liegen, desto schwächer jeder einzelne, sonst brennt der Haufen weiß aus
 const funkeln = (farbe, weite, anzahl = 60, groesse = 18) => ({
-  bild: glanz(farbe),
+  bild: rund([
+    [0, `rgba(${farbe},.9)`],
+    [0.3, `rgba(${farbe},.5)`],
+    [1, `rgba(${farbe},0)`],
+  ]),
   weite,
   anzahl,
   groesse,
   modus: 'lighter',
-  kraft: 0.55,
+  kraft: Math.min(0.6, (0.6 * weite) / (groesse * Math.sqrt(anzahl))),
 });
 
 const ART = {
@@ -39,7 +44,14 @@ const ART = {
   schwere: funkeln('130,100,235', 170, 80, 22),
   omen: funkeln('160,80,210', 340, 90, 16),
   bruch: funkeln('110,240,205', 55, 30, 13),
-  blitz: funkeln('150,175,255', 95, 40, 20),
+  ring: funkeln('215,205,185', 135, 44, 8),
+  gift: funkeln('140,190,50', 130, 60, 17),
+  schwarm: funkeln('200,160,60', 150, 70, 8),
+  scherben: funkeln('190,220,240', 130, 60, 9),
+  dampf: funkeln('225,220,210', 110, 50, 24),
+  blut: funkeln('190,25,15', 60, 34, 11),
+  feuerstoss: funkeln('255,110,25', 130, 60, 21),
+  blitz: funkeln('95,125,255', 105, 40, 15),
   kaltlicht: funkeln('90,255,200', 125, 90, 22),
   siegel: funkeln('235,195,110', 150, 60, 14),
   sole: funkeln('110,220,195', 200, 120, 20),
@@ -77,6 +89,17 @@ const ART = {
     anzahl: 26,
     groesse: 13,
     modus: 'source-over',
+  },
+  wucht: {
+    bild: rund([
+      [0, 'rgba(120,108,92,.7)'],
+      [1, 'rgba(60,52,44,0)'],
+    ]),
+    weite: 150,
+    anzahl: 40,
+    groesse: 20,
+    modus: 'source-over',
+    kraft: 0.5,
   },
   staub: {
     bild: rund([
