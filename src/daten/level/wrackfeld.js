@@ -5,6 +5,7 @@ export const wrackfeld = {
   grad: 5,
   groesse: 34,
   start: [7.5, 8.5],
+  wegstein: [26.5, 13],
   umwelt: ['gewitter'],
   kreise: [
     [8, 8, 4],

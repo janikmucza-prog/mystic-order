@@ -11,13 +11,20 @@ import { stelleSchaetze } from './schatz.js';
 import { versammle } from './diener.js';
 import { raeumeLager } from './handel.js';
 import { brichAb } from './schlag.js';
+import { FLUTEN } from '../daten/fluten.js';
 import { melde } from '../kern/ereignisse.js';
 
 const besucht = new Map(); // Level -> { gegner, beute, schaetze }
 
+// Alles wieder wie beim ersten Mal
+export function vergissLevel() {
+  besucht.clear();
+  karte.id = null;
+}
+
 export function betrete(id, ort) {
   if (karte.id) besucht.set(karte.id, { gegner: zustand.gegner, beute: zustand.beute, schaetze: zustand.schaetze });
-  ladeKarte(id, zustand.saat);
+  ladeKarte(id, zustand.saat, FLUTEN[zustand.flut].aufschlag);
   zustand.entdeckt.add(id);
   if (!karte.sicher) raeumeLager();
   const alt = besucht.get(id);
@@ -54,11 +61,11 @@ export const offeneAusgaenge = () => [
   ...portalAusgaenge(),
 ];
 
-// Steht der Held auf einem Ausgang, geht es weiter
-export function pruefeAusgang() {
+// Steht der Held auf einem Ausgang, geht es weiter. durchsTor(ausgang) übernimmt Portale, die langsam verschlingen
+export function pruefeAusgang(durchsTor) {
   const { x, y } = zustand.held;
   const a = offeneAusgaenge().find((e) => Math.hypot(e.ort[0] - x, e.ort[1] - y) < 0.6);
   if (!a) return;
-  if (a.schliesst) zustand.portal = null;
+  if (a.portal) return durchsTor(a);
   betrete(a.nach, a.an);
 }

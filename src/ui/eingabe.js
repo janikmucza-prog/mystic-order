@@ -9,6 +9,7 @@ import { kaesten } from '../grafik/beschriftung.js';
 import { figurVon } from '../grafik/figuren/verzeichnis.js';
 import { masse } from '../grafik/masse.js';
 import { anwesende } from '../spiel/leute.js';
+import { steinHier } from '../spiel/wegstein.js';
 import { leichenHier } from '../spiel/tod.js';
 import { offeneAusgaenge } from '../spiel/level.js';
 
@@ -35,11 +36,16 @@ const trifftBeute = (px, py) =>
 // Trifft der Finger etwas, das an (x, y) steht und so hoch und breit ist?
 const steht = (px, py, x, y, breit, hoch) => Math.abs(px - x) < breit && py > y - hoch && py < y + 16;
 
-const trifftPerson = (px, py) =>
-  anwesende().find((p) => {
+// Auch der Wegstein will besucht werden
+function trifftPerson(px, py) {
+  const wer = anwesende().find((p) => {
     const m = masse.objekte[p.bild];
     return steht(px, py, ...iso(p.x, p.y), Math.max(34, (m.hoehe * m.breite) / 2), m.hoehe + 24);
   });
+  if (wer) return wer;
+  const s = steinHier();
+  return s && steht(px, py - 18, ...iso(s.x, s.y), 70, 50) ? s : null;
+}
 
 // Leichname und Ausgänge: hinlaufen genügt, der Rest geschieht von selbst
 function trifftOrt(px, py) {
@@ -63,7 +69,7 @@ function laufeZu(tx, ty) {
 const aufBoden = ([px, py]) => [px / ISO_B + py / ISO_H, py / ISO_H - px / ISO_B];
 
 function tippe(e) {
-  if (zustand.pause || zustand.tot) return;
+  if (zustand.pause || zustand.tot || zustand.uebergang) return;
   const [px, py] = sicht.zurWelt(e.clientX, e.clientY);
   zustand.ziel = trifftGegner(px, py) || null;
   zustand.wunsch = zustand.ziel ? null : trifftBeute(px, py) || null;
@@ -84,7 +90,14 @@ const lasseLos = (e) => {
 
 // Je Bild aufgerufen: solange der Finger liegt, läuft der Held ihm nach
 export function folgeFinger(jetzt) {
-  if (!finger || zustand.pause || zustand.tot || jetzt - finger.seit < GEHALTEN || jetzt - finger.gesucht < TAKT)
+  if (
+    !finger ||
+    zustand.pause ||
+    zustand.tot ||
+    zustand.uebergang ||
+    jetzt - finger.seit < GEHALTEN ||
+    jetzt - finger.gesucht < TAKT
+  )
     return;
   if (finger.von) {
     if (Math.hypot(finger.x - finger.von[0], finger.y - finger.von[1]) < GEZOGEN) {

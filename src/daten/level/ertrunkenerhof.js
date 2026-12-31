@@ -5,6 +5,7 @@ export const ertrunkenerhof = {
   grad: 3,
   groesse: 34,
   start: [6, 7.5],
+  wegstein: [6.5, 17.5],
   umwelt: ['gezeiten'],
   raeume: [
     [3, 4, 8, 7],

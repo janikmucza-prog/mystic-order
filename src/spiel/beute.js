@@ -5,6 +5,7 @@ import { nimmAuf } from './inventar.js';
 import { urteil } from './vergleich.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 import { FARBE_GOLD, FARBE_SELTENHEIT } from '../daten/gegenstaende.js';
+import { flutHier } from './flut.js';
 import { karte, istBoden } from './karte.js';
 import { wuerfle, abstand } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
@@ -27,7 +28,7 @@ export function lasseFallen(m) {
   const art = GEGNER[m.art];
   if (m.elite) return beschenke(m);
   if (Math.random() < (art.beuteChance ?? 1))
-    wirf(m.x, m.y, zufallsGegenstand(art.bonusBeute ? GLUECK : 1, karte.grad), m);
+    wirf(m.x, m.y, zufallsGegenstand(flutHier().glueck * (art.bonusBeute ? GLUECK : 1), karte.grad), m);
   if (Math.random() >= art.goldChance) return;
   legeGold(m, wuerfle(5, art.beuteChance ? 18 : 45));
 }
@@ -40,7 +41,7 @@ export function legeGold(m, gold) {
 // Elite-Gegner lassen immer mehrere gute Stücke fallen, eines davon ist oft selten und manchmal einzigartig
 function beschenke(m) {
   const r = Math.random();
-  const guete = [r < 0.07 ? 3 : r < 0.55 ? 2 : 1, 1];
+  const guete = [r < 0.07 * flutHier().glueck ? 3 : r < 0.55 ? 2 : 1, 1];
   guete.forEach((q, k) => {
     wirf(m.x - 0.4 + k * 0.2, m.y + 0.5 - k, besonderer(q, karte.grad), m);
   });

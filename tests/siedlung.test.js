@@ -6,6 +6,7 @@ import { zustand } from '../src/spiel/zustand.js';
 import { karte } from '../src/spiel/karte.js';
 import { starteSpiel } from '../src/spiel/start.js';
 import { betrete, pruefeAusgang, offeneAusgaenge } from '../src/spiel/level.js';
+import { beginneUebergang, rechneUebergang } from '../src/spiel/uebergang.js';
 import { verletzeHeld } from '../src/spiel/kampf.js';
 import { wirke } from '../src/spiel/faehigkeit.js';
 import { werte } from '../src/spiel/werte.js';
@@ -21,6 +22,10 @@ import { bei } from '../src/kern/ereignisse.js';
 import { LEUTE } from '../src/daten/leute.js';
 import { GRUND } from '../src/daten/gegenstaende.js';
 
+const gehDurch = () => {
+  pruefeAusgang((a) => beginneUebergang({ ...a, art: 'portal' }));
+  while (rechneUebergang(0.05));
+};
 const attrappe = () => {
   const m = new Map();
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), m };
@@ -231,16 +236,16 @@ test('Portalrolle: nach Pfahlheim, zurück an dieselbe Stelle, dann ist das Tor 
   gehe(15, 7);
   benutzen(rolle());
   assert.ok(!rolle());
-  pruefeAusgang();
+  gehDurch();
   assert.equal(karte.id, 'brackwiesen', 'das Tor öffnet sich neben dem Helden');
   const tor = () => offeneAusgaenge().find((a) => a.portal);
   gehe(...tor().ort);
-  pruefeAusgang();
+  gehDurch();
   assert.equal(karte.id, 'pfahlheim');
-  pruefeAusgang();
+  gehDurch();
   assert.equal(karte.id, 'pfahlheim');
   gehe(...tor().ort);
-  pruefeAusgang();
+  gehDurch();
   assert.equal(karte.id, 'brackwiesen');
   assert.deepEqual([zustand.held.x, zustand.held.y], [15, 7]);
   assert.ok(!tor());

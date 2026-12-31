@@ -16,6 +16,8 @@ import { zeichneFigur } from './figurenzeichner.js';
 import { zeichneFlamme, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
 import { zeichneStrahl } from './strahl.js';
+import { zeichneWegstein, wegsteinStuempfe, wegsteinLicht } from './wegstein.js';
+import { imUebergang, zeichneSaeule, zeichneBlende } from './reiselicht.js';
 import { zeichneBann } from './bann.js';
 import { zeichneVisier } from './visier.js';
 import { zeichneAufstieg, zeichneSieg } from './lichtmoment.js';
@@ -67,10 +69,10 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
       () => (zeichneLeichnam(g, { x: l.x, y: l.y, art: 'held' }, seit), zeichneGlimmen(g, ...ort, t)),
     ]);
   }
-  if (!zustand.tot) liste.push([held.x + held.y, () => zeichneFigur(g, held, 'held', t)]);
+  if (!zustand.tot) liste.push([held.x + held.y, () => imUebergang(g, () => zeichneFigur(g, held, 'held', t))]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
-  liste.push(...stehendeZonen(g, t));
+  liste.push(...stehendeZonen(g, t), ...wegsteinStuempfe(g, t));
   for (const d of zustand.diener) liste.push([d.x + d.y, () => zeichneFigur(g, d, d.art, t)]);
   // Rote und gelbe Flammen nutzen das Feuerbild, andere Farben ihren eigenen Schein
   const flamme = thema.glut.startsWith('255') ? null : thema.glut;
@@ -110,7 +112,7 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
   for (const { ort, bild = 'treppe', portal } of offeneAusgaenge())
     liste.push([
       ort[0] + ort[1] - (portal ? 0 : 0.8),
-      () => (portal ? zeichnePortal(g, ...iso(...ort), t) : zeichneObjekt(g, bild, ...iso(...ort))),
+      () => (portal ? zeichnePortal(g, ...iso(...ort), t, zustand.portal?.t) : zeichneObjekt(g, bild, ...iso(...ort))),
     ]);
   liste.sort((a, b) => a[0] - b[0]).forEach((e) => e[1]());
 }
@@ -140,6 +142,7 @@ export function zeichne(t) {
   zeichneNebel(g, sicht, t, thema.wassernebel); // liegt auf dem Wasser, unter den Stegen
   inWelt(() => {
     g.drawImage(boden.bild, boden.x, boden.y, boden.w, boden.h);
+    zeichneWegstein(g, t);
     zeichneUmwelt('boden', g, t);
     zeichneZonen(g, t, 'boden');
     zeichneMarke();
@@ -155,6 +158,7 @@ export function zeichne(t) {
     ...offeneAusgaenge()
       .filter((a) => a.portal)
       .map(portalLicht),
+    ...wegsteinLicht(),
   ];
   zeichneLicht(g, sicht, t, { held, effekte, thema, lichter: alleLichter, umwelt: umweltLicht() });
   zeichneTeilchen(g, sicht, t, thema.teilchen);
@@ -170,5 +174,7 @@ export function zeichne(t) {
     zeichneNamen(g, benannte());
     zeichneBeute(g, zustand.beute, t);
     zeichneTexte(g, zustand.texte);
+    zeichneSaeule(g, t);
   });
+  zeichneBlende(g, sicht);
 }

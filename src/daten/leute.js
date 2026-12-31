@@ -1,6 +1,6 @@
 // Wen und was man in der Siedlung ansprechen kann. Neue Person: Eintrag hier, Bild in bilder/objekte/, Platz im Level unter leute.
 // Felder: name, amt, bild (bilder/objekte/), reden (wechselnde Sätze) und was es dort gibt:
-//   heilt, immer [art] (geht nie aus), auswahl { arten, anzahl } (gewürfelte Ware), faehrt (zu bekannten Orten), lagert (Truhe)
+//   heilt, immer [art] (geht nie aus), auswahl { arten, anzahl } (gewürfelte Ware), fluten (Wahl der Schwierigkeit), lagert (Truhe)
 export const LEUTE = {
   heilerin: {
     name: 'Wenna Kahl',
@@ -38,9 +38,9 @@ export const LEUTE = {
     name: 'Ohm Teek',
     amt: 'Fährmann',
     bild: 'faehrmann',
-    faehrt: true,
+    fluten: true,
     reden: [
-      'Ich bringe dich überall hin, wo du schon einen Fuß hattest. Weiter kennt mein Boot den Weg nicht.',
+      'Wohin du gehst, ist deine Sache, dafür liegen die Steine. Ich sage dir nur, wann das Wasser kommt.',
       'Leise jetzt. Unter uns schläft etwas, und es schläft schlecht.',
       'Das Licht im Leuchtturm brennt seit elf Jahren. Seit elf Jahren hat es keiner angezündet.',
       'Bezahlen? Behalt dein Gold. Bring mir lieber eine Nacht ohne Gesang aus dem Wasser.',

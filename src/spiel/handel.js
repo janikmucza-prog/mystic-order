@@ -5,7 +5,7 @@ import { nimmAuf, passt } from './inventar.js';
 import { AUSLAGE, nimmAus, richteEin } from './fachwerk.js';
 import { LEUTE } from '../daten/leute.js';
 import { GRUND } from '../daten/gegenstaende.js';
-import { LEVEL } from '../daten/level/verzeichnis.js';
+import { gradVon } from './flut.js';
 import { wuerfle } from '../kern/mathe.js';
 import { melde } from '../kern/ereignisse.js';
 
@@ -24,7 +24,7 @@ const lager = new Map(); // Händler -> gewürfelte Ware
 export const raeumeLager = () => lager.clear();
 
 // Die Händler führen, was zu den gefährlichsten Orten passt, die man schon kennt
-const erreichterGrad = () => Math.max(1, ...[...zustand.entdeckt].map((id) => LEVEL[id].grad || 1));
+const erreichterGrad = () => Math.max(1, ...[...zustand.entdeckt].map(gradVon));
 
 function wuerfleWare({ arten, anzahl }) {
   const grad = erreichterGrad();

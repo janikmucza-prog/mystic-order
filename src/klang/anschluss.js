@@ -70,6 +70,8 @@ export function starteKlang() {
   bei('losgerissen', () => spieleGeraeusch('losgerissen'));
   bei('befreit', () => spieleGeraeusch('befreit'));
   for (const ruf of ['gerufen', 'befehl']) bei(ruf, (w) => stimme({ ...zustand.held, art: w.art }, true));
+  bei('steinwach', () => spieleGeraeusch('befreit'));
+  bei('uebergang', () => spieleGeraeusch('portal'));
   bei('stufe', () => spieleGeraeusch('stufe'));
   bei('aufgehoben', (l) => spieleGeraeusch(l.gold ? 'gold' : 'fund'));
   // Fällt mehreres zugleich, klingt eines nach dem anderen

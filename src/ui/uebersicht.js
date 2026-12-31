@@ -3,6 +3,7 @@ import { zustand } from '../spiel/zustand.js';
 import { karte } from '../spiel/karte.js';
 import { gesehen, nummer } from '../spiel/erkundung.js';
 import { offeneAusgaenge } from '../spiel/level.js';
+import { steinHier, istWach } from '../spiel/wegstein.js';
 import { leichenHier } from '../spiel/tod.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 import { backe } from '../kern/leinwand.js';
@@ -94,6 +95,11 @@ function zeichneOrte() {
     if (!a.portal && !bekannt.has(nummer(Math.floor(x), Math.floor(y)))) continue;
     zeichen(x, y, a.portal ? '#7fb4ff' : '#e6c46a', 6);
     schrift(x, y, LEVEL[a.nach].name, a.portal ? '#a9ccff' : '#e6c46a');
+  }
+  const s = steinHier();
+  if (s && bekannt.has(nummer(Math.floor(s.x), Math.floor(s.y)))) {
+    zeichen(s.x, s.y, istWach(karte.id) ? '#7fc4ff' : '#6b6a70', 7);
+    schrift(s.x, s.y, 'Wegstein', istWach(karte.id) ? '#a9d8ff' : '#a3a1a6');
   }
   for (const l of leichenHier()) zeichen(l.x, l.y, '#d8483a', 6);
   zeichen(zustand.held.x, zustand.held.y, '#fff', 5);

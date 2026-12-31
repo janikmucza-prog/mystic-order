@@ -5,6 +5,7 @@ export const pfahlheim = {
   sicher: true,
   groesse: 27,
   start: [12.4, 15.6],
+  wegstein: [16.4, 13.4],
   portal: { ort: [10.4, 10.6], an: [11.8, 11.9] },
   ruhe: [10, 16.3],
   raeume: [

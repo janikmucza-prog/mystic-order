@@ -16,7 +16,7 @@ export function oeffnePortal() {
     ort = [x, y];
     break;
   }
-  zustand.portal = { level: karte.id, ort, zurueck: [held.x, held.y] };
+  zustand.portal = { level: karte.id, ort, zurueck: [held.x, held.y], t: 0 };
 }
 
 // Das Tor als Ausgang des betretenen Levels, siehe offeneAusgaenge in level.js

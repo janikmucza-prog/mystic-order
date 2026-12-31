@@ -20,9 +20,12 @@ import { bewegeHeld, verfolge, erhole } from './spiel/bewegung.js';
 import { rechneSchlag } from './spiel/schlag.js';
 import { bewegeGegner } from './spiel/gegner.js';
 import { pruefeAusgang } from './spiel/level.js';
+import { rechneUebergang, beginneUebergang } from './spiel/uebergang.js';
+import { pruefeWegstein } from './spiel/wegstein.js';
 import { erkunde } from './spiel/erkundung.js';
 import { rechneUmwelt } from './spiel/umwelt.js';
 import { karte } from './spiel/karte.js';
+import { flutHier } from './spiel/flut.js';
 import { sammleEin } from './spiel/beute.js';
 import { bei } from './kern/ereignisse.js';
 import { zeichne } from './grafik/szene.js';
@@ -43,6 +46,7 @@ import { zeigeTitel, zeigeMoment } from './ui/titel.js';
 import { starteMenue, aktualisiereMenueknopf } from './ui/menue.js';
 import { starteKoennen, aktualisiereKoennen } from './ui/koennen.js';
 import { zeige, schliesse } from './ui/tafel.js';
+import { zeigeWeltkarte } from './ui/weltkarte.js';
 import { besuche } from './ui/besuch.js';
 import { starteKlang, hoereSchritte, hoereOrt } from './klang/anschluss.js';
 import { ladeTon } from './ui/ton.js';
@@ -95,6 +99,9 @@ bei('losgerissen', (w) => zeigeMoment(w.name, 'hat sich losgerissen!', 'sieg'));
 bei('befreit', ({ w, neu }) =>
   zeigeMoment(`${w.name} ist frei`, neu ? 'Sein Dank bleibt bei dir' : 'Es dreht sich noch einmal um', 'aufstieg'),
 );
+bei('steinwach', () => zeigeMoment('Wegstein erwacht', 'Von jedem anderen aus kommst du hierher', 'aufstieg'));
+bei('wegstein', () => zeigeWeltkarte(true));
+bei('flut', (f) => zeigeMoment(`Die ${f.name} kommt`, 'Sprich in Pfahlheim mit Ohm Teek', 'fund'));
 bei('befreit', schliesse);
 bei('portal', schliesse);
 bei('besuch', besuche);
@@ -116,7 +123,8 @@ if (zustand.tot) zeigeTod(zurKlassenwahl);
 
 function zeigeOrt() {
   const wer = zustand.klasse ? `${zustand.name}, ${klassenname()}` : klassenname();
-  document.querySelector('#top small').textContent = `${wer} · ${karte.name}`;
+  document.querySelector('#top small').textContent =
+    `${wer} · ${karte.name}${zustand.flut ? ` · ${flutHier().name}` : ''}`;
 }
 
 // Der laufende Schlag zuerst, dann was vorgemerkt ist, sonst der Grundangriff auf das Ziel oder der Weg dorthin
@@ -132,11 +140,15 @@ function greifeAn(dt) {
   } else verfolge(dt);
 }
 
+const durchsTor = (a) => beginneUebergang({ ...a, art: 'portal' });
+
 function rechne(dt) {
+  if (rechneUebergang(dt)) return;
   bewegeHeld(dt);
   hoereSchritte();
   erkunde();
-  pruefeAusgang();
+  pruefeAusgang(durchsTor);
+  pruefeWegstein();
   pruefeBesuch();
   pruefeLeichen();
   pruefeSchaetze();
@@ -158,6 +170,7 @@ function lasseVergehen(dt) {
   for (const f of zustand.effekte) f.t += (dt * 1.5) / (f.lang || 1);
   for (const l of zustand.gefallene) l.t += dt;
   if (zustand.tot) zustand.tot.t += dt;
+  if (zustand.portal) zustand.portal.t += dt;
   for (const n of zustand.texte) n.t -= dt;
   zustand.gefallene = zustand.gefallene.filter((l) => l.t < LIEGT);
   zustand.effekte = zustand.effekte.filter((f) => f.t < 1);

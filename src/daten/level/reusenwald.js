@@ -5,6 +5,7 @@ export const reusenwald = {
   grad: 4,
   groesse: 34,
   start: [6.5, 7.5],
+  wegstein: [16.5, 26.5],
   umwelt: ['fallen'],
   kreise: [
     [6.5, 7, 2.7],

@@ -15,6 +15,7 @@ const LEERES_LEVEL = {
   dornen: [],
   umwelt: [],
   mitte: null,
+  wegstein: null,
   leute: [],
   rudel: [],
   elite: [],
@@ -25,10 +26,11 @@ const LEERES_LEVEL = {
 };
 
 // saat entscheidet, wie ein Level mit Bauplan diesmal aussieht
-export function ladeKarte(id, saat = 1) {
+// aufschlag: so viele Schwierigkeitsgrade mehr, siehe daten/fluten.js
+export function ladeKarte(id, saat = 1, aufschlag = 0) {
   const l = LEVEL[id];
   const gebaut = l.bauplan ? baueHoehle(l, saat) : { felder: grundriss(l) };
-  Object.assign(karte, LEERES_LEVEL, l, gebaut, { id });
+  Object.assign(karte, LEERES_LEVEL, l, gebaut, { id, grad: (l.grad || 1) + aufschlag });
 }
 
 export const feldBei = (x, y) => karte.felder[Math.floor(y)]?.[Math.floor(x)];

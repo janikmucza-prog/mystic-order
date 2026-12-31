@@ -4,6 +4,7 @@ export const brackwiesen = {
   thema: 'marsch',
   groesse: 34,
   start: [7, 8],
+  wegstein: [18.5, 27.5],
   kreise: [
     [7, 8, 3.2],
     [15, 7, 3.4],

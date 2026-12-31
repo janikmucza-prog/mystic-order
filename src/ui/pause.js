@@ -2,6 +2,8 @@
 import { zustand } from '../spiel/zustand.js';
 import { el, knopf } from './bausteine.js';
 import { oeffne, schliesse, zeige, istOffen, kopfzeile } from './tafel.js';
+import { zeigeWeltkarte } from './weltkarte.js';
+import { reise } from './reise.js';
 import { tonknopf } from './ton.js';
 import { schalter } from './einstellungen.js';
 import { starteProbe } from './leistung.js';
@@ -27,6 +29,7 @@ function ansicht() {
   const teil = el('div', 'pause');
   teil.append(
     knopf('Weiterspielen', 'act gross', schliesse),
+    knopf('Weltkarte', 'act', () => zeigeWeltkarte(false)),
     tonknopf(zeige),
     schalter('steuerkreuz', 'Steuerkreuz', zeige),
     schalter('messer', 'Bilder je Sekunde', zeige),
@@ -37,7 +40,7 @@ function ansicht() {
   const hilfe = el('div', 'info');
   for (const [wort, text] of HILFE) hilfe.append(el('p', null, `<b>${wort}:</b> ${text}`));
   teil.append(hilfe);
-  return [kopfzeile('Pause'), teil];
+  return [kopfzeile('Pause'), teil, reise(schliesse)];
 }
 
 export function startePause(hinaus) {

@@ -3,6 +3,7 @@ import { zustand, sage } from './zustand.js';
 import { werte, heileGanz, noetigeErfahrung, haerteVon, FLUCH } from './werte.js';
 import { karte } from './karte.js';
 import { stirb } from './tod.js';
+import { oeffneNaechste } from './flut.js';
 import { erschuettere, spuere, wirfNieder } from './treffer.js';
 import { lasseFallen } from './beute.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
@@ -30,7 +31,8 @@ function feiere(m) {
 
 // Der erste Sieg über einen Elite-Gegner oder Endgegner bringt einen Punkt für den Fähigkeitenbaum
 function belohne(m) {
-  const wer = m.elite?.name ?? (istEndgegner(m) && m.art);
+  const name = m.elite?.name ?? (istEndgegner(m) && m.art);
+  const wer = name && (zustand.flut ? `${zustand.flut}-${name}` : name); // jede Flut belohnt noch einmal
   if (!wer || zustand.bezwungen.has(wer)) return;
   zustand.bezwungen.add(wer);
   zustand.koennenpunkte++;
@@ -55,6 +57,7 @@ export function besiege(m, gebannt = false) {
   zustand.gegner.splice(zustand.gegner.indexOf(m), 1);
   if (!gebannt) melde('gefallen', m);
   belohne(m);
+  if (GEGNER[m.art].verhalten === 'herz') oeffneNaechste();
   feiere(m);
   if (!m.gerufen && !m.wesen) lasseFallen(m);
   if (zustand.ziel === m) zustand.ziel = null;

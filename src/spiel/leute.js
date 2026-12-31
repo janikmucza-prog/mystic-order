@@ -14,6 +14,7 @@ export function pruefeBesuch() {
   const { besuch, held } = zustand;
   if (!besuch || Math.hypot(besuch.x - held.x, besuch.y - held.y) > NAH) return;
   Object.assign(zustand, { besuch: null, pfad: [], marke: null });
+  if (besuch.id === 'wegstein') return melde('wegstein');
   if (LEUTE[besuch.id].heilt) heileGanz();
   melde('besuch', besuch.id);
 }

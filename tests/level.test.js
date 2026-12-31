@@ -37,6 +37,7 @@ function pruefeOrt(id) {
     ...l.dornen,
     ...l.ausgaenge.map((a) => a.ort),
     ...l.leute,
+    ...(l.wegstein ? [l.wegstein] : []),
   ];
   if (l.sicher) orte.push(l.ruhe, l.portal.ort, l.portal.an);
   for (const o of orte) assert.ok(istBoden(o[0], o[1]) && weg({ x, y }, o[0], o[1]).length, `${id}: ${o}`);

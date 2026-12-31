@@ -1,6 +1,7 @@
 // Spielstand sichern und laden. Gespeichert wird je Figur, was sie besitzt und kann, nicht wo die Gegner stehen.
 import { zustand } from './zustand.js';
 import { packeErkundung, packeErkundungAus } from './erkundung.js';
+import { steineAus } from './wegstein.js';
 import { istEndgueltig } from './tod.js';
 import { alleFaehigkeiten } from './koennen.js';
 import { BEUTEL, TRUHE, richteEin } from './fachwerk.js';
@@ -10,7 +11,7 @@ import { LEVEL } from '../daten/level/verzeichnis.js';
 
 const FASSUNG = 1; // erhöhen, wenn sich der Aufbau ändert, und alte Stände in stelleHer umrechnen
 const SCHLUESSEL = 'mystic-order-stand-';
-const ZAHLEN = ['stufe', 'erfahrung', 'punkte', 'gold'];
+const ZAHLEN = ['stufe', 'erfahrung', 'punkte', 'gold', 'flut', 'flutFrei'];
 
 // Nur das Besondere eines Gegenstands wird gemerkt, der Rest kommt aus GRUND. So wirken neue Werte auch auf alte Funde.
 // ort: Platz im Beutel, einzig: Kennung eines einzigartigen Stücks
@@ -46,6 +47,7 @@ export function packe() {
     truhe: zustand.truhe.map(packeEin),
     leichen: zustand.leichen.map((l) => ({ angelegt: jePlatz(l.angelegt, packeEin) })),
     entdeckt: [...zustand.entdeckt],
+    wegsteine: [...zustand.wegsteine],
     erkundet: packeErkundung(),
     rang: { ...zustand.rang },
     koennenpunkte: zustand.koennenpunkte,
@@ -92,6 +94,7 @@ export function stelleHer(stand) {
   stelleKoennenHer(stand);
   stelleWesenHer(stand);
   zustand.entdeckt = new Set((stand.entdeckt || []).filter((id) => LEVEL[id]));
+  zustand.wegsteine = new Set(stand.wegsteine ?? steineAus(zustand.entdeckt));
 }
 
 // Der Platz einer Figur im Speicher. Ohne Speicher oder Kennung bleibt alles nur bis zum Schließen.

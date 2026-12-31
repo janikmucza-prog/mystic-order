@@ -1,5 +1,5 @@
 // Anmeldung aller Level in der Reihenfolge der Reise. Neues Level: eigene Datei schreiben, hier eintragen, einen Ausgang dorthin legen.
-// Felder: name, thema (grafik/themen/), grad (Schwierigkeit, sonst 1), groesse, start [x, y],
+// Felder: name, thema (grafik/themen/), grad (Schwierigkeit, sonst 1), groesse, start [x, y], wegstein [x, y] (Reisepunkt, braucht 1,5 Felder Platz),
 //   Gelände (Formen siehe spiel/grundriss.js): raeume [x, y, breite, hoehe], kreise [x, y, r], ringe [x, y, r, breite],
 //   wege [breite, [x, y], [x, y], ...], loecher [x, y, r], bloecke [x, y] (Mauer im Raum),
 //   fackeln [x, y], objekte [x, y, art, sperrradius], kulisse [x, y, art] (außerhalb des Geländes),

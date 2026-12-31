@@ -19,9 +19,17 @@ function spalt(g, t, weite) {
   g.closePath();
 }
 
-export function zeichnePortal(g, x, y, t) {
+// Erst ein senkrechter Riss, der dann aufspringt. seit: Sekunden seit dem Öffnen
+function reisseAuf(g, seit) {
+  const hoch = Math.min(1, seit / 0.35);
+  const p = Math.max(0, Math.min(1, (seit - 0.3) / 0.55));
+  g.scale(0.06 + 0.94 * (1 - (1 - p) ** 3) + Math.sin(p * Math.PI) * 0.22, hoch);
+}
+
+export function zeichnePortal(g, x, y, t, seit = 9) {
   g.save();
   g.translate(x, y - 6);
+  if (seit < 1) reisseAuf(g, seit);
   oval(g, 0, 6, 34, 15, 'rgba(255,150,50,.16)');
   g.globalCompositeOperation = 'lighter';
   g.globalAlpha = 0.5 + Math.sin(t * 4) * 0.06;

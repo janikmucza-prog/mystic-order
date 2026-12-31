@@ -5,6 +5,7 @@ export const leuchtturmkeller = {
   grad: 6,
   groesse: 34,
   start: [17, 4.6],
+  wegstein: [25.5, 17],
   umwelt: ['leuchtfeuer'],
   mitte: [17, 17],
   kreise: [

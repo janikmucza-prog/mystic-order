@@ -5,6 +5,7 @@ export const krustenpfad = {
   grad: 2,
   groesse: 34,
   start: [6, 7.5],
+  wegstein: [19.5, 15.5],
   umwelt: ['bruch'],
   kreise: [
     [6, 6.5, 2.7],

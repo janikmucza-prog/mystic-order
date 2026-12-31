@@ -16,7 +16,7 @@ const ARM = 1.6; // Felder, in denen ein Nahkämpfer weiterschlägt
 let griff = null; // { nr, id, x, y, dx, dy, seit, gezielt, dauernd }
 
 const zielbar = (id) => FAEHIGKEITEN[id].reichweite > AB;
-const bereit = () => !zustand.pause && !zustand.tot;
+const bereit = () => !zustand.pause && !zustand.tot && !zustand.uebergang;
 
 function loese(id) {
   if (zustand.held.schlaegt) zustand.vorgemerkt = id;
@@ -34,7 +34,7 @@ function zielpunkt({ id, dx, dy }) {
 function fasse(b, nr, e) {
   e.preventDefault();
   const { s: id } = b.dataset;
-  if (!id || griff) return;
+  if (!id || griff || !bereit()) return;
   griff = { nr: e.pointerId, id, x: e.clientX, y: e.clientY, dx: 0, dy: 0, seit: performance.now(), dauernd: !nr };
   if (!zielbar(id)) loese(id);
 }

@@ -5,7 +5,6 @@ import { klassenname } from '../spiel/held.js';
 import { leiste } from '../spiel/leiste.js';
 import * as inventar from '../spiel/inventar.js';
 import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
-import { reise } from './reise.js';
 import { tonknopf } from './ton.js';
 import { BEUTEL } from '../spiel/fachwerk.js';
 import { el, knopf } from './bausteine.js';
@@ -105,7 +104,7 @@ function ansicht() {
   const hinweis = el('p', 'hinweis', speichert() ? SICHER : UNSICHER);
   const kopf = kopfzeile(`${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`);
   kopf.lastChild.before(tonknopf(zeige));
-  return [kopf, spalten, hinweis, reise(schliesse)];
+  return [kopf, spalten, hinweis];
 }
 
 // Der Knopf leuchtet, solange Attributpunkte frei sind

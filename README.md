@@ -57,7 +57,11 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   Stücken. Jede Stufe klingt anders, wenn sie fällt, Seltenes leuchtet als Lichtsäule
 - Beute am Boden mit Namen auf Knopfdruck. Gold und Tränke fliegen dem Helden zu, Gewöhnliches bleibt liegen, bis man es
   antippt
-- Reiseliste im Menü, um jeden Ort direkt anzusehen
+- Wegsteine in sieben Gebieten: Einmal betreten, erwachen sie, danach reist man über die Weltkarte von Stein zu Stein.
+  Tore reißen sichtbar auf und verschlingen den Helden, statt ihn sofort zu versetzen
+- Drei Fluten als Schwierigkeitsgrade: Ebbe, Flut, Sturmflut. Der Sieg über das Herz der Lauge öffnet die nächste,
+  mit stärkeren Gegnern, besserer Beute und neuen Fähigkeitspunkten
+- Reiseliste in der Pause, um jeden Ort direkt anzusehen (nur für den Entwurf)
 - Gegner lassen Gold und Gegenstände fallen
 - Menü für Charakter und Beutel: verschieden große Stücke im Raster, grüne Pfeile an allem, was besser ist, und beim
   Antippen der genaue Vergleich mit dem Angelegten
