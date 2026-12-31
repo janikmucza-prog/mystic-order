@@ -14,7 +14,7 @@ src/grafik/figuren/  Baupläne der 3D Figuren und ihre Bildspeicher
 src/grafik/figuren/klassen/  Baupläne der sechs spielbaren Klassen
 src/ui/              Leiste, Menü, Eingabe, Symbole
 tests/               Tests der Spielregeln
-werkzeuge/           Prüfung des Aufbaus
+werkzeuge/           Prüfung des Aufbaus, Bilderzeugung
 ```
 
 ## Wer darf wen kennen

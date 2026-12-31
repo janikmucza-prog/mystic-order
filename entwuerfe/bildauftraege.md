@@ -1,6 +1,6 @@
 # Bildaufträge für den Bildgenerator
 
-Fertige Texte für den Cloudflare-Worker. Alle Motive sind eigene Entwürfe für Mystic Order.
+Fertige Texte für FLUX.2 klein über Cloudflare Workers AI. `werkzeuge/erzeuge-bilder.js` liest sie direkt aus dieser Datei. Alle Motive sind eigene Entwürfe für Mystic Order.
 In Aufträgen keine Spiele, Marken oder Künstler nennen. Englisch, weil Bildmodelle das meist genauer umsetzen.
 
 ## Grundstil für Figuren (an jeden Figurenauftrag anhängen)
