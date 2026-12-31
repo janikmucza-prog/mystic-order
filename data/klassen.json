@@ -1,0 +1,19 @@
+{
+  "glockenschmied": {
+    "name": "Glockenschmied",
+    "attribute": { "str": 30, "ges": 15, "vit": 30, "ene": 10 },
+    "leben": 65,
+    "mana": 12,
+    "lebenProStufe": 3,
+    "manaProStufe": 1,
+    "lebenProVit": 4,
+    "manaProEne": 1.5,
+    "lebenRegen": 0.5,
+    "manaRegen": 0.6,
+    "blockGrund": 0.2,
+    "tempo": 3.6,
+    "angriff": { "pause": 0.75, "reichweite": 1.35, "animation": 0.35 },
+    "startAusruestung": ["schmiedehammer", "kupferschild", "lederschuerze"],
+    "startBeutel": ["lebenstrank", "lebenstrank", "lebenstrank", "manatrank"]
+  }
+}

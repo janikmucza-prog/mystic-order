@@ -1,23 +1,34 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
-<title>Aschegruft</title>
-<meta name="claude:search" content="Optik-Entwurf für ein düsteres Action-Rollenspiel im Browser mit schräger Draufsicht. Antippen zum Laufen, Angriffsknöpfe, Inventar, Lebens- und Manakugel. Für das iPad gedacht, im Stil klassischer Dungeon-Crawler.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="css/basis.css">
-<link rel="stylesheet" href="css/menue.css">
-</head><body>
-<canvas id="c"></canvas><div id="vig"></div>
-<div id="top"><div><b>ASCHEGRUFT</b><small>Optik-Entwurf · Tippe auf den Boden zum Laufen</small></div><button id="inv">CHARAKTER &amp; BEUTEL</button></div>
-<div id="panel"></div>
-<div id="bar">
-<div class="orb" style="margin-right:auto"><i id="hp" style="height:82%;background:radial-gradient(#e0362c,#5a0808)"></i><span>Leben</span></div>
-<button class="sk" data-s="hieb" aria-label="Hieb"><canvas width="96" height="96" data-i="hieb"></canvas><u></u></button>
-<button class="sk" data-s="feuer" aria-label="Feuerring"><canvas width="96" height="96" data-i="feuer"></canvas><u></u></button>
-<button class="sk" data-s="frost" aria-label="Frostnova"><canvas width="96" height="96" data-i="frost"></canvas><u></u></button>
-<button class="sk" data-s="trank" aria-label="Heiltrank"><canvas width="96" height="96" data-i="trank"></canvas><u></u></button>
-<div class="orb" style="margin-left:auto"><i id="mp" style="height:70%;background:radial-gradient(#3a6fe0,#0a1650)"></i><span>Mana</span></div>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mystic Order</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Düsteres Action-Rollenspiel fürs iPad. Schritt 1: Glockenschmied in den Brackwiesen.">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="risse"></div>
+<div id="kopf">
+  <div><b>MYSTIC ORDER</b><small id="ort"></small></div>
+  <nav><button id="karteKnopf">Karte</button><button id="tascheKnopf">Tasche</button></nav>
 </div>
-<div id="xp"><i></i></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script type="module" src="src/main.js"></script>
-</body></html>
+<canvas id="uebersicht" hidden></canvas>
+<div class="saeule" id="lebenSaeule" aria-label="Leben"><i></i><span></span></div>
+<div class="saeule" id="manaSaeule" aria-label="Mana"><i></i><span></span></div>
+<div id="erfahrung"><i></i></div>
+<div id="knoepfe">
+  <button class="siegel gross" data-angriff aria-label="Angriff"><canvas width="96" height="96" data-symbol="angriff"></canvas></button>
+  <button class="siegel f1" data-fertigkeit="droehnhieb" aria-label="Dröhnhieb"><canvas width="96" height="96" data-symbol="droehnhieb"></canvas></button>
+  <button class="siegel f2" data-fertigkeit="grundton" aria-label="Grundton"><canvas width="96" height="96" data-symbol="grundton"></canvas></button>
+  <button class="siegel f3" data-fertigkeit="glutbeschlag" aria-label="Glutbeschlag"><canvas width="96" height="96" data-symbol="glutbeschlag"></canvas></button>
+  <button class="siegel t1" data-trank="leben" aria-label="Lebenstrank"><canvas width="96" height="96" data-symbol="lebenstrank"></canvas><em></em></button>
+  <button class="siegel t2" data-trank="mana" aria-label="Manatrank"><canvas width="96" height="96" data-symbol="manatrank"></canvas><em></em></button>
+</div>
+<div id="tod" hidden><h2>Du bist gefallen</h2><p>Ein Zehntel deines Goldes ist verloren.</p><button id="aufstehen" class="tat">Zurück zum Eingang</button></div>
+<div id="tasche" hidden></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

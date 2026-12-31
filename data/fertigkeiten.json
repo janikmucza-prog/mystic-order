@@ -1,0 +1,14 @@
+{
+  "wachstum": { "schadenJePunkt": 0.18, "manaJePunkt": 0.05 },
+  "liste": {
+    "droehnhieb": {
+      "name": "Dröhnhieb", "baum": "Hammer", "ziel": "flaeche", "mana": 3,
+      "faktor": 1.4, "reichweite": 3, "radius": 1.5, "betaeubung": 0.8, "pause": 0.9
+    },
+    "grundton": { "name": "Grundton", "baum": "Klang", "ziel": "selbst", "mana": 0, "schadensbonus": 0.15 },
+    "glutbeschlag": {
+      "name": "Glutbeschlag", "baum": "Schmiede", "ziel": "selbst", "mana": 5,
+      "dauer": 12, "feuer": [2, 4]
+    }
+  }
+}

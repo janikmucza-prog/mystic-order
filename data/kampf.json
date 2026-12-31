@@ -1,0 +1,13 @@
+{
+  "ticksProSekunde": 25,
+  "treffer": { "min": 0.05, "max": 0.95 },
+  "kritisch": { "faktor": 2, "maxChance": 0.75 },
+  "block": { "max": 0.75, "anteilBeimLaufen": 0.3333 },
+  "physischeReduktionMax": 0.5,
+  "widerstandMax": 0.75,
+  "trefferreaktion": { "anteilLeben": 0.0833, "sekunden": 0.25 },
+  "brand": { "anteil": 0.3, "sekunden": 2 },
+  "todGoldverlust": 0.1,
+  "erfahrung": { "freieStufen": 5, "abzugJeStufe": 0.1, "minimum": 0.05 },
+  "stufe": { "attributpunkte": 5, "fertigkeitspunkte": 1, "maximum": 99 }
+}

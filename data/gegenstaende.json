@@ -1,0 +1,34 @@
+{
+  "plaetze": {
+    "helm": "Kopf", "amulett": "Amulett", "haupthand": "Haupthand", "ruestung": "Rüstung",
+    "nebenhand": "Nebenhand", "handschuhe": "Handschuhe", "ring1": "Ring", "stiefel": "Stiefel", "ring2": "Ring"
+  },
+  "beutelGroesse": 40,
+  "streuungNormal": 0.1,
+  "traenke": { "sekunden": 5, "leben": 60, "mana": 40 },
+  "grund": {
+    "schmiedehammer": { "name": "Schmiedehammer", "symbol": "hammer", "platz": "haupthand", "schaden": [4, 9] },
+    "glockenhammer": { "name": "Glockenhammer", "symbol": "hammer", "platz": "haupthand", "schaden": [5, 13] },
+    "nietaxt": { "name": "Nietaxt", "symbol": "axt", "platz": "haupthand", "schaden": [3, 14] },
+    "kupferschild": { "name": "Kupferschild", "symbol": "schild", "platz": "nebenhand", "verteidigung": 8 },
+    "schieferschild": { "name": "Schieferschild", "symbol": "schild", "platz": "nebenhand", "verteidigung": 14 },
+    "lederkappe": { "name": "Lederkappe", "symbol": "helm", "platz": "helm", "verteidigung": 5 },
+    "lederschuerze": { "name": "Lederschürze", "symbol": "ruestung", "platz": "ruestung", "verteidigung": 8 },
+    "bronzeplatten": { "name": "Bronzeplatten", "symbol": "ruestung", "platz": "ruestung", "verteidigung": 22 },
+    "russhandschuhe": { "name": "Rußhandschuhe", "symbol": "handschuhe", "platz": "handschuhe", "verteidigung": 3 },
+    "nagelstiefel": { "name": "Nagelstiefel", "symbol": "stiefel", "platz": "stiefel", "verteidigung": 4 },
+    "ring": { "name": "Ring", "symbol": "ring", "platz": "ring", "nurMagisch": true },
+    "amulett": { "name": "Amulett", "symbol": "amulett", "platz": "amulett", "nurMagisch": true },
+    "lebenstrank": { "name": "Lebenstrank", "symbol": "lebenstrank", "trank": "leben" },
+    "manatrank": { "name": "Manatrank", "symbol": "manatrank", "trank": "mana" }
+  },
+  "affixe": {
+    "str": { "name": "Stärke", "zusatz": "des Ochsen", "von": 2, "bis": 6 },
+    "ges": { "name": "Geschick", "zusatz": "der Reiherin", "von": 2, "bis": 6 },
+    "vit": { "name": "Vitalität", "zusatz": "der Salzeiche", "von": 2, "bis": 6 },
+    "ene": { "name": "Energie", "zusatz": "der Tiefe", "von": 2, "bis": 6 },
+    "leben": { "name": "Leben", "zusatz": "des Atems", "von": 3, "bis": 8 },
+    "verteidigung": { "name": "Verteidigung", "zusatz": "der Kruste", "von": 2, "bis": 8 }
+  },
+  "anzahlAffixe": { "magisch": [1, 2], "selten": [3, 6] }
+}

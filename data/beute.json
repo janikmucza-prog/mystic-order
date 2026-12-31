@@ -1,0 +1,6 @@
+{
+  "dropChance": 0.38,
+  "kategorien": { "ausruestung": 0.55, "gold": 0.25, "traenke": 0.13 },
+  "qualitaet": { "selten": 0.02, "magisch": 0.16667 },
+  "goldJeStufe": [3, 8]
+}

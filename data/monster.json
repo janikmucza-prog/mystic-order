@@ -1,0 +1,30 @@
+{
+  "basis": {
+    "leben": [12, 4, 0.55],
+    "schaden": [2, 0.9, 0.012],
+    "streuung": 0.25,
+    "verteidigung": [10, 8],
+    "angriffswert": [20, 10],
+    "erfahrung": [8, 3, 0.6]
+  },
+  "weckRadius": 7,
+  "rollen": {
+    "schwaermer": { "leben": 0.5 },
+    "brecher": { "leben": 1.8 },
+    "schuetze": { "leben": 0.7 }
+  },
+  "arten": {
+    "solekriecher": {
+      "name": "Solekriecher", "rolle": "schwaermer", "breite": 0.55, "tempo": 2.4, "gruppe": [8, 12],
+      "angriff": { "reichweite": 1.0, "ausholen": 0.35, "pause": 1.3, "schaden": 1 }
+    },
+    "krustentraeger": {
+      "name": "Krustenträger", "rolle": "brecher", "breite": 1.05, "tempo": 1.3, "gruppe": [1, 2],
+      "angriff": { "reichweite": 1.5, "ausholen": 0.9, "pause": 2.6, "schaden": 2.2, "flaeche": 1.4 }
+    },
+    "waagenschuetze": {
+      "name": "Waagenschütze", "rolle": "schuetze", "breite": 0.65, "tempo": 1.9, "gruppe": [2, 3],
+      "angriff": { "reichweite": 6.5, "ausholen": 0.6, "pause": 2.2, "schaden": 1, "geschoss": 7, "flieht": 2.8 }
+    }
+  }
+}

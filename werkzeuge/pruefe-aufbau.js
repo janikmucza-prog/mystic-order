@@ -1,35 +1,47 @@
-// Wächter gegen Spaghetticode: Schichten, Dateilänge und Kopfkommentar.
+// Wächter gegen Spaghetticode: Schichten, Dateilänge, Kopfkommentar, keine Oberfläche in den Regeln.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, dirname, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 
 const MAX_ZEILEN = 300;
-// Wer darf von wem importieren
+const REGELN = ['core', 'mapgen', 'entities', 'items', 'loot', 'combat', 'skills', 'ai', 'spiel'];
+// Wer darf aus welcher Schicht importieren (außer aus sich selbst)
 const ERLAUBT = {
-  kern: ['kern'],
-  daten: ['daten', 'kern'],
-  spiel: ['spiel', 'daten', 'kern'],
-  grafik: ['grafik', 'spiel', 'daten', 'kern'],
-  ui: ['ui', 'grafik', 'spiel', 'daten', 'kern'],
+  core: [],
+  mapgen: ['core'],
+  entities: ['core', 'mapgen', 'combat/formeln'],
+  items: ['core', 'entities'],
+  loot: ['core', 'entities', 'items'],
+  combat: ['core', 'entities', 'loot'],
+  skills: ['core', 'entities', 'combat'],
+  ai: ['core', 'entities', 'combat', 'mapgen'],
+  spiel: REGELN,
+  grafik: ['core', 'mapgen', 'entities'],
+  ui: [...REGELN, 'grafik'],
 };
 
 const dateien = (ordner) =>
   readdirSync(ordner).flatMap((n) => {
     const p = join(ordner, n);
-    return statSync(p).isDirectory() ? dateien(p) : p.endsWith('.js') ? [p] : [];
+    return statSync(p).isDirectory() ? dateien(p) : p.endsWith('.ts') ? [p] : [];
   });
 
 const fehler = [];
 for (const datei of dateien('src')) {
   const text = readFileSync(datei, 'utf8');
-  const schicht = relative('src', datei).split('/')[0];
+  const teile = relative('src', datei).split('/');
+  const schicht = teile.length > 1 ? teile[0] : null; // main.ts darf alles
   if (text.split('\n').length > MAX_ZEILEN) fehler.push(`${datei}: länger als ${MAX_ZEILEN} Zeilen`);
   if (!text.startsWith('//')) fehler.push(`${datei}: Kopfkommentar fehlt`);
-  if (['spiel', 'daten'].includes(schicht) && /\b(document|window)\./.test(text))
-    fehler.push(`${datei}: Spiellogik darf die Oberfläche nicht kennen`);
-  for (const [, ziel] of text.matchAll(/from '(\.[^']+)'/g)) {
-    const zielSchicht = relative('src', resolve(dirname(datei), ziel)).split('/')[0];
-    if (ERLAUBT[schicht] && !ERLAUBT[schicht].includes(zielSchicht))
-      fehler.push(`${datei}: ${schicht} darf nicht aus ${zielSchicht} importieren`);
+  if (REGELN.includes(schicht) && /\b(document|window)\.|Math\.random/.test(text))
+    fehler.push(`${datei}: Regeln kennen weder Oberfläche noch Math.random`);
+  for (const [, ziel] of text.matchAll(/(?:from|import) '([^']+)'/g)) {
+    if (ziel === 'three' && schicht !== 'grafik') fehler.push(`${datei}: three.js nur in grafik/`);
+    if (!ziel.startsWith('.')) continue;
+    const pfad = relative('src', resolve(dirname(datei), ziel));
+    if (!schicht || pfad.startsWith('..')) continue; // Werte aus data/ sind überall erlaubt
+    const zielSchicht = pfad.split('/')[0];
+    if (zielSchicht !== schicht && !ERLAUBT[schicht]?.some((e) => e === zielSchicht || e === pfad))
+      fehler.push(`${datei}: ${schicht} darf nicht aus ${pfad} importieren`);
   }
 }
 console.log(fehler.length ? fehler.join('\n') : 'Aufbau in Ordnung');

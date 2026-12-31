@@ -1,50 +1,65 @@
 # Karte: was wo liegt
 
 ```
-index.html           nur Aufbau der Seite
-css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel)
-src/main.js          verdrahtet alles und hält die Spielschleife
-src/kern/            Werkzeuge ohne Spielwissen: Rechnen, Ereignisse, Zeichenhilfen
-src/daten/           reine Werte: Karte, Gegner, Gegenstände, Fähigkeiten
-src/spiel/           Regeln und Spielstand, ohne Bildschirm
+index.html           Aufbau der Seite
+data/                alle Spielwerte als JSON
+src/main.ts          verdrahtet alles und hält die Spielschleife (25 Takte je Sekunde)
+src/core/            Werkzeuge ohne Spielwissen: Zufall mit Startwert, Rechnen, Schrägansicht
+src/mapgen/          Karte erzeugen, Wege suchen
+src/entities/        Formen von Held, Monster, Spielstand
+src/items/           Gegenstände, Anlegen, Trinken
+src/loot/            Beute würfeln, fallen lassen, aufheben
+src/combat/          Formeln und Treffer
+src/skills/          Fertigkeiten
+src/ai/              Verhalten der Gegner
+src/spiel/           neues Spiel, Befehle des Spielers, ein Takt
 src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
-src/grafik/figuren/  Baupläne der 3D Figuren und ihre Bildspeicher
-src/ui/              Leiste, Menü, Eingabe, Symbole
-tests/               Tests der Spielregeln
+src/grafik/figuren/  Baupläne der 3D Figuren und ihr Bildspeicher
+src/ui/              Säulen, Knöpfe, Fingereingabe, Tasche, Übersichtskarte
+tests/               Tests der Regeln
 werkzeuge/           Prüfung des Aufbaus
+docs/KONZEPT.md      das Konzept, nach dem gebaut wird
 ```
 
 ## Wer darf wen kennen
 
-| Schicht | darf importieren aus          |
-| ------- | ----------------------------- |
-| kern    | kern                          |
-| daten   | daten, kern                   |
-| spiel   | spiel, daten, kern            |
-| grafik  | grafik, spiel, daten, kern    |
-| ui      | ui, grafik, spiel, daten, kern |
+Jede Schicht darf sich selbst und das Folgende importieren. Werte aus `data/` sind überall erlaubt.
 
-Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
-(`melde` und `bei`). Sie ruft die Oberfläche nie direkt auf.
+| Schicht  | darf importieren aus                |
+| -------- | ----------------------------------- |
+| core     | nichts                              |
+| mapgen   | core                                |
+| entities | core, mapgen, nur `combat/formeln`  |
+| items    | core, entities                      |
+| loot     | core, entities, items               |
+| combat   | core, entities, loot                |
+| skills   | core, entities, combat              |
+| ai       | core, entities, combat, mapgen      |
+| spiel    | alle Regelschichten                 |
+| grafik   | core, mapgen, entities              |
+| ui       | alle Regelschichten, grafik         |
+
+Die Regeln melden nach außen nur über `spielstand.meldungen`. Sie rufen die Oberfläche nie auf.
+`node werkzeuge/pruefe-aufbau.js` prüft das.
 
 ## Anknüpfungen zum Erweitern
 
-| Neu            | Eintragen in                                                                 |
-| -------------- | ---------------------------------------------------------------------------- |
-| Gegenstand     | `daten/gegenstaende.js` (`GRUND`), bei neuem Bild auch `ui/symbole.js`       |
-| Gegnerart      | `daten/gegner.js`, Figur in `grafik/figuren/`, Anmeldung in `verzeichnis.js` |
-| Figur          | Bauplan wie `held.js`, gebaut von `geruest.js`                               |
-| Fähigkeit      | `daten/faehigkeiten.js`, Knopf in `index.html`, Symbol in `ui/symbole.js`    |
-| Aufstellung    | `daten/karte.js` (Wände, Fackeln, Gegner, Beute)                             |
+| Neu            | Eintragen in                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| Gegenstand     | `data/gegenstaende.json`, bei neuem Bild auch `ui/symbole.ts`                               |
+| Gegnerart      | `data/monster.json`, Bauplan in `grafik/figuren/`, Eintrag in `figuren/sprites.ts`          |
+| Fertigkeit     | `data/fertigkeiten.json`, Wirkung in `skills/`, Knopf in `index.html`, Symbol              |
+| Klasse         | `data/klassen.json`, Bauplan in `grafik/figuren/`                                           |
+| Gebiet         | `data/karten.json`, bei neuem Gelände `mapgen/` und `grafik/texturen.ts`                    |
 
 ## Wo eine Rechnung liegt
 
-| Frage                            | Datei                |
-| -------------------------------- | -------------------- |
-| Schaden, Verteidigung, Höchstwerte | `spiel/werte.js`     |
-| Zufallsgegenstände               | `spiel/gegenstand.js` |
-| Anlegen, Ablegen, Benutzen       | `spiel/inventar.js`  |
-| Treffer und Fähigkeiten          | `spiel/kampf.js`     |
-| Fallenlassen und Aufheben        | `spiel/beute.js`     |
-| Wegsuche und Bewegung            | `spiel/bewegung.js`  |
-| Welt zu Bildschirm               | `grafik/sicht.js`    |
+| Frage                              | Datei                    |
+| ---------------------------------- | ------------------------ |
+| Kampfformeln aus dem Konzept       | `combat/formeln.ts`      |
+| Trefferablauf, Tod, Erfahrung      | `combat/treffer.ts`      |
+| Werte des Helden                   | `entities/held.ts`       |
+| Anlegen, Ablegen, Trinken          | `items/inventar.ts`      |
+| Beute                              | `loot/`                  |
+| Was ein Antippen auslöst           | `spiel/befehle.ts`       |
+| Welt zu Bildschirm                 | `grafik/sicht.ts`        |

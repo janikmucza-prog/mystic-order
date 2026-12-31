@@ -1,31 +1,30 @@
 # mystic-order
 
-Action-Rollenspiel im Browser mit schräger Draufsicht, gedacht fürs iPad.
-Arbeitstitel im Spiel: **Aschegruft** (aktueller Stand: Entwurf).
+Düsteres Action-Rollenspiel in schräger Draufsicht, gebaut fürs iPad (Querformat, Fingersteuerung).
+Grundlage ist [docs/KONZEPT.md](docs/KONZEPT.md).
 
 ## Starten
 
 ```
-npm start
+npm install
+npm start          # Entwicklung
+npm run build      # fertiges Spiel in dist/
+npm test           # Typen, Regeln, Aufbau
 ```
 
-Dann `http://localhost:8000` öffnen. Ein Doppelklick auf `index.html` reicht
-nicht, weil das Spiel aus Modulen besteht. Es braucht eine Internetverbindung,
-weil three.js (r128) von cdnjs geladen wird.
+## Steuerung
 
-## Entwickeln
+- Boden antippen: hinlaufen. Finger halten: der Held folgt.
+- Gegner antippen: angreifen. Halten: nach dem Sieg den nächsten nehmen.
+- Namen der Beute antippen: aufheben. Gold wird von selbst gesammelt.
+- Großer Knopf: nächsten Gegner angreifen.
+- Fertigkeit antippen: zielt selbst. Vom Knopf wegziehen: selbst zielen, loslassen löst aus,
+  zurück auf den Knopf bricht ab.
 
-`npm test` prüft die Spielregeln und den Aufbau (Schichten, Dateilänge).
-Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md).
+## Stand: Schritt 1
 
-## Stand
+Vorhanden: ein Gebiet (Brackwiesen), Glockenschmied, drei Gegnerarten, Kampfformeln, Beute,
+Tasche, Stufen und Attribute, Übersichtskarte, Tests.
 
-- Laufen per Antippen, Hieb, Feuerring, Frostnova, Tränke
-- Gegner lassen Gold und Gegenstände fallen
-- Menü für Charakter und Beutel: anlegen, ablegen, vergleichen
-- Erfahrung, Stufen, Attributpunkte
-
-## Offen
-
-- Speichern (beim Neuladen ist alles weg)
-- Angelegte Ausrüstung am Helden sichtbar machen
+Es fehlen: Speichern, Offline-Betrieb, weitere Klassen, Fertigkeitsbäume, Leiche und Bergung,
+Anführer und Champions, Gürtel und Raster-Inventar, Ausdauer, Stadt und Händler, Ton.

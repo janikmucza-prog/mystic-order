@@ -1,0 +1,11 @@
+{
+  "brackwiesen": {
+    "name": "Brackwiesen",
+    "stufe": 1,
+    "groesse": 80,
+    "monster": 70,
+    "freierRadius": 15,
+    "gruppe": [3, 8],
+    "ausgangMindestAnteil": 0.6
+  }
+}
