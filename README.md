@@ -35,6 +35,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
 - Kleine Gegner kommen in Rudeln von 5 bis 8 und umringen den Helden; je Kampfort ein Elite-Gegner mit Namen,
   besonderer Eigenschaft und guter Beute
+- Übersichtskarte über dem Spielbild, die sich beim Laufen aufdeckt und je Ort gemerkt wird
+- Beute am Boden mit Namen auf Knopfdruck
 - Reiseliste im Menü, um jeden Ort direkt anzusehen
 - Gegner lassen Gold und Gegenstände fallen
 - Menü für Charakter und Beutel: anlegen, ablegen, vergleichen
@@ -45,7 +47,7 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 Als Nächstes, in dieser Reihenfolge:
 
 1. Fähigkeitenbäume für alle sechs Klassen
-2. Beute ausbauen, Gürtel für Tränke
+2. Beute und Beutel ausbauen, Gürtel für Tränke
 3. Große offene Marsch mit Wegsteinen
 
 Außerdem:

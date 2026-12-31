@@ -61,6 +61,7 @@ export const zustand = {
   tot: null, // { ort, verloren, heim }, solange der Held gefallen ist
   portal: null, // offenes Rückkehrportal, siehe spiel/portal.js
   entdeckt: new Set(), // betretene Level
+  erkundet: {}, // Level -> gesehene Felder, siehe spiel/erkundung.js
   leben: 0,
   mana: 0,
 };

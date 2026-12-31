@@ -63,6 +63,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Schrittbilder  | Gelenke der Figur in `werkzeuge/gehen/gelenke.json`, Laufart in `werkzeuge/gehen/lauf.py`, dann `gehe.py <name>` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
+| Zeichen auf der Übersichtskarte | `ui/uebersicht.js`; was aufgedeckt ist, weiß `spiel/erkundung.js` |
 | Tafel im Spiel | Ansicht an `oeffne` in `ui/tafel.js` geben, wie in `ui/besuch.js` |
 | Klasse         | eigene Datei in `daten/klassen/`, dort in `verzeichnis.js`; Bilder wie beim Gegner |
 | Fähigkeit      | `leiste` der Klasse in `daten/klassen/`, Zeichen in `ui/klassensymbole.js`; neue Wirkung im Anschluss in `spiel/kampf.js` |

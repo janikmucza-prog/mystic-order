@@ -14,6 +14,7 @@ import { bewegeHeld, verfolge, erhole } from './spiel/bewegung.js';
 import { rechneSchlag } from './spiel/schlag.js';
 import { bewegeGegner } from './spiel/gegner.js';
 import { pruefeAusgang } from './spiel/level.js';
+import { erkunde } from './spiel/erkundung.js';
 import { rechneUmwelt } from './spiel/umwelt.js';
 import { karte } from './spiel/karte.js';
 import { sammleEin } from './spiel/beute.js';
@@ -25,6 +26,7 @@ import { halteGangbilder } from './grafik/figuren/gangbilder.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
+import { starteUebersicht, aktualisiereUebersicht } from './ui/uebersicht.js';
 import { zeigeTitel } from './ui/titel.js';
 import { starteMenue } from './ui/menue.js';
 import { zeige, schliesse } from './ui/tafel.js';
@@ -55,6 +57,7 @@ starteLeiste();
 starteMenue(() => gesichert);
 starteEingabe();
 starteBeutenamen();
+starteUebersicht();
 bei('geaendert', () => {
   aktualisiereLeiste();
   zeige();
@@ -98,6 +101,7 @@ function greifeAn(dt) {
 function rechne(dt) {
   bewegeHeld(dt);
   hoereSchritte();
+  erkunde();
   pruefeAusgang();
   pruefeBesuch();
   pruefeLeichen();
@@ -135,6 +139,7 @@ function bild(jetzt) {
   aktualisiereLeiste();
   aktualisiereBeutenamen();
   zeichne(jetzt / 1000);
+  aktualisiereUebersicht();
   requestAnimationFrame(bild);
 }
 requestAnimationFrame(bild);

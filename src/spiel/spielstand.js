@@ -1,5 +1,6 @@
 // Spielstand sichern und laden. Gespeichert wird je Figur, was sie besitzt und kann, nicht wo die Gegner stehen.
 import { zustand } from './zustand.js';
+import { packeErkundung, packeErkundungAus } from './erkundung.js';
 import { istEndgueltig } from './tod.js';
 import { GRUND, PLAETZE } from '../daten/gegenstaende.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
@@ -33,6 +34,7 @@ export function packe() {
     truhe: zustand.truhe.map(packeEin),
     leichen: zustand.leichen.map((l) => ({ angelegt: jePlatz(l.angelegt, packeEin) })),
     entdeckt: [...zustand.entdeckt],
+    erkundet: packeErkundung(),
   };
 }
 
@@ -44,6 +46,7 @@ export function stelleHer(stand) {
   zustand.beutel = alle(stand.beutel);
   zustand.truhe = alle(stand.truhe);
   zustand.leichen = (stand.leichen || []).map((l) => ({ angelegt: jePlatz(l.angelegt, packeAus) }));
+  zustand.erkundet = packeErkundungAus(stand.erkundet);
   zustand.entdeckt = new Set((stand.entdeckt || []).filter((id) => LEVEL[id]));
 }
 
