@@ -1,0 +1,21 @@
+{
+  "name": "Mystic Order",
+  "short_name": "Mystic Order",
+  "lang": "de",
+  "start_url": "klassenwahl.html",
+  "display": "fullscreen",
+  "background_color": "#07090a",
+  "theme_color": "#07090a",
+  "icons": [
+    {
+      "src": "bilder/symbol-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "bilder/symbol-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

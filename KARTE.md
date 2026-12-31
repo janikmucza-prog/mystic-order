@@ -2,8 +2,9 @@
 
 ```
 index.html           nur Aufbau der Seite
-klassenwahl.html     Entwurf der Klassenwahl, eigene Seite, noch nicht mit dem Spiel verbunden
+klassenwahl.html     Entwurf der Klassenwahl, eigene Seite; öffnet index.html, die Klasse wirkt dort noch nicht
 bilder/              gemalte Halle, Klassenfiguren und Texturen
+app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
 css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel)
 src/main.js          verdrahtet alles und hält die Spielschleife

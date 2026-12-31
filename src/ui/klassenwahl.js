@@ -105,6 +105,7 @@ function oeffne(titel, text) {
       return li;
     }),
   );
+  $('spielen').hidden = !figuren.alle().length;
   $('fenster').classList.add('offen');
   $('fzu').focus();
 }
@@ -127,8 +128,23 @@ function erwecke(e) {
   zeige();
   oeffne(
     `${name} ist erwacht`,
-    `${k.name}${hardcore ? ', Hardcore: Der Tod ist endgültig' : ''}. Die Vorschau endet hier, im Spiel beginnt nun Akt 1 in der Salzmarsch.`,
+    `${k.name}${hardcore ? ', Hardcore: Der Tod ist endgültig' : ''}. Im Spiel läufst du vorerst noch mit dem bisherigen Helden.`,
   );
+}
+
+// Das Spiel läuft als eigene Seite über der Halle und wird beim Schließen ganz beendet
+function starteSpiel() {
+  schliesse();
+  const seite = document.createElement('iframe');
+  seite.title = 'Spiel';
+  seite.src = $('spiel').dataset.seite;
+  seite.onload = () => seite.contentWindow?.focus();
+  $('spiel').append(seite);
+  $('spiel').hidden = false;
+}
+function beendeSpiel() {
+  $('spiel').querySelector('iframe')?.remove();
+  $('spiel').hidden = true;
 }
 
 function verdrahte() {
@@ -161,6 +177,8 @@ function verdrahte() {
   };
   $('liste').onclick = zeigeListe;
   $('fzu').onclick = schliesse;
+  $('spielen').onclick = starteSpiel;
+  $('spielzu').onclick = beendeSpiel;
   $('fenster').onclick = (e) => e.target === $('fenster') && schliesse();
   $('erwecken').onsubmit = erwecke;
   addEventListener('keydown', (e) => {
@@ -207,7 +225,7 @@ async function starteHalle() {
     // 30 Bilder je Sekunde genügen und schonen den Akku
     requestAnimationFrame(function bild(t) {
       requestAnimationFrame(bild);
-      if (ruhig.matches || t - zuletzt < 30) return;
+      if (ruhig.matches || !$('spiel').hidden || t - zuletzt < 30) return;
       zuletzt = t;
       h.zeichne(t / 1000);
     });

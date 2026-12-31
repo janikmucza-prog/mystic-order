@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Mystic Order Klassenwahl</title>
-<meta name="claude:search" content="Klassenwahl des eigenständigen Dark-Fantasy-Rollenspiels Mystic Order. Sechs düster gemalte Figuren stehen in einer Steinhalle um einen glühenden Riss; Antippen lässt eine Figur vortreten und zeigt Werte, Fertigkeitsbäume und ihr Geheimnis. Name und Hardcore sind wählbar. Character select screen, action RPG.">
+<meta name="claude:search" content="Klassenwahl des eigenständigen Dark-Fantasy-Rollenspiels Mystic Order. Sechs düster gemalte Figuren stehen in einer Steinhalle um einen glühenden Riss; Antippen lässt eine Figur vortreten und zeigt Werte, Fertigkeitsbäume und ihr Geheimnis. Name und Hardcore sind wählbar, danach startet das Spiel. Character select screen, action RPG.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mystic Order">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#07090a">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="css/klassenwahl.css">
 </head><body>
 <main>
@@ -30,6 +36,7 @@
 </form>
 </section>
 </main>
-<div id="fenster" role="dialog" aria-modal="true" aria-labelledby="ftitel"><div><h2 id="ftitel"></h2><p id="ftext"></p><ul id="fliste"></ul><button id="fzu">Zurück zur Auswahl</button></div></div>
+<div id="fenster" role="dialog" aria-modal="true" aria-labelledby="ftitel"><div><h2 id="ftitel"></h2><p id="ftext"></p><ul id="fliste"></ul><button id="spielen">Ins Spiel</button><button id="fzu">Zurück zur Auswahl</button></div></div>
+<div id="spiel" data-seite="index.html" hidden><button id="spielzu">Zur Klassenwahl</button></div>
 <script type="module" src="src/ui/klassenwahl.js"></script>
 </body></html>
