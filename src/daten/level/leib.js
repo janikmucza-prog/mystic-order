@@ -94,7 +94,7 @@ export const leib = {
     [4.4, 22, 'amulett', 2],
   ],
   ausgaenge: [
-    { ort: [4.6, 5.6], nach: 'laugenkammer', an: [10, 12] },
-    { ort: [20, 25], nach: 'brackwiesen', an: [7, 8], nachSieg: 'herz' },
+    { ort: [5.5, 4.4], nach: 'laugenkammer', an: [10, 12], bild: 'hoehlenausgang' },
+    { ort: [20, 25], nach: 'brackwiesen', an: [7, 8], bild: 'hoehlenausgang', nachSieg: 'herz' },
   ],
 };

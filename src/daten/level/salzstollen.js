@@ -67,5 +67,5 @@ export const salzstollen = {
     [22.5, 22.5, 'platte', 2],
     [21.5, 22.8, 'ring', 2],
   ],
-  ausgaenge: [{ ort: [2.6, 2.6], nach: 'ertrunkenerhof', an: [6.5, 18] }],
+  ausgaenge: [{ ort: [4.5, 2.3], nach: 'ertrunkenerhof', bild: 'hoehlenausgang' }],
 };

@@ -24,6 +24,14 @@ export const ORTE = {
       ['geroell', 14, 34, 0.32],
     ],
   },
+  hoehle: {
+    dauernd: [tief(0.055), wind(0.008, 260)],
+    laute: [
+      ['tropfen', 1.4, 5, 0.5],
+      ['geroell', 10, 26, 0.34],
+      ['stoehnen', 24, 55, 0.36],
+    ],
+  },
   stollen: {
     dauernd: [tief(0.05), wind(0.01, 520)],
     laute: [

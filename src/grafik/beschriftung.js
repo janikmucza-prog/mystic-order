@@ -2,6 +2,9 @@
 import { iso } from '../kern/leinwand.js';
 import { zeichneStueck } from './beutestuecke.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
+import { istEingang } from '../spiel/eingang.js';
+import { namensort } from './oeffnung.js';
+import { sicht } from './sicht.js';
 
 export const kaesten = new Map(); // Beute -> [x, y, Breite, Höhe] in Weltpunkten
 
@@ -63,15 +66,28 @@ export function zeichneNamen(g, orte) {
   }
 }
 
+const OBEN_FREI = 92; // Bildpunkte am oberen Rand, in denen die Knöpfe liegen
+let gezeigter = null; // { ausgang, bis }: Höhle oder Gruft, auf die gerade gezeigt wird
+export const zeigeEingang = (ausgang, bis) => (gezeigter = ausgang && { ausgang, bis });
+
+// Wegweiser und Tore nennen ihr Ziel immer, Höhlen und Grüfte erst, wenn man auf sie zeigt
 export function zeichneWegweiser(g, ausgaenge) {
   g.textAlign = 'center';
-  g.font = 'bold 15px Palatino,Georgia';
   for (const a of ausgaenge) {
-    const [x, ganz] = iso(...a.ort);
-    const y = ganz - (a.portal ? 72 : 0);
+    const eingang = istEingang(a);
+    if (eingang && !(gezeigter?.ausgang === a && performance.now() < gezeigter.bis)) continue;
+    const [x, oben] = namensort(a);
+    const y = eingang ? Math.max(oben, (OBEN_FREI - sicht.cy) / sicht.Z) : oben;
+    const { name } = LEVEL[a.nach];
+    g.font = `bold ${eingang ? 18 : 15}px Palatino,Georgia`;
+    if (eingang) {
+      const w = g.measureText(name).width + 22;
+      g.fillStyle = '#000c';
+      g.fillRect(x - w / 2, y - 20, w, 28);
+    }
     g.fillStyle = '#000a';
-    g.fillText(LEVEL[a.nach].name, x + 1, y - 57);
+    g.fillText(name, x + 1, y + 1);
     g.fillStyle = '#d9c48a';
-    g.fillText(LEVEL[a.nach].name, x, y - 58);
+    g.fillText(name, x, y);
   }
 }

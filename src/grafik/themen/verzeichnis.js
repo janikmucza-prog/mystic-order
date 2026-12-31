@@ -15,5 +15,6 @@ import { strand } from './strand.js';
 import { turm } from './turm.js';
 import { lauge } from './lauge.js';
 import { leib } from './leib.js';
+import { hoehle } from './hoehle.js';
 
-export const THEMEN = { dorf, marsch, gruft, kruste, hof, stollen, wald, strand, turm, lauge, leib };
+export const THEMEN = { dorf, marsch, gruft, kruste, hof, stollen, wald, strand, turm, lauge, leib, hoehle };

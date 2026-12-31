@@ -1,4 +1,4 @@
-// Gräbt den Plan einer Höhle aus dem Fels: unregelmäßige Höhlen, eingebrochene Kammern, geknickte Gänge.
+// Gräbt den Plan einer Höhle aus dem Fels: unregelmäßige Höhlen, eingebrochene Kammern, geknickte und gemauerte Gänge.
 import { LEER, BODEN } from '../grundriss.js';
 
 const leeresFeld = (n, wert) => Array.from({ length: n }, () => Array(n).fill(wert));
@@ -39,6 +39,8 @@ const rechteck = (g, x0, y0, x1, y1, tue) => {
     for (let i = Math.round(x0); i < Math.round(x1); i++) if (drin(g.n, i, j)) tue(i, j);
 };
 
+const KLEIN = 2.4; // kleinere Kammern bleiben ganz, sonst wäre nach dem Einsturz nichts übrig
+
 // Gemauerter Raum: zwei versetzte Rechtecke, Nischen, eine Ecke ist eingestürzt
 function grabeKammer(g, z, raum) {
   const { x, y, r } = raum;
@@ -53,6 +55,7 @@ function grabeKammer(g, z, raum) {
     const [ny, nx] = [y + z.von(-0.4, 0.3) * h, x + seite * b];
     rechteck(g, Math.min(nx, nx + seite), ny - 1, Math.max(nx, nx + seite), ny + 1, boden);
   }
+  if (r < KLEIN) return;
   // Die hintere Ecke liegt im Blick, dort fällt der Schutt am meisten auf
   const [ex, ey] = z.aus([
     [-1, -0.6],
@@ -66,8 +69,8 @@ function grabeKammer(g, z, raum) {
   });
 }
 
-// Geknickter Gang mit wechselnder Breite
-function grabeGang(g, z, [a, b]) {
+// Geknickter Gang, dessen halbe Breite zwischen eng und weit schwankt
+function grabeGang(g, z, [a, b], [eng, weit]) {
   const [dx, dy] = [b.x - a.x, b.y - a.y];
   const l = Math.hypot(dx, dy);
   const knick = () => z.aus([-1, 1]) * z.von(0.8, Math.min(3.4, l * 0.22));
@@ -77,17 +80,36 @@ function grabeGang(g, z, [a, b]) {
     punkte.push([a.x + dx * t - (dy / l) * q, a.y + dy * t + (dx / l) * q]);
   }
   punkte.push([b.x, b.y]);
-  let r = z.von(0.9, 1.3);
+  let r = z.von(eng, (eng + weit) / 2);
   for (let k = 1; k < punkte.length; k++) {
     const [[x0, y0], [x1, y1]] = [punkte[k - 1], punkte[k]];
     const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2);
     for (let s = 0; s <= n; s++) {
-      r = Math.max(0.85, Math.min(1.7, r + z.von(-0.22, 0.22)));
+      r = Math.max(eng, Math.min(weit, r + z.von(-0.22, 0.22)));
       const [x, y] = [x0 + ((x1 - x0) * s) / n, y0 + ((y1 - y0) * s) / n];
       jedesFeld(g.n, x, y, r, (i, j, ex, ey) => {
         if (Math.hypot(ex, ey) <= r) g.felder[j][i] = BODEN;
       });
     }
+  }
+}
+
+// Gerader Gang aus Mauerwerk, zwei Felder breit, mit einer rechten Ecke. Wandpfeiler verengen ihn.
+function mauereGang(g, z, [a, b]) {
+  const ecke = z() < 0.5 ? [b.x, a.y] : [a.x, b.y];
+  const stuecke = [
+    [[a.x, a.y], ecke],
+    [ecke, [b.x, b.y]],
+  ];
+  for (const [[x0, y0], [x1, y1]] of stuecke) {
+    const [l, o] = [Math.min(x0, x1), Math.min(y0, y1)];
+    const [r, u] = [Math.max(x0, x1), Math.max(y0, y1)];
+    rechteck(g, l - 3, o - 3, r + 3, u + 3, (i, j) => (g.gemauert[j][i] = true));
+    const waagrecht = r - l > u - o;
+    rechteck(g, l - 1, o - 1, r + 1, u + 1, (i, j) => {
+      const pfeiler = waagrecht ? i % 4 === 0 && j < Math.round(o) : j % 4 === 0 && i < Math.round(l);
+      if (!pfeiler) g.felder[j][i] = BODEN;
+    });
   }
 }
 
@@ -118,10 +140,13 @@ export function erreichbar(felder, x, y) {
   return da;
 }
 
-export function grabe(z, plan, n) {
+const BREITE = [0.85, 1.7]; // halbe Breite der Gänge, wenn der Bauplan nichts anderes sagt
+
+// gaenge: 'gemauert' oder [eng, weit]
+export function grabe(z, plan, { groesse: n, gaenge = BREITE }) {
   const g = { n, felder: leeresFeld(n, LEER), gemauert: leeresFeld(n, false) };
   for (const r of plan.raeume) (r.teil.form === 'kammer' ? grabeKammer : grabeHoehle)(g, z, r);
-  for (const gang of plan.gaenge) grabeGang(g, z, gang);
+  for (const gang of plan.gaenge) gaenge === 'gemauert' ? mauereGang(g, z, gang) : grabeGang(g, z, gang, gaenge);
   glaette(g);
   const { x, y } = plan.anfang;
   const da = erreichbar(g.felder, x, y);

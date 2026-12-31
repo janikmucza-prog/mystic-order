@@ -144,14 +144,14 @@ function greifeAn(dt) {
   } else verfolge(dt);
 }
 
-const durchsTor = (a) => beginneUebergang({ ...a, art: 'portal' });
+const gehHindurch = (a) => beginneUebergang({ ...a, art: a.portal ? 'portal' : 'gang' });
 
 function rechne(dt) {
   if (rechneUebergang(dt)) return;
   bewegeHeld(dt);
   hoereSchritte();
   erkunde();
-  pruefeAusgang(durchsTor);
+  pruefeAusgang(gehHindurch);
   pruefeWegstein();
   pruefeBesuch();
   pruefeLeichen();

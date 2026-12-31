@@ -1,4 +1,6 @@
 // Rechnet die Formen eines Levels in Kacheln um: Räume, Kreise, Ringe, Wege und Löcher.
+import { versperrt } from './eingang.js';
+
 export const LEER = 0;
 export const BODEN = 1;
 export const STEG = 2; // Weg außerhalb von Räumen und Kreisen
@@ -25,6 +27,7 @@ function feld(x, y, l) {
   if (!fest && !l.wege?.some((p) => aufWeg(x, y, p))) return LEER;
   // Große Objekte (viertes Feld: Radius) versperren den Weg
   if (l.objekte.some(([ox, oy, , r]) => r && Math.hypot(x - ox, y - oy) < r)) return VERSTELLT;
+  if (l.ausgaenge?.some((a) => versperrt(a, x, y))) return VERSTELLT;
   return fest ? BODEN : STEG;
 }
 

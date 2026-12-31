@@ -1,4 +1,4 @@
-// Aschegruft: Höhle unter den Brackwiesen mit eingebrochenen Grabkammern. Wird bei jedem Spiel neu aus Teilstücken gebaut.
+// Aschegruft: gemauerte Grabkammern unter den Brackwiesen, an einer Stelle ist das Gewölbe eingebrochen. Wird bei jedem Spiel neu aus Teilstücken gebaut.
 import { gruft } from '../teilstuecke/gruft.js';
 
 export const aschegruft = {
@@ -8,12 +8,13 @@ export const aschegruft = {
   bauplan: {
     groesse: 42,
     teile: gruft,
-    anfang: 'eingang',
+    gaenge: 'gemauert',
+    anfang: 'vorhalle',
     ende: 'herrengruft',
-    raeume: ['halle', 'lager', 'grabkammer', 'grabkammer', 'gebeinhaus', 'pilzgrotte', 'glutgrotte', 'andacht'],
+    raeume: ['einbruch', 'wachstube', 'grabkammer', 'grabkammer', 'gebeinhaus', 'pilzkeller', 'brandkammer', 'andacht'],
     sackgassen: ['nische', 'versteck', 'sackgasse'],
     schleifen: 3,
     elite: ['brocken', 'rasend', 'Morr der Erstbegrabene'],
-    ausgang: { nach: 'brackwiesen', an: [9, 26.5] },
+    ausgang: { nach: 'brackwiesen', bild: 'gruftaufgang' },
   },
 };

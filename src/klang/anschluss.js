@@ -71,7 +71,11 @@ export function starteKlang() {
   bei('befreit', () => spieleGeraeusch('befreit'));
   for (const ruf of ['gerufen', 'befehl']) bei(ruf, (w) => stimme({ ...zustand.held, art: w.art }, true));
   bei('steinwach', () => spieleGeraeusch('befreit'));
-  bei('uebergang', () => spieleGeraeusch('portal'));
+  // Durch Höhlen und Grüfte geht man zu Fuß, nur Tor und Stein singen
+  bei('uebergang', (art) => {
+    if (art !== 'gang') return spieleGeraeusch('portal');
+    for (let k = 0; k < 4; k++) spieleGeraeusch('schritt', false, { spaeter: k * 0.32 });
+  });
   bei('stufe', () => spieleGeraeusch('stufe'));
   bei('aufgehoben', (l) => spieleGeraeusch(l.gold ? 'gold' : 'fund'));
   // Fällt mehreres zugleich, klingt eines nach dem anderen

@@ -25,9 +25,9 @@ export function imUebergang(g, male) {
 
 export function zeichneSaeule(g, t) {
   const u = zustand.uebergang;
-  if (!u) return;
+  const farbe = FARBE[u?.art];
+  if (!farbe) return; // durch eine Höhle geht man zu Fuß
   const p = aufgeloest();
-  const farbe = FARBE[u.art];
   const [x, y] = iso(zustand.held.x, zustand.held.y);
   g.save();
   g.globalCompositeOperation = 'lighter';

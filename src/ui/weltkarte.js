@@ -3,13 +3,13 @@ import { zustand } from '../spiel/zustand.js';
 import { karte } from '../spiel/karte.js';
 import { MIT_STEIN, istWach, reiseZu } from '../spiel/wegstein.js';
 import { flutHier } from '../spiel/flut.js';
-import { LEVEL } from '../daten/level/verzeichnis.js';
+import { LEVEL, zieleVon } from '../daten/level/verzeichnis.js';
 import { WELTKARTE } from '../daten/weltkarte.js';
 import { el, knopf } from './bausteine.js';
 import { oeffne, schliesse, kopfzeile } from './tafel.js';
 
 const bekannt = (id) => zustand.entdeckt.has(id);
-const ziele = (id) => (LEVEL[id].ausgaenge ?? [LEVEL[id].bauplan.ausgang]).map((a) => a.nach);
+const ziele = (id) => zieleVon(LEVEL[id]);
 // Nur Wege, die man in beide Richtungen gehen kann
 const nachbarn = (id) => ziele(id).filter((nach) => ziele(nach).includes(id));
 

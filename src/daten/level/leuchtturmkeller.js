@@ -75,7 +75,7 @@ export const leuchtturmkeller = {
     [17, 31.2, 'amulett', 2],
   ],
   ausgaenge: [
-    { ort: [15.8, 3.2], nach: 'wrackfeld', an: [25.6, 28.4] },
-    { ort: [17, 19], nach: 'laugenkammer', an: [5.6, 12] },
+    { ort: [16.5, 2.3], nach: 'wrackfeld', bild: 'gruftaufgang' },
+    { ort: [17, 19.3], nach: 'laugenkammer', bild: 'felsloch' },
   ],
 };

@@ -105,7 +105,7 @@ export const ertrunkenerhof = {
   ],
   ausgaenge: [
     { ort: [4.4, 5.6], nach: 'krustenpfad', an: [26, 25], bild: 'wegweiser' },
-    { ort: [4.6, 19], nach: 'salzstollen', an: [4.5, 5.5] },
+    { ort: [4.2, 19], nach: 'salzstollen', bild: 'stollenmaul', spiegel: true },
     { ort: [31.6, 13.4], nach: 'reusenwald', an: [6.5, 7.5], bild: 'wegweiser' },
   ],
 };

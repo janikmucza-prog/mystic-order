@@ -10,6 +10,7 @@ import { zeichneTiefe } from './tiefe.js';
 import { zeichneTeilchen } from './teilchen.js';
 import { zeichneUmwelt, umweltDinge, umweltLicht } from './umwelt/verzeichnis.js';
 import { offeneAusgaenge } from '../spiel/level.js';
+import { ausgangsDinge, ausgangsLicht, heldentiefe, imDurchgang } from './oeffnung.js';
 import { zeichneWasser } from './wasser.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
@@ -26,7 +27,6 @@ import { zeichneSpritzer } from './spritzer.js';
 import { zeichneGeschoss } from './geschosse.js';
 import { zeichneLicht } from './licht.js';
 import { zeichneBeute, zeichneTexte, zeichneWegweiser, zeichneNamen } from './beschriftung.js';
-import { zeichnePortal, portalLicht } from './portal.js';
 import { zeichneLeichnam, zeichneGlimmen } from './leichnam.js';
 import { masse } from './masse.js';
 import { anwesende } from '../spiel/leute.js';
@@ -69,7 +69,8 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
       () => (zeichneLeichnam(g, { x: l.x, y: l.y, art: 'held' }, seit), zeichneGlimmen(g, ...ort, t)),
     ]);
   }
-  if (!zustand.tot) liste.push([held.x + held.y, () => imUebergang(g, () => zeichneFigur(g, held, 'held', t))]);
+  const derHeld = () => imUebergang(g, () => imDurchgang(g, () => zeichneFigur(g, held, 'held', t)));
+  if (!zustand.tot) liste.push([heldentiefe(held), derHeld]);
   for (const m of gegner)
     if (sicht.sieht(...iso(m.x, m.y))) liste.push([m.x + m.y, () => zeichneFigur(g, m, m.art, t)]);
   liste.push(...stehendeZonen(g, t), ...wegsteinStuempfe(g, t));
@@ -108,12 +109,7 @@ function zeichneNachTiefe(t, { mauern, dinge, thema }) {
       },
     ]);
   }
-  // Treppen liegen am Boden, darum etwas weiter hinten
-  for (const { ort, bild = 'treppe', portal } of offeneAusgaenge())
-    liste.push([
-      ort[0] + ort[1] - (portal ? 0 : 0.8),
-      () => (portal ? zeichnePortal(g, ...iso(...ort), t, zustand.portal?.t) : zeichneObjekt(g, bild, ...iso(...ort))),
-    ]);
+  liste.push(...ausgangsDinge(g, t));
   liste.sort((a, b) => a[0] - b[0]).forEach((e) => e[1]());
 }
 
@@ -153,13 +149,7 @@ export function zeichne(t) {
   zeichneNebel(g, sicht, t, thema.nebel);
   const { held } = zustand;
   const effekte = zustand.effekte.map((f) => (f.an ? { ...f, x: f.an.x, y: f.an.y } : f));
-  const alleLichter = [
-    ...lichter,
-    ...offeneAusgaenge()
-      .filter((a) => a.portal)
-      .map(portalLicht),
-    ...wegsteinLicht(),
-  ];
+  const alleLichter = [...lichter, ...ausgangsLicht(), ...wegsteinLicht()];
   zeichneLicht(g, sicht, t, { held, effekte, thema, lichter: alleLichter, umwelt: umweltLicht() });
   zeichneTeilchen(g, sicht, t, thema.teilchen);
   inWelt(() => {

@@ -8,6 +8,7 @@ import { GRUPPEN } from '../src/daten/teilstuecke/gruppen.js';
 import { baueHoehle } from '../src/spiel/hoehle/hoehlenbau.js';
 import { erreichbar } from '../src/spiel/hoehle/gelaende.js';
 import { BODEN } from '../src/spiel/grundriss.js';
+import { davor } from '../src/spiel/eingang.js';
 import { zustand } from '../src/spiel/zustand.js';
 import { karte } from '../src/spiel/karte.js';
 import { starteSpiel } from '../src/spiel/start.js';
@@ -30,13 +31,16 @@ test('Jede Höhle ist zusammenhängend, alles darin ist erreichbar', () => {
       const da = erreichbar(h.felder, ...h.start);
       const wo = `${id}, Saat ${saat}`;
       assert.equal(da.size, h.felder.flat().filter((f) => f === BODEN).length, wo);
-      const orte = [...h.gegner, ...h.rudel, ...h.elite, ...h.schaetze, ...h.beute, h.ausgaenge[0].ort];
+      const orte = [...h.gegner, ...h.rudel, ...h.elite, ...h.schaetze, ...h.beute];
+      orte.push(...h.ausgaenge.flatMap((a) => [a.ort, davor(a)]));
       for (const [x, y] of orte) assert.ok(da.has(Math.floor(y) * h.groesse + Math.floor(x)), `${wo}: ${x}, ${y}`);
       const [sx, sy] = h.start;
-      assert.ok(Math.hypot(h.ausgaenge[0].ort[0] - sx, h.ausgaenge[0].ort[1] - sy) > 1, wo);
+      for (const a of h.ausgaenge) assert.ok(Math.hypot(a.ort[0] - sx, a.ort[1] - sy) > 1, wo);
       for (const [x, y] of [...h.rudel, ...h.elite])
         assert.ok(Math.hypot(x - sx, y - sy) > 4, `${wo}: Gegner am Eingang`);
-      assert.equal(h.schaetze.length, 3, wo);
+      const p = l.bauplan;
+      const mitSchatz = [p.anfang, p.ende, ...p.raeume, ...p.sackgassen].filter((r) => p.teile[r].schatz);
+      assert.equal(h.schaetze.length, mitSchatz.length, wo);
     }
 });
 
@@ -94,8 +98,9 @@ test('Im selben Spiel bleibt die Höhle gleich, im nächsten ist sie neu', () =>
 });
 
 test('Eine Schatztruhe öffnet sich beim Herantreten einmal und lässt Gutes zurück', () => {
+  const [hort] = gebaute.find(([, { bauplan: p }]) => p.teile[p.ende].schatz === 2);
   starteSpiel();
-  betrete(gebaute[0][0]);
+  betrete(hort);
   zustand.beute = [];
   zustand.schaetze.forEach((s) => (s.offen = false));
   Object.assign(zustand.held, { x: karte.start[0], y: karte.start[1] });
@@ -109,7 +114,7 @@ test('Eine Schatztruhe öffnet sich beim Herantreten einmal und lässt Gutes zur
   pruefeSchaetze();
   assert.equal(zustand.beute.length, n);
   betrete('brackwiesen');
-  betrete(gebaute[0][0]);
+  betrete(hort);
   assert.ok(
     zustand.schaetze.some((o) => o.offen),
     'bleibt offen',

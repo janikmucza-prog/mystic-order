@@ -5,7 +5,8 @@ import { wegInDieNaehe } from '../spiel/wegsuche.js';
 import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { ISO_B, ISO_H, iso } from '../kern/leinwand.js';
 import { flaeche, sicht } from '../grafik/sicht.js';
-import { kaesten } from '../grafik/beschriftung.js';
+import { kaesten, zeigeEingang } from '../grafik/beschriftung.js';
+import { trifftOeffnung } from '../grafik/oeffnung.js';
 import { figurVon } from '../grafik/figuren/verzeichnis.js';
 import { masse } from '../grafik/masse.js';
 import { anwesende } from '../spiel/leute.js';
@@ -51,7 +52,16 @@ function trifftPerson(px, py) {
 function trifftOrt(px, py) {
   const l = leichenHier().find((o) => steht(px, py, ...iso(o.x, o.y), 54, 50));
   if (l) return [l.x, l.y];
-  return offeneAusgaenge().find((a) => steht(px, py, ...iso(...a.ort), 42, a.portal ? 150 : 80))?.ort;
+  return trifftAusgang(px, py)?.ort;
+}
+
+const trifftAusgang = (px, py) => offeneAusgaenge().find((a) => trifftOeffnung(a, px, py));
+
+const NAME_BLEIBT = 2500; // so viele Millisekunden steht der Name eines Eingangs nach dem Antippen da
+// Ohne Dauer (Maus, Stift in der Luft) steht er, solange darauf gezeigt wird
+function zeigeName(x, y, dauer) {
+  const a = trifftAusgang(...sicht.zurWelt(x, y));
+  if (a || !dauer) zeigeEingang(a, dauer ? performance.now() + dauer : Infinity);
 }
 
 const GEHALTEN = 180; // ab so vielen Millisekunden gilt der Finger als liegen gelassen
@@ -71,6 +81,7 @@ const aufBoden = ([px, py]) => [px / ISO_B + py / ISO_H, py / ISO_H - px / ISO_B
 function tippe(e) {
   if (zustand.pause || zustand.tot || zustand.uebergang) return;
   const [px, py] = sicht.zurWelt(e.clientX, e.clientY);
+  zeigeName(e.clientX, e.clientY, NAME_BLEIBT);
   zustand.ziel = trifftGegner(px, py) || null;
   zustand.wunsch = zustand.ziel ? null : trifftBeute(px, py) || null;
   zustand.besuch = zustand.ziel || zustand.wunsch ? null : trifftPerson(px, py) || null;
@@ -109,6 +120,7 @@ export function folgeFinger(jetzt) {
     Object.assign(zustand, { ziel: null, wunsch: null, besuch: null });
   }
   finger.gesucht = jetzt;
+  zeigeName(finger.x, finger.y, NAME_BLEIBT);
   laufeZu(...aufBoden(sicht.zurWelt(finger.x, finger.y)));
 }
 
@@ -116,6 +128,7 @@ export function starteEingabe() {
   flaeche.addEventListener('pointerdown', tippe);
   addEventListener('pointermove', (e) => {
     if (finger?.nr === e.pointerId) Object.assign(finger, { x: e.clientX, y: e.clientY });
+    else if (e.pointerType !== 'touch' && e.target === flaeche) zeigeName(e.clientX, e.clientY);
   });
   addEventListener('pointerup', lasseLos);
   addEventListener('pointercancel', lasseLos);

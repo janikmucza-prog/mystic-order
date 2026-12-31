@@ -1,6 +1,7 @@
 # Anmeldung der Modelle: Name: (Bauplan, Bildweite in Feldern, Höhe der Bildmitte). Wesen bekommen True für die Angriffshaltung.
 from . import dorf as d
 from . import gruft as g
+from . import hoehlen as h
 from . import kloster as k
 from . import leib as l
 from . import leute as b
@@ -64,6 +65,14 @@ OBJEKTE = {
     'lagerstatt': (g.lagerstatt, 2.6, 0.2),
     'schatztruhe': (g.schatztruhe, 2.0, 0.35),
     'schatztruhe-offen': (lambda: g.schatztruhe(True), 2.2, 0.45),
+    'hoehlenmaul': (h.maul, 7.6, 1.6),
+    'stollenmaul': (lambda: h.maul(True), 7.6, 1.6),
+    'felsloch': (h.felsloch, 5.4, 0.5),
+    'hoehlenausgang': (h.ausgang, 5.0, 1.1),
+    'gruftportal': (h.gruftportal, 7.6, 1.3),
+    'gruftaufgang': (h.gruftaufgang, 5.0, 1.1),
+    'felsbrocken-1': (lambda: h.felsgruppe(3), 3.6, 0.5),
+    'felsbrocken-2': (lambda: h.felsgruppe(8, 0.6), 2.4, 0.3),
     'heilerin': (b.heilerin, 2.4, 0.85),
     'schmied': (b.schmied, 2.4, 0.85),
     'faehrmann': (b.faehrmann, 3.0, 1.1),

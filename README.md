@@ -36,11 +36,13 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
   den Gegner zurück, harte lassen ihn taumeln, der letzte wirft ihn zu Boden, mit Blut, Knochensplittern oder Salz
 - Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, dazu ein leiser Hintergrund je Ort (Tropfen,
   fernes Stöhnen, Wind, Wasser an den Pfählen), alles abschaltbar im Menü
-- Zehn Kampforte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
-  Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
+- Zwölf Kampforte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
+  Brackwiesen, Höhle des Ungebundenen (zwei Ebenen), Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
-- Die Aschegruft wird bei jedem Spiel neu aus Teilstücken gebaut: Höhlen, Kammern, geknickte Gänge und Sackgassen
-  mit drei Schatztruhen. Ihre aufgedeckte Karte wird darum nicht gespeichert
+- Höhlen betritt man durch ein dunkles Maul im Fels, tiefer geht es durch Löcher mit grob gehauenen Stufen; Grüfte haben einen gemauerten Bogen.
+  Der Held geht hinein, der Name erscheint erst beim Draufzeigen, drinnen führt helles Tageslicht wieder hinaus
+- Höhle und Aschegruft werden bei jedem Spiel neu aus Teilstücken gebaut: erdige Höhlen mit engen Gängen, die Gruft aus gemauerten Kammern, dazu Sackgassen
+  mit Schatztruhen. Ihre aufgedeckte Karte wird darum nicht gespeichert
 - Licht aus Feuerschalen, Wandfackeln, Kerzen, Laternen, Leuchtpilzen, Glutrissen und kalten Deckenrissen,
   dazu Staub, Funken, Ascheflocken, Dunst und Glühwürmchen
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge

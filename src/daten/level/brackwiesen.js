@@ -36,14 +36,14 @@ export const brackwiesen = {
     [2.4, [15, 18], [16, 23], [19, 28], [24, 29], [28, 26]],
   ],
   loecher: [
-    [24.5, 7.5, 1.1],
+    [25.6, 8.6, 1.1],
     [15, 19, 1.2],
   ],
   fackeln: [
     [5, 6],
     [9, 8],
     [15, 5],
-    [26, 6],
+    [27, 8],
     [25, 19],
     [13, 16],
     [6, 17],
@@ -79,7 +79,7 @@ export const brackwiesen = {
     [25.5, 17.5, 'netzfischer'],
     [17, 19.5, 'salzbrecher'],
     [13.5, 20.5, 'schlickkriecher'],
-    [8, 26, 'schlickkriecher'],
+    [10.2, 25.8, 'schlickkriecher'],
     [18.5, 27.5, 'siegelbinder'],
   ],
   rudel: [
@@ -90,11 +90,12 @@ export const brackwiesen = {
   elite: [[27.5, 25.5, 'salzbrecher', 'eisern', 'Grannus Salzschlund']],
   beute: [
     [26.5, 9.3, 'helm', 1],
-    [7.5, 28.5, 'amulett', 1],
+    [9.5, 29.2, 'amulett', 1],
   ],
   ausgaenge: [
     { ort: [4.7, 7.4], nach: 'pfahlheim', an: [21.5, 16.8], bild: 'wegweiser' },
-    { ort: [6.6, 28.2], nach: 'aschegruft' },
+    { ort: [24.2, 5.4], nach: 'hoehle', bild: 'hoehlenmaul' },
+    { ort: [8.6, 27.6], nach: 'aschegruft', bild: 'gruftportal', spiegel: true },
     { ort: [29.6, 25.2], nach: 'krustenpfad', an: [6, 7.5], bild: 'wegweiser' },
   ],
 };

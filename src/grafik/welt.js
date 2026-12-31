@@ -9,6 +9,7 @@ import { maleMauer } from './mauer.js';
 import { wandlinie } from './wandlinie.js';
 import { maleInseln } from './insel.js';
 import { baueSaum } from './saum.js';
+import { amEingang } from './oeffnung.js';
 import { LEUCHTEN } from './objekte.js';
 import { anwesende } from '../spiel/leute.js';
 
@@ -122,7 +123,7 @@ function baueWelt() {
   const dinge = [
     ...[...karte.objekte, ...karte.kulisse].map(alsDing),
     ...anwesende().map(alsPerson),
-    ...baueSaum(karte.felder, thema.saum),
+    ...baueSaum(karte.felder, thema.saum).filter((d) => !amEingang(karte.ausgaenge, d.x, d.y)),
   ];
   welt = {
     id: karte.id,

@@ -60,7 +60,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilder in `bilder/figuren/`, Maße in `masse.json` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
-| Gebaute Höhle  | Level mit `bauplan` wie `daten/level/aschegruft.js`; neuer Raum in `daten/teilstuecke/gruft.js`, neue Dekogruppe in `daten/teilstuecke/gruppen.js` |
+| Eingang (Höhle, Gruft, Loch) | `daten/eingaenge.js`, Modell in `werkzeuge/modelle/hoehlen.py`, Licht in `LEUCHTEN`; am Ausgang im Level unter `bild` nennen |
+| Gebaute Höhle  | Level mit `bauplan` wie `daten/level/hoehle.js` (Fels) oder `aschegruft.js` (gemauert); neuer Raum in `daten/teilstuecke/hoehle.js` oder `gruft.js`, neue Dekogruppe in `daten/teilstuecke/gruppen.js` |
 | Geländeform    | `spiel/grundriss.js` |
 | Gefahr         | eigene Datei in `spiel/umwelt/` und in `grafik/umwelt/`, je dort in `verzeichnis.js`; im Level unter `umwelt` nennen |
 | Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Mischböden unter `dazu` (`grafik/uebergang.js`), Wetter in `grafik/teilchen.js` |
@@ -91,6 +92,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Schaden, Verteidigung, Höchstwerte | `spiel/werte.js`     |
 | Zielen mit gezogenem Finger, wen es trifft | `ui/zielen.js`, `zielBei` in `spiel/ziele.js` |
 | Steuerkreuz, Pause, Einstellungen, Leistungstest | `ui/steuerkreuz.js`, `ui/pause.js`, `ui/einstellungen.js`, `ui/leistung.js` |
+| Durch einen Eingang gehen: wo hinein, wo davor, was Fels versperrt | `spiel/eingang.js`, Ablauf in `spiel/uebergang.js`; Bild, Name und Antippen in `grafik/oeffnung.js` |
 | Bannen: wer reif ist, wie lange die Kette zieht | `spiel/bannen.js` |
 | Gebundene Wesen, Groll, Losreißen, Freilassen | `spiel/gefaess.js`, ihre Boni in `spiel/gaben.js`, ihre Taten in `spiel/taten.js` |
 | Zufallsgegenstände, Chancen je Seltenheit | `spiel/gegenstand.js` |

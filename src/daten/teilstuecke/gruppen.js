@@ -11,6 +11,8 @@ export const SPERRT = {
   lagerfeuer: 0.5,
   altar: 0.7,
   fackel: 0.4,
+  'felsbrocken-1': 0.7,
+  'felsbrocken-2': 0.5,
 };
 
 export const GRUPPEN = {
@@ -117,6 +119,27 @@ export const GRUPPEN = {
     spuren: [
       ['geroell', 1, 2, 1.3],
       ['pfuetze', 0, 1, 1],
+    ],
+  },
+  felsen: {
+    anker: 'wand',
+    dinge: [
+      ['felsbrocken-1', 1, 2, 1.2],
+      ['felsbrocken-2', 1, 2, 1.6],
+    ],
+    spuren: [['geroell', 2, 3, 1.6]],
+  },
+  geroellfeld: { anker: 'frei', dinge: [['felsbrocken-2', 0, 1, 0.8]], spuren: [['geroell', 3, 5, 1.8]] },
+  koboldbau: {
+    anker: 'mitte',
+    dinge: [
+      ['lagerstatt', 2, 3, 1.7],
+      ['gebeine', 1, 1, 1.4],
+      ['fass', 1, 1, 2.2],
+    ],
+    spuren: [
+      ['knochen', 2, 3, 2],
+      ['blut', 1, 2, 1.6],
     ],
   },
   deckenriss: {

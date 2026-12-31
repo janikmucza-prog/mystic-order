@@ -22,6 +22,8 @@ export const LEUCHTEN = {
   altar: { farbe: '255,170,80', r: 140, hoch: 70 },
   leuchtfeuer: { farbe: '255,225,160', r: 260, hoch: 105 },
   knolle: { farbe: '255,70,25', r: 125, hoch: 20 },
+  hoehlenausgang: { farbe: '165,200,255', r: 235, hoch: 45, kalt: true }, // Tageslicht
+  gruftaufgang: { farbe: '165,200,255', r: 220, hoch: 45, kalt: true },
   langhaus: { farbe: '255,150,60', r: 190, hoch: 80 },
   esse: { farbe: '255,110,30', r: 190, hoch: 60 },
   faehrboot: { farbe: '255,160,70', r: 110, hoch: 60, seite: -85 },

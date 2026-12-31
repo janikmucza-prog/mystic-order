@@ -39,7 +39,7 @@ export const laugenkammer = {
   gegner: [[14.5, 12, 'mutterlauge']],
   beute: [],
   ausgaenge: [
-    { ort: [3.8, 11.6], nach: 'leuchtturmkeller', an: [18.8, 20.8] },
-    { ort: [14, 12], nach: 'leib', an: [6, 6.5], nachSieg: 'mutterlauge' },
+    { ort: [3.4, 12], nach: 'leuchtturmkeller', bild: 'hoehlenausgang', spiegel: true },
+    { ort: [14, 12], nach: 'leib', bild: 'felsloch', nachSieg: 'mutterlauge' },
   ],
 };

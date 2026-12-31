@@ -45,7 +45,7 @@ function pruefeOrt(id) {
   l.beute.forEach((b) => assert.ok(GRUND[b[2]], b[2]));
   const objekte = [...l.objekte, ...l.kulisse].map((o) => o[2]);
   objekte.push(...l.leute.map((p) => LEUTE[p[2]].bild));
-  objekte.push(...l.ausgaenge.map((a) => a.bild || 'treppe'));
+  objekte.push(...l.ausgaenge.map((a) => a.bild));
   objekte.forEach((o) => assert.ok(existsSync(`bilder/objekte/${o}.webp`) && objektmasse[o], o));
   l.umwelt.forEach((u) => assert.ok(UMWELT[u], u));
 }
@@ -61,8 +61,9 @@ test('Ausgänge führen auf freien Boden und nicht sofort weiter', () => {
   for (const id of Object.keys(LEVEL)) {
     ladeKarte(id);
     for (const a of karte.ausgaenge) {
-      ladeKarte(a.nach);
-      const an = a.an || karte.start;
+      karte.id = id;
+      betrete(a.nach, a.an);
+      const an = [zustand.held.x, zustand.held.y];
       assert.ok(istBoden(...an), `${id} nach ${a.nach}`);
       for (const b of karte.ausgaenge)
         assert.ok(Math.hypot(b.ort[0] - an[0], b.ort[1] - an[1]) > 1, `${id} nach ${a.nach}`);

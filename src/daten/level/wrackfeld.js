@@ -66,15 +66,15 @@ export const wrackfeld = {
     [8.5, 21.6, 'schlickkriecher'],
     [10, 28.5, 'siegelbinder'],
     [17, 29, 'laternengeist'],
-    [25, 25, 'salzbrecher'],
-    [26.5, 26.5, 'siegelbinder'],
+    [23.5, 28.4, 'salzbrecher'],
+    [20.5, 28.5, 'siegelbinder'],
     [20.5, 24.5, 'laternengeist'],
   ],
   rudel: [
     [18.2, 7.4, 'matrose', 5],
     [15, 16, 'matrose', 6],
   ],
-  elite: [[25, 28, 'matrose', 'rasend', 'Bootsmann Krell']],
+  elite: [[21.5, 27, 'matrose', 'rasend', 'Bootsmann Krell']],
   beute: [
     [20, 10.4, 'axt', 2],
     [5, 22.4, 'eisen', 1],
@@ -82,6 +82,6 @@ export const wrackfeld = {
   ],
   ausgaenge: [
     { ort: [5.4, 7.6], nach: 'reusenwald', an: [27, 26.5], bild: 'wegweiser' },
-    { ort: [27.8, 26], nach: 'leuchtturmkeller', an: [17, 4.6] },
+    { ort: [26, 25.7], nach: 'leuchtturmkeller', bild: 'gruftportal' },
   ],
 };
