@@ -21,8 +21,14 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 ## Stand
 
-- Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke; Laufen und Angreifen per Antippen
-- Zehn Orte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
+- Sechs Klassen (und der Ritter) mit je drei Fähigkeiten, dazu Tränke
+- Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
+- Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
+- Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig
+- Speichern von selbst, je Figur und nur im jeweiligen Browser
+- Kampf mit Ausholen, Treffer in der Mitte des Schlags, Zucken, Taumeln, Blut und liegenden Gefallenen
+- Erzeugte Geräusche für Kampf, Gegner, Schritte, Zauber und Beute, abschaltbar im Menü
+- Zehn Kampforte mit Übergängen, jeder mit eigenem Gelände, Licht und meist einer eigenen Gefahr:
   Brackwiesen, Aschegruft, Krustenpfad (brechende Stege), Ertrunkener Hof (Flut), Salzstollen, Reusenwald (Fallen),
   Wrackfeld (Gewitter), Leuchtturmkeller (kreisender Strahl), Kammer der Lauge, Im Leib der Lauge (Dorne im Herztakt)
 - Sechzehn Gegner mit neun Verhaltensweisen, darunter die Endgegner Mutter Lauge und das Herz der Lauge
@@ -33,7 +39,16 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 
 ## Offen
 
-- Speichern (beim Neuladen ist alles weg)
-- Sterben: der Held behält immer mindestens 10 % Leben
-- Siedlung Pfahlheim
+Als Nächstes, in dieser Reihenfolge:
+
+1. Gegnergruppen: kleine Gegner in Rudeln von 5 bis 8, dazu Elite-Gegner (Kampfdauer etwa 10 Sekunden)
+2. Heiltränke füllen das Leben nach und nach statt auf einen Schlag
+3. Fähigkeitenbäume für alle sechs Klassen
+4. Beute ausbauen, Gürtel für Tränke
+5. Große offene Marsch mit Wegsteinen
+
+Außerdem:
+
+- Lauftempo am iPad beurteilen (jetzt 3,4 Felder je Sekunde, zur Wahl stehen 4 bis 4,5)
+- Klang und Lautstärke der Geräusche am iPad beurteilen
 - Angelegte Ausrüstung am Helden sichtbar machen
