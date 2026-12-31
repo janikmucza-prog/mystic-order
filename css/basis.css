@@ -27,3 +27,4 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #titel.an{animation:titel 3.4s ease-out}
 @keyframes titel{0%{opacity:0}15%,65%{opacity:1}100%{opacity:0}}
 .orb.fliesst{border-color:#c9a45c;box-shadow:0 0 0 3px #0c0a08,0 0 0 7px #8a6a34,0 0 26px #e6b45a88}
+#beutenamen{position:fixed;right:14px;bottom:clamp(118px,17vw,160px);min-height:44px;padding:6px 18px;border:4px ridge #756a54;border-radius:2px;background:#15120eee;color:#e0c65a;letter-spacing:.08em;touch-action:none}#beutenamen[hidden]{display:none}#beutenamen:active{border-color:#e6c46a}

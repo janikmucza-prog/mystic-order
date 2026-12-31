@@ -3,6 +3,7 @@ import { backe } from '../kern/leinwand.js';
 import { rnd } from '../kern/mathe.js';
 import { STEG } from '../spiel/grundriss.js';
 import { flach, zellenVon, maleFlecken } from './boden.js';
+import { maleUebergaenge } from './uebergang.js';
 import { weich as punkt } from './flecken.js';
 
 const FEIN = 32; // Punkte je Feld in der Schablone
@@ -38,7 +39,7 @@ function schablone(felder, zellen, weich) {
 }
 
 // Oberfläche aller Inseln, freigestellt
-function oberflaeche(w, h, k, felder, thema, textur) {
+function oberflaeche(w, h, k, felder, thema, texturen) {
   const zellen = zellenVon(felder);
   const n = felder.length * 128;
   return backe(
@@ -47,8 +48,9 @@ function oberflaeche(w, h, k, felder, thema, textur) {
     (g) => {
       g.translate(w / 2, 0);
       flach(g);
-      g.fillStyle = g.createPattern(textur, 'repeat');
+      g.fillStyle = g.createPattern(texturen.boden, 'repeat');
       g.fillRect(0, 0, n, n);
+      maleUebergaenge(g, felder, thema, texturen.dazu);
       maleFlecken(g, zellen, thema);
       if (thema.steg)
         for (const [i, j] of zellen) if (felder[j][i] === STEG) punkt(g, i * 128 + 64, j * 128 + 64, 120, thema.steg);
@@ -61,9 +63,9 @@ function oberflaeche(w, h, k, felder, thema, textur) {
 
 const gib = (cv) => (cv.width = cv.height = 0); // Speicher sofort freigeben, auf dem iPad ist er knapp
 
-export function maleInseln(w, h, k, felder, thema, textur) {
+export function maleInseln(w, h, k, felder, thema, texturen) {
   const { dicke, rand } = thema.insel;
-  const oben = oberflaeche(w, h, k, felder, thema, textur);
+  const oben = oberflaeche(w, h, k, felder, thema, texturen);
   const seite =
     dicke &&
     backe(
@@ -81,7 +83,7 @@ export function maleInseln(w, h, k, felder, thema, textur) {
     w,
     h,
     (g) => {
-      if (thema.umland) maleUmland(g, w, felder.length, thema, textur);
+      if (thema.umland) maleUmland(g, w, felder.length, thema, texturen.boden);
       for (let y = dicke; y > 0; y -= 2) g.drawImage(seite, 0, y, w, h);
       g.drawImage(oben, 0, 0, w, h);
     },

@@ -54,7 +54,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Level          | eigene Datei in `daten/level/`, dort in `verzeichnis.js`; Ausgang in einem anderen Level |
 | Geländeform    | `spiel/grundriss.js` |
 | Gefahr         | eigene Datei in `spiel/umwelt/` und in `grafik/umwelt/`, je dort in `verzeichnis.js`; im Level unter `umwelt` nennen |
-| Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Wetter in `grafik/teilchen.js` |
+| Levelthema     | eigene Datei in `grafik/themen/`, dort in `verzeichnis.js`; Bodenspuren in `grafik/flecken.js`, Mischböden unter `dazu` (`grafik/uebergang.js`), Wetter in `grafik/teilchen.js` |
 | Objekt         | Modell in `werkzeuge/modelle/` oder Bild in `bilder/objekte/`, Maße in `masse.json` daneben; Licht in `grafik/objekte.js` |
 | Stoff (Blut, Knochen, Salz) | `daten/stoffe.js` und Trefferklang in `klang/stoffe.js`; beim Gegner unter `stoff` nennen |
 | Stimme         | `klang/stimmen.js`, beim Gegner unter `stimme` nennen |

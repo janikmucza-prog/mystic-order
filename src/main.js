@@ -24,6 +24,7 @@ import { passeFeinheitAn } from './grafik/feinheit.js';
 import { halteGangbilder } from './grafik/figuren/gangbilder.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, benutzeFaehigkeit } from './ui/leiste.js';
+import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
 import { zeigeTitel } from './ui/titel.js';
 import { starteMenue } from './ui/menue.js';
 import { zeige, schliesse } from './ui/tafel.js';
@@ -53,6 +54,7 @@ starteKlang();
 starteLeiste();
 starteMenue(() => gesichert);
 starteEingabe();
+starteBeutenamen();
 bei('geaendert', () => {
   aktualisiereLeiste();
   zeige();
@@ -131,6 +133,7 @@ function bild(jetzt) {
     lasseVergehen(dt);
   }
   aktualisiereLeiste();
+  aktualisiereBeutenamen();
   zeichne(jetzt / 1000);
   requestAnimationFrame(bild);
 }

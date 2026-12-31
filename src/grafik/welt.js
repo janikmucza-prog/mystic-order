@@ -35,18 +35,18 @@ function baueMauern(f, hoehe, texturen) {
   return mauern;
 }
 
-function baueBoden(thema, textur) {
+function baueBoden(thema, texturen) {
   const n = karte.groesse;
   const [w, h] = [n * ISO_B, n * ISO_H + 60];
   const k = n > 26 ? 1.2 : 1.5; // große Karten etwas gröber, sonst wird die Leinwand auf dem iPad zu groß
   const bild = thema.insel
-    ? maleInseln(w, h, k, karte.felder, thema, textur)
+    ? maleInseln(w, h, k, karte.felder, thema, texturen)
     : backe(
         w,
         h,
         (g) => {
           g.translate(w / 2, 0);
-          maleBoden(g, karte.felder, thema, textur);
+          maleBoden(g, karte.felder, thema, texturen);
         },
         k,
       );
@@ -74,7 +74,7 @@ function baueWelt() {
     id: karte.id,
     thema,
     texturen,
-    boden: baueBoden(thema, texturen.boden),
+    boden: baueBoden(thema, texturen),
     mauern: thema.mauer ? baueMauern(karte.felder, thema.mauerhoehe, texturen) : [],
     dinge,
     lichter: sammleLichter(dinge, thema),

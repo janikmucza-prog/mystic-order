@@ -1,6 +1,7 @@
 // Kammer der Lauge: Salzinsel in einem See, der von unten glimmt.
 export const lauge = {
   boden: 'boden-stollen',
+  dazu: [{ textur: 'boden-kruste', anteil: 0.45 }],
   insel: { weich: true, dicke: 26, rand: 'rgba(8,24,26,.75)' },
   tiefe: { textur: 'sole', ton: '#d5fff4', tempo: 7 },
   flecken: ['salz', 'riss', 'dunkel'],

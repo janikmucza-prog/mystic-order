@@ -1,6 +1,7 @@
 // Krustenpfad: weiße Salzschollen auf leuchtender Sole, kalter Salzstaub in der Luft.
 export const kruste = {
   boden: 'boden-kruste',
+  dazu: [{ textur: 'boden-stollen', anteil: 0.42 }],
   insel: { weich: true, dicke: 20, rand: 'rgba(12,34,34,.72)' },
   tiefe: { textur: 'sole', ton: '#ffffff', tempo: 9 },
   saum: { hinten: ['salznadel', 'salzhaufen'], vorn: ['salzhaufen'], dichte: 0.1 },

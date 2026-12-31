@@ -13,4 +13,5 @@ export const brocken = {
   hoehe: 124,
   gang: 'laufen',
   nah: 1.15,
+  ton: '#8d9b86',
 };

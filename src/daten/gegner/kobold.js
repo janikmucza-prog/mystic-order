@@ -12,4 +12,5 @@ export const kobold = {
   stimme: 'quieken',
   hoehe: 92,
   gang: 'laufen',
+  ton: '#bb5038',
 };

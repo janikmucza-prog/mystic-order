@@ -1,9 +1,11 @@
 // Gegner weichen einander aus, damit ein Rudel den Helden umringt und nicht an einer Stelle steht.
 import { istBoden } from './karte.js';
+import { abstand } from '../kern/mathe.js';
 import { GEGNER } from '../daten/gegner/verzeichnis.js';
 
-const KOERPER = 0.0039; // Felder Halbmesser je Bildpunkt Größe
-const EILE = 7; // so schnell löst sich eine Überlappung auf, je Sekunde
+const KOERPER = 0.0052; // Felder Halbmesser je Bildpunkt Größe
+const EILE = 14; // so schnell löst sich eine Überlappung auf, je Sekunde
+const HELD = 0.42; // Halbmesser des Helden
 const NAEHE = 12; // weiter weg vom Helden drängt niemand
 
 const halbmesser = (m) => GEGNER[m.art].hoehe * KOERPER * (m.elite ? 1.2 : 1);
@@ -25,8 +27,15 @@ export function draenge(gegner, held, dt) {
       if (!dx && !dy) dx = 0.01;
       const l = Math.hypot(dx, dy);
       if (l >= soll) continue;
-      const s = (((soll - l) / l) * Math.min(1, EILE * dt)) / 2;
-      schiebe(a, -dx * s, -dy * s);
-      schiebe(b, dx * s, dy * s);
+      // Wer näher am Helden steht, behält seinen Platz, der andere weicht. So bildet sich ein Ring statt eines Knäuels
+      const s = ((soll - l) / l) * Math.min(1, EILE * dt);
+      const vorn = abstand(a, held) < abstand(b, held) ? 0.15 : 0.85;
+      schiebe(a, -dx * s * vorn, -dy * s * vorn);
+      schiebe(b, dx * s * (1 - vorn), dy * s * (1 - vorn));
     }
+  for (const m of nah) {
+    const l = abstand(m, held) || 0.01;
+    const soll = Math.min(halbmesser(m) + HELD, (GEGNER[m.art].nah || 1) - 0.05);
+    if (l < soll) schiebe(m, ((m.x - held.x) / l) * (soll - l), ((m.y - held.y) / l) * (soll - l));
+  }
 }

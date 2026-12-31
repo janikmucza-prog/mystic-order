@@ -45,25 +45,28 @@ const ART = {
   sole: funkeln('110,220,195', 200, 120, 20),
   feuer: {
     bild: rund([
-      [0, 'rgba(255,240,190,.95)'],
-      [0.3, 'rgba(255,140,30,.6)'],
-      [1, 'rgba(150,20,0,0)'],
+      [0, 'rgba(255,196,96,.8)'],
+      [0.16, 'rgba(255,112,22,.55)'],
+      [0.5, 'rgba(190,38,6,.28)'],
+      [1, 'rgba(110,10,0,0)'],
     ]),
     weite: 250,
-    anzahl: 70,
+    anzahl: 64,
     groesse: 26,
     modus: 'lighter',
+    kraft: 0.62,
   },
   frost: {
     bild: rund([
-      [0, 'rgba(220,240,255,.95)'],
-      [0.35, 'rgba(70,140,255,.5)'],
+      [0, 'rgba(190,225,255,.8)'],
+      [0.2, 'rgba(70,140,255,.45)'],
       [1, 'rgba(0,20,120,0)'],
     ]),
     weite: 250,
     anzahl: 70,
     groesse: 18,
     modus: 'lighter',
+    kraft: 0.6,
   },
   schlamm: {
     bild: rund([
@@ -81,9 +84,10 @@ const ART = {
       [1, 'rgba(60,50,40,0)'],
     ]),
     weite: 45,
-    anzahl: 18,
+    anzahl: 16,
     groesse: 18,
     modus: 'source-over',
+    kraft: 0.4,
   },
 };
 
@@ -93,13 +97,20 @@ export function zeichneEffekt(g, f, x, y) {
   g.globalAlpha = Math.max(0, 1 - f.t * f.t) * (art.kraft || 1);
   for (let k = 0; k < art.anzahl; k++) {
     const a = (k / art.anzahl) * 6.283 + rnd(k, 1);
-    const m = art.weite * f.t * (0.75 + rnd(k, 2) * 0.35);
+    const m = art.weite * (0.16 + f.t * 0.84) * (0.75 + rnd(k, 2) * 0.35);
     const R = art.groesse * (1 - f.t * 0.4) * (0.6 + rnd(k, 3));
     g.drawImage(art.bild, x + Math.cos(a) * m - R, y - 16 + (Math.sin(a) * m) / 2 - R * 1.2, 2 * R, 2.4 * R);
   }
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
 }
+
+// Fackeln brennen heller als der Feuerring, hier liegen nur wenige Flammen übereinander
+const flamme = rund([
+  [0, 'rgba(255,240,190,.95)'],
+  [0.3, 'rgba(255,140,30,.6)'],
+  [1, 'rgba(150,20,0,0)'],
+]);
 
 export function zeichneFackel(g, x, y, t, i, j, farbe) {
   zeichneObjekt(g, 'fackel', x, y);
@@ -109,7 +120,7 @@ export function zeichneFackel(g, x, y, t, i, j, farbe) {
     const r = 13 * (1 - p) + 3;
     g.globalAlpha = 1 - p * p;
     g.drawImage(
-      farbe ? glanz(farbe) : ART.feuer.bild,
+      farbe ? glanz(farbe) : flamme,
       x + Math.sin(t * 7 + k * 2.1 + j) * 5 * p - r,
       y - 45 - p * 30 - r,
       2 * r,

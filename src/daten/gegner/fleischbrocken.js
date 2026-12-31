@@ -14,5 +14,5 @@ export const fleischbrocken = {
   gang: 'laufen',
   nah: 1.15,
   bild: 'brocken',
-  ton: '#b0564c',
+  ton: '#c23f36',
 };

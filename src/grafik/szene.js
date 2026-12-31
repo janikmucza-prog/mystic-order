@@ -118,7 +118,7 @@ export function zeichne(t) {
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());
     zeichneNamen(g, benannte());
-    zeichneBeute(g, zustand.beute);
+    zeichneBeute(g, zustand.beute, t);
     zeichneTexte(g, zustand.texte);
   });
 }

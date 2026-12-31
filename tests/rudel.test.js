@@ -61,7 +61,7 @@ test('Ein Rudel umringt den Helden, statt ineinander zu stehen', () => {
   buehne(...rudel);
   Object.assign(zustand, { leben: 1e6 });
   laufe(5);
-  for (const a of rudel) for (const b of rudel) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 0.3);
+  for (const a of rudel) for (const b of rudel) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 0.45);
   assert.ok(rudel.every((m) => Math.hypot(m.x - 12, m.y - 12) < 2.2));
 });
 

@@ -1,15 +1,28 @@
 // Namen der Beute, Ziele der Ausgänge und aufsteigende Zahlen. Merkt sich die Kästen für das Antippen.
-import { iso, oval } from '../kern/leinwand.js';
+import { iso } from '../kern/leinwand.js';
+import { zeichneStueck } from './beutestuecke.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 
 export const kaesten = new Map(); // Beute -> [x, y, Breite, Höhe] in Weltpunkten
 
-export function zeichneBeute(g, beute) {
+let namenBis = 0; // so lange stehen die Namen der Beute im Bild
+// nurWennAn: verlängert nur, was gerade zu sehen ist
+export function zeigeBeutenamen(bis, nurWennAn = false) {
+  if (!nurWennAn || namenBis === Infinity) namenBis = bis;
+}
+
+export function zeichneBeute(g, beute, t) {
   kaesten.clear();
+  const mitNamen = performance.now() < namenBis;
   g.textAlign = 'center';
   g.font = 'bold 15px Palatino,Georgia';
   for (const l of beute) {
     const [x, y] = iso(l.x, l.y);
+    zeichneStueck(g, l, x, y, t);
+    if (!mitNamen) {
+      kaesten.set(l, [x - 20, y - 22, 40, 34]);
+      continue;
+    }
     const w = g.measureText(l.n).width + 14;
     let ly = y - 31;
     const belegt = () =>
@@ -19,7 +32,6 @@ export function zeichneBeute(g, beute) {
     while (belegt()) ly -= 23;
     const kasten = [x - w / 2, ly, w, 21];
     kaesten.set(l, kasten);
-    oval(g, x, y, l.gold ? 9 : 6, l.gold ? 4 : 3, l.c);
     g.fillStyle = '#000c';
     g.fillRect(...kasten);
     g.fillStyle = l.c;

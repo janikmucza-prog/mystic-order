@@ -4,6 +4,7 @@ import { istVerborgen } from '../spiel/verhalten/verzeichnis.js';
 import { wasserBei } from '../spiel/umwelt/gezeiten.js';
 import { ISO_B, iso, oval } from '../kern/leinwand.js';
 import { rund } from './effekte.js';
+import { sicht } from './sicht.js';
 import { zugVon } from '../spiel/elite.js';
 import { figurVon } from './figuren/verzeichnis.js';
 import { haltung } from './figuren/haltung.js';
@@ -97,7 +98,7 @@ export function zeichneFigur(g, o, art, t) {
   const bild = { ...lage, toenung: toenung(o), ton: figur.ton || '', tauche };
   zeichneGemalt(g, figur.bild, figur.hoehe, bild, x + lage.vor[0], y + lage.vor[1]);
   if (tauche > 3) zeichneRing(g, x, y + 2, 'rgba(190,225,215,.5)', r * (0.7 + ((t * 0.6 + o.x) % 1) * 0.5), 1.2);
-  if (!istHeld) zeichneLeben(g, o, figur, x, y);
+  if (!istHeld && sicht.zeigt(x, y)) zeichneLeben(g, o, figur, x, y);
 }
 
 // Ein verborgener Lauerer verrät sich nur durch Blasen im Schlamm

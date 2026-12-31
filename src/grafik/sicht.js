@@ -16,6 +16,11 @@ export const sicht = {
     const sy = this.cy + y * this.Z;
     return sx > -150 && sx < this.W + 150 && sy > -150 && sy < this.H + 180;
   },
+  // Steht der Punkt frei im Bild, also weder am Rand noch hinter der Leiste?
+  zeigt(x, y) {
+    const [sx, sy] = [this.cx + x * this.Z, this.cy + y * this.Z];
+    return sx > 20 && sx < this.W - 20 && sy > 0 && sy < this.H - 92;
+  },
   folge() {
     const [x, y] = iso(zustand.held.x, zustand.held.y);
     this.cx = this.W / 2 - x * this.Z;

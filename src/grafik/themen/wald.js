@@ -1,6 +1,7 @@
 // Reusenwald: tote Bäume mit Gehängten, grüne Laternen, fast kein Himmel.
 export const wald = {
   boden: 'boden-wald',
+  dazu: [{ textur: 'boden-marsch', anteil: 0.45, ton: '#a8b8a0' }],
   umland: 0.62,
   insel: { weich: true, dicke: 0 },
   saum: {

@@ -82,4 +82,27 @@ function pfuetze(g, x, y, i, j) {
   weich(g, x + 50, y + 50, 70, 'rgba(150,172,168,.16)');
 }
 
-export const FLECKEN = { blut, dunkel, riss, knochen, salz, pfuetze };
+// Kleine Steine, dichter in der Mitte des Haufens
+function geroell(g, x, y, i, j) {
+  if (rnd(i * 3, j * 11) < 0.9) return;
+  weich(g, x + 64, y + 64, 90, 'rgba(12,10,8,.4)');
+  for (let k = 0; k < 26; k++) {
+    const [a, d] = [rnd(k, i) * 6.3, rnd(j, k) ** 1.4 * 92];
+    const [px, py, r] = [x + 64 + Math.cos(a) * d, y + 64 + Math.sin(a) * d, 3 + rnd(k, j) * 9];
+    const hell = 62 + rnd(i + k, j) * 46;
+    for (const [versatz, farbe] of [
+      [3, 'rgba(0,0,0,.6)'],
+      [0, `rgb(${hell},${hell * 0.95},${hell * 0.86})`],
+    ]) {
+      g.beginPath();
+      for (let e = 0; e < 6; e++) {
+        const [w, q] = [(e / 6) * 6.3 + a, r * (0.75 + rnd(e, k) * 0.5)];
+        g.lineTo(px + versatz + Math.cos(w) * q, py + versatz + Math.sin(w) * q);
+      }
+      g.fillStyle = farbe;
+      g.fill();
+    }
+  }
+}
+
+export const FLECKEN = { geroell, blut, dunkel, riss, knochen, salz, pfuetze };
