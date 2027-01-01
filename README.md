@@ -9,7 +9,7 @@ Spieltitel: **Mystic Order**.
 npm start
 ```
 
-Dann `http://localhost:8000/klassenwahl.html` öffnen: Das ist das Startmenü. Dort wählst du eine deiner Figuren oder erweckst eine neue und startest das Spiel. Ein Doppelklick auf `index.html` reicht
+Dann `http://localhost:8000/klassenwahl.html` öffnen: Das ist das Startmenü. Dort stehen deine Figuren in der Halle: Antippen wählt eine aus, oder du erweckst eine neue. Ein Doppelklick auf `index.html` reicht
 nicht, weil das Spiel aus Modulen besteht.
 
 `http://localhost:8000` startet direkt ins Spiel, ohne Figur und ohne Speichern.

@@ -6,7 +6,7 @@ klassenwahl.html     Startmenü: eigene Figuren, für eine neue die Klassenwahl;
 bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur ein Bilderbogen, Köpfe in bildnis/, Ausschnitte in masse.json)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
-css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel, koennen: Fähigkeitenbäume)
+css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel, koennen: Fähigkeitenbäume, klassenwahl und figurenhalle: Startmenü)
 src/laden.js         lädt zuerst Bilder und Maße, dann main.js
 src/main.js          verdrahtet alles und hält die Spielschleife
 src/kern/            Werkzeuge ohne Spielwissen: Rechnen, Ereignisse, Zeichenhilfen
@@ -100,6 +100,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Vergleich mit dem Angelegten     | `spiel/vergleich.js`, Anzeige `ui/stuecke.js` |
 | Anlegen, Ablegen, Benutzen       | `spiel/inventar.js`  |
 | Namen und Figurenplätze          | `spiel/klassenwahl.js` |
+| Eigene Figuren in der Halle, Löschen mit Rückfrage | `ui/figurenhalle.js`, `css/figurenhalle.css` |
 | Treffer und Schaden              | `spiel/kampf.js`     |
 | Fähigkeit auslösen               | `spiel/faehigkeit.js`, was sie tun kann in `spiel/anschluss.js` |
 | Punkte, Voraussetzungen, Ränge, gegenseitige Stärkung, Umlernen | `spiel/koennen.js` |

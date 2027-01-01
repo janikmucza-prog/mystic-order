@@ -1,0 +1,43 @@
+/* Die Halle mit den erweckten Figuren: sie stehen in ein oder zwei Reihen auf dem Steinboden */
+#figuren{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,#0000 30%,#000b),url(../bilder/halle.jpg) 51% 100%/cover #07090a;user-select:none;-webkit-user-select:none}
+#figuren[hidden],#frage[hidden],#figuren button[hidden]{display:none}
+#figuren header{display:flex;gap:16px;align-items:flex-start;padding:16px 18px 0;position:relative;z-index:2;background:linear-gradient(#000b,#0000);pointer-events:none}
+#figuren header div{margin-right:auto}
+#figuren h1{font-size:clamp(28px,3.8vw,46px)}
+#ftext{max-width:34em;margin-top:4px;font-size:16px;color:#c2b798;text-shadow:0 1px 4px #000}
+#fweg{pointer-events:auto;flex:none;min-height:44px;padding:4px 10px;font-size:14px;color:#b9a68f;background:#0a0c0cb3;border:1px solid #4a4838}
+#gestalten{position:relative;min-height:0}
+#gestalten>div{position:absolute;left:3%;right:3%;display:flex;justify-content:center;align-items:flex-end}
+.vorn{bottom:1%;height:74%}
+.hinten{bottom:49%;height:47%}
+.hinten~.vorn{height:49%}
+.gestalt{position:relative;flex:0 1 34%;height:100%;min-height:0;padding:0;border:0;background:none;display:grid;grid-template-rows:1fr auto;justify-items:center}
+.hinten .gestalt{flex-basis:22%}
+.gestalt img{width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%;filter:brightness(.5) saturate(.7) drop-shadow(0 0 1px #000);transform-origin:50% 100%;transition:filter .25s,transform .25s}
+.gestalt::before{content:"";position:absolute;left:12%;right:12%;bottom:34px;height:9%;border-radius:50%;background:radial-gradient(closest-side,#000d,#0000)}
+.gestalt span{position:relative;max-width:100%;padding:3px 10px;text-align:center;line-height:1.15;background:#07090acc;border:1px solid #4a4838}
+.gestalt b,.gestalt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gestalt b{font-size:17px;color:#cbbd99}
+.gestalt small{font-size:13px;color:var(--matt)}
+.gestalt.hart b{color:#d9705c}
+#figuren .gestalt[aria-pressed=true]{background:none}
+.gestalt[aria-pressed=true]{z-index:1}
+.gestalt[aria-pressed=true] img{filter:brightness(1.06) drop-shadow(0 0 16px #e2902f55);transform:scale(1.08)}
+.gestalt[aria-pressed=true]::before{background:radial-gradient(closest-side,#e2902f99,#0000)}
+.gestalt[aria-pressed=true] span{border-color:#a8874c;background:#25170bee}
+.gestalt.gefallen img{filter:grayscale(1) brightness(.5);opacity:.6}
+.gestalt.gefallen[aria-pressed=true] img{filter:grayscale(1) brightness(.85);opacity:.75}
+#figuren footer{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 18px 16px;border-top:5px ridge var(--kupfer);background:linear-gradient(#0f1415d9,#0a0d0ef0),url(../bilder/texturen/mauer-halle.webp) center/256px}
+#fname{font-size:clamp(24px,3vw,34px)}
+#fwas{color:var(--matt)}
+#spielen{min-height:56px;min-width:190px;font-size:22px;border-color:#9a6b32;background:linear-gradient(#a45a18,#4a2007);color:#ffe9bd}
+#spielen:disabled{opacity:.4}
+#neue{min-height:56px}
+#frage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:16px;background:#000b}
+#frage>div{width:min(460px,100%);display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:22px;border:7px ridge var(--kupfer);background:#0d1112}
+#frage h2,#frage p{grid-column:1/-1}
+#frage h2{font-size:28px}
+#frage button{min-height:52px}
+#endgueltig{border-color:#7a332c;background:linear-gradient(#4f1713,#1f0806);color:#f0b9ae}
+@media(max-width:700px){#figuren{background-size:cover,auto 108vh;background-position:0 0,51% -27vh}#figuren header{padding:10px 12px 0;gap:8px}#ftext{font-size:14px}#figuren footer{grid-template-columns:1fr 1fr;padding:10px 12px 14px}#figuren footer div{grid-column:1/-1}#spielen{min-width:0;order:1}.gestalt span{padding:2px 4px}.gestalt b{font-size:14px}.gestalt small{font-size:12px}.hinten{bottom:48%;height:44%}.vorn{height:62%}.hinten~.vorn{height:46%}}
+@media(prefers-reduced-motion:reduce){.gestalt img{transition:none}}

@@ -1,9 +1,10 @@
-// Startmenü: zuerst die eigenen Figuren, für eine neue die Klassenwahl. Verbindet Halle, Tafel und Figurenliste.
+// Startmenü: zuerst die eigenen Figuren, für eine neue die Klassenwahl. Verbindet Halle, Tafel und Figurenhalle.
 import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen/verzeichnis.js';
 import { figurenliste, alsAnhang } from '../spiel/klassenwahl.js';
 import { ablage } from '../spiel/spielstand.js';
 import { browserspeicher } from '../kern/speicher.js';
 import { schlageGlocke } from './glocke.js';
+import { baueFigurenhalle } from './figurenhalle.js';
 
 const $ = (id) => document.getElementById(id);
 const NAMEN = 'Vael,Orsina,Theck,Mirrow,Isolde,Karn,Yselt,Brannoc,Nevra,Oswin,Tamsel,Rhun,Edda,Corvan'.split(',');
@@ -76,56 +77,21 @@ function waehle(n) {
   if (ton) schlageGlocke(TOENE[n]);
 }
 
-// neue: gerade erweckte Figur, die der große Knopf direkt ins Spiel schickt
-function oeffne(titel, text, neue) {
-  $('ftitel').textContent = titel;
-  $('ftext').textContent = text;
-  $('fliste').replaceChildren(
-    ...figuren.alle().map((f, platz) => {
-      const li = document.createElement('li'),
-        wer = document.createElement('div'),
-        was = document.createElement('small'),
-        weg = document.createElement('button');
-      wer.textContent = f.name;
-      const klasse = klassen.find((k) => k.id === f.klasse)?.name ?? '';
-      was.textContent = `${klasse}, Stufe ${f.stufe}${f.hardcore ? ', Hardcore' : ''}${f.gefallen ? ', gefallen' : ''}`;
-      wer.append(was);
-      weg.textContent = 'Löschen';
-      weg.onclick = () => {
-        if (!weg.dataset.sicher) {
-          weg.dataset.sicher = '1';
-          weg.textContent = 'Wirklich?';
-          return;
-        }
-        ablage(speicher, figuren.loesche(platz)?.id).loesche();
-        zeige();
-        zeigeListe();
-      };
-      const los = document.createElement('button');
-      los.textContent = 'Spielen';
-      los.onclick = () => starteSpiel(f);
-      los.disabled = !!f.gefallen;
-      li.append(wer, los, weg);
-      return li;
-    }),
-  );
-  $('spielen').hidden = !neue;
-  $('spielen').textContent = neue ? `Mit ${neue.name} ins Spiel` : '';
-  $('spielen').onclick = () => starteSpiel(neue);
-  $('fzu').textContent = neue ? 'Noch eine Figur erwecken' : 'Neue Figur erwecken';
-  $('fenster').classList.add('offen');
-  $('fzu').focus();
-}
-const schliesse = () => $('fenster').classList.remove('offen');
-const zeigeListe = () =>
-  oeffne(
-    'Deine Figuren',
-    !figuren.alle().length
-      ? 'Noch keine Figur erweckt.'
-      : speicher
-        ? 'Mit Stufe, Ausrüstung und Gold gespeichert in diesem Browser.'
-        : 'Dieser Browser erlaubt kein Speichern. Die Figuren gehen beim Schließen verloren.',
-  );
+const figurenhalle = baueFigurenhalle({
+  alle: figuren.alle,
+  spiele: starteSpiel,
+  loesche(figur) {
+    ablage(speicher, figuren.loesche(figuren.alle().findIndex((f) => f.id === figur.id))?.id).loesche();
+    zeige();
+  },
+  neu: () => figurenhalle.schliesse(),
+});
+const zeigeFiguren = () =>
+  figurenhalle.zeige({
+    text: speicher
+      ? 'Mit Stufe, Ausrüstung und Gold gespeichert in diesem Browser.'
+      : 'Dieser Browser erlaubt kein Speichern. Die Figuren gehen beim Schließen verloren.',
+  });
 
 function erwecke(e) {
   e.preventDefault();
@@ -140,16 +106,16 @@ function erwecke(e) {
   stand.name = $('name').value = '';
   stand.hardcore = false;
   zeige();
-  oeffne(
-    `${name} ist erwacht`,
-    `${k.name}${hardcore ? ', Hardcore: Der Tod ist endgültig' : ''}`,
-    figuren.alle().at(-1),
-  );
+  figurenhalle.zeige({
+    titel: `${name} ist erwacht`,
+    text: hardcore ? 'Hardcore: Der Tod ist endgültig.' : '',
+    id: figuren.alle().at(-1).id,
+  });
 }
 
 // Das Spiel läuft als eigene Seite über der Halle und wird beim Schließen ganz beendet
 function starteSpiel(figur) {
-  schliesse();
+  figurenhalle.schliesse();
   const seite = document.createElement('iframe');
   seite.title = 'Spiel';
   seite.src = `${$('spiel').dataset.seite}#${alsAnhang(figur)}`;
@@ -191,19 +157,16 @@ function verdrahte() {
     stand.name = $('name').value = andere[Math.floor(Math.random() * andere.length)];
     $('fehler').textContent = '';
   };
-  $('liste').onclick = zeigeListe;
-  $('fzu').onclick = schliesse;
+  $('liste').onclick = zeigeFiguren;
   // Nur das Spiel selbst bittet um sein Ende: aus der Pause oder nach einem endgültigen Tod
   addEventListener('message', (e) => {
     if (e.data !== 'mystic-order-ende' || e.source !== $('spiel').querySelector('iframe')?.contentWindow) return;
     beendeSpiel();
-    zeigeListe();
+    zeigeFiguren();
   });
-  $('fenster').onclick = (e) => e.target === $('fenster') && schliesse();
   $('erwecken').onsubmit = erwecke;
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') schliesse();
-    if ($('fenster').classList.contains('offen') || e.target.id === 'name') return;
+    if (figurenhalle.istOffen() || e.target.id === 'name') return;
     if (e.key === 'ArrowRight') waehle(stand.n + 1);
     if (e.key === 'ArrowLeft') waehle(stand.n - 1);
   });
@@ -241,7 +204,7 @@ async function starteHalle() {
     // 30 Bilder je Sekunde genügen und schonen den Akku
     requestAnimationFrame(function bild(t) {
       requestAnimationFrame(bild);
-      if (ruhig.matches || !$('spiel').hidden || t - zuletzt < 30) return;
+      if (ruhig.matches || !$('spiel').hidden || figurenhalle.istOffen() || t - zuletzt < 30) return;
       zuletzt = t;
       h.zeichne(t / 1000);
     });
@@ -267,5 +230,5 @@ starte();
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => stand);
 hot?.ready ? hot.ready(starte) : starte(hot?.data);
-if (figuren.alle().length) zeigeListe(); // wer schon eine Figur hat, wird nicht nach der Klasse gefragt
+if (figuren.alle().length) zeigeFiguren(); // wer schon eine Figur hat, wird nicht nach der Klasse gefragt
 starteHalle();

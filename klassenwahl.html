@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="bilder/symbol-180.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="css/klassenwahl.css">
+<link rel="stylesheet" href="css/figurenhalle.css">
 </head><body>
 <main>
 <section id="halle" aria-label="Halle der sechs Klassen">
@@ -36,7 +37,12 @@
 </form>
 </section>
 </main>
-<div id="fenster" role="dialog" aria-modal="true" aria-labelledby="ftitel"><div><h2 id="ftitel"></h2><p id="ftext"></p><ul id="fliste"></ul><button id="spielen">Ins Spiel</button><button id="fzu">Neue Figur erwecken</button></div></div>
+<section id="figuren" aria-labelledby="ftitel" hidden>
+<header><div><h1 id="ftitel"></h1><p id="ftext"></p></div><button id="fweg">Figur löschen</button></header>
+<div id="gestalten"></div>
+<footer><div><h2 id="fname"></h2><p id="fwas"></p></div><button id="neue">Neue Figur erwecken</button><button id="spielen">Spielen</button></footer>
+<div id="frage" role="alertdialog" aria-modal="true" aria-labelledby="fragetitel" aria-describedby="fragetext" hidden><div><h2 id="fragetitel"></h2><p id="fragetext"></p><button id="behalten">Behalten</button><button id="endgueltig">Endgültig löschen</button></div></div>
+</section>
 <div id="spiel" data-seite="index.html" hidden></div>
 <script type="module" src="src/ui/klassenwahl.js"></script>
 </body></html>
