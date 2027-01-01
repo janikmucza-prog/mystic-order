@@ -1,4 +1,4 @@
-// Oberfläche der Klassenwahl: verbindet Halle, Tafel und Figurenliste.
+// Startmenü: zuerst die eigenen Figuren, für eine neue die Klassenwahl. Verbindet Halle, Tafel und Figurenliste.
 import { klassen, WERTNAMEN, BAUMSTUFEN } from '../daten/klassen/verzeichnis.js';
 import { figurenliste, alsAnhang } from '../spiel/klassenwahl.js';
 import { ablage } from '../spiel/spielstand.js';
@@ -112,6 +112,7 @@ function oeffne(titel, text, neue) {
   $('spielen').hidden = !neue;
   $('spielen').textContent = neue ? `Mit ${neue.name} ins Spiel` : '';
   $('spielen').onclick = () => starteSpiel(neue);
+  $('fzu').textContent = neue ? 'Noch eine Figur erwecken' : 'Neue Figur erwecken';
   $('fenster').classList.add('offen');
   $('fzu').focus();
 }
@@ -192,8 +193,7 @@ function verdrahte() {
   };
   $('liste').onclick = zeigeListe;
   $('fzu').onclick = schliesse;
-  $('spielzu').onclick = beendeSpiel;
-  // Das Spiel selbst kann um das Ende bitten, wenn eine Hardcore-Figur gefallen ist
+  // Nur das Spiel selbst bittet um sein Ende: aus der Pause oder nach einem endgültigen Tod
   addEventListener('message', (e) => {
     if (e.data !== 'mystic-order-ende' || e.source !== $('spiel').querySelector('iframe')?.contentWindow) return;
     beendeSpiel();
@@ -267,4 +267,5 @@ starte();
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => stand);
 hot?.ready ? hot.ready(starte) : starte(hot?.data);
+if (figuren.alle().length) zeigeListe(); // wer schon eine Figur hat, wird nicht nach der Klasse gefragt
 starteHalle();

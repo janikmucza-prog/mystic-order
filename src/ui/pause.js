@@ -15,7 +15,7 @@ const HILFE = [
   ['Bannen', 'Schwäche einen Gegner, dann links auf „Bannen“. Bleib stehen, bis die Kette ihn hat.'],
 ];
 let ergebnis = '';
-let zurKlassenwahl = () => {};
+let zumStartmenue = () => {};
 
 function probe() {
   schliesse();
@@ -34,7 +34,7 @@ function ansicht() {
     schalter('steuerkreuz', 'Steuerkreuz', zeige),
     schalter('messer', 'Bilder je Sekunde', zeige),
     knopf('Leistungstest (15 Sekunden)', 'act', probe),
-    knopf('Zur Klassenwahl', 'act', zurKlassenwahl),
+    knopf('Zum Startmenü', 'act', zumStartmenue),
   );
   if (ergebnis) teil.append(el('p', 'info', ergebnis));
   const hilfe = el('div', 'info');
@@ -44,7 +44,7 @@ function ansicht() {
 }
 
 export function startePause(hinaus) {
-  zurKlassenwahl = hinaus;
+  zumStartmenue = hinaus;
   document.getElementById('pause').onclick = () => (istOffen() ? schliesse() : zustand.tot || oeffne(ansicht));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !istOffen() && !zustand.tot) oeffne(ansicht);

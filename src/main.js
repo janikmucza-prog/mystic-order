@@ -64,7 +64,7 @@ function sichere() {
   gesichert = platz.schreibe(packe());
   if (gesichert) figurenliste(speicher).merke(figur.id, { stufe: zustand.stufe, gefallen: istEndgueltig() });
 }
-const zurKlassenwahl = () => {
+const zumStartmenue = () => {
   if (parent !== window) parent.postMessage('mystic-order-ende', '*');
   else location.href = 'klassenwahl.html';
 };
@@ -75,7 +75,7 @@ starteZielen();
 starteEinstellungen(speicher);
 starteSteuerkreuz();
 starteMesser();
-startePause(zurKlassenwahl);
+startePause(zumStartmenue);
 starteMenue(() => gesichert);
 starteKoennen();
 starteEingabe();
@@ -109,7 +109,7 @@ bei('portal', schliesse);
 bei('besuch', besuche);
 bei('tod', () => {
   sichere();
-  zeigeTod(zurKlassenwahl);
+  zeigeTod(zumStartmenue);
 });
 bei('level', () => {
   halteBoegen();
@@ -123,7 +123,7 @@ zeigeTitel(karte.name);
 if (zustand.einstieg)
   zeigeMoment('Etwas singt im Wasser', 'Niemand hier spricht darüber. Du bist gekommen, um zu fragen', '');
 sichere();
-if (zustand.tot) zeigeTod(zurKlassenwahl);
+if (zustand.tot) zeigeTod(zumStartmenue);
 
 function zeigeOrt() {
   const wer = zustand.klasse ? `${zustand.name}, ${klassenname()}` : klassenname();

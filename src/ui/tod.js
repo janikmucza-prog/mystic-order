@@ -16,11 +16,11 @@ function folgen() {
   return teile.join(' ') || 'Du hast nichts verloren.';
 }
 
-export function zeigeTod(zurKlassenwahl) {
+export function zeigeTod(zumStartmenue) {
   const text = el('p');
   text.textContent = folgen();
   const weiter = istEndgueltig()
-    ? knopf('Zur Klassenwahl', 'act', zurKlassenwahl)
+    ? knopf('Zum Startmenü', 'act', zumStartmenue)
     : knopf('In Pfahlheim erwachen', 'act', () => {
         feld.hidden = true;
         erwache();

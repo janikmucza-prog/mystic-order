@@ -2,8 +2,8 @@
 
 ```
 index.html           nur Aufbau der Seite
-klassenwahl.html     Startseite mit der Klassenwahl; öffnet index.html und übergibt die Figur im Adressanhang
-bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur vorn, hinten, schlag und die Schrittraster geht-vorn, geht-hinten)
+klassenwahl.html     Startmenü: eigene Figuren, für eine neue die Klassenwahl; öffnet index.html und übergibt die Figur im Adressanhang
+bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur ein Bilderbogen, Köpfe in bildnis/, Ausschnitte in masse.json)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
 css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel, koennen: Fähigkeitenbäume)
