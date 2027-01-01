@@ -74,6 +74,61 @@ Format 512×512.
 | `treppe.png` | square stone opening in the ground with worn stone steps leading down into darkness, seen from above at an angle |
 | `fackel.png` | iron tripod brazier with charred wood, not burning, no flame |
 
+## Gegenstände
+
+Gemalt von `werkzeuge/male-gegenstaende.py`, Format nach der Größe im Beutel (`feld`). Zusatz zu jedem Auftrag:
+
+> one single object, centered, complete object visible with margin, dark fantasy role playing game inventory item, painterly pre-rendered 3D look of around the year 2000, worn, scratched, dented, fine detail, strong warm key light from upper left, cold blue rim light from the right, plain flat medium grey background, no hands, no person, no text, no frame
+
+| Datei | Auftrag |
+| --- | --- |
+| `schwert.png` | short medieval sword standing vertically, point up, plain nicked steel blade, simple iron crossguard, worn brown leather grip, round pommel |
+| `breit.png` | broad heavy medieval sword standing vertically, point up, wide steel blade with a deep fuller, brass crossguard with flared ends, dark leather grip |
+| `richt.png` | huge two-handed executioner sword standing vertically, very wide long blade with a flat blunt squared tip, engraved line, dried blood stains, long grip wrapped in black leather, heavy iron crossguard |
+| `axt.png` | one-handed war axe standing vertically, blade at the top, crescent steel axe head with chipped edge, dark ash wood shaft with iron bands |
+| `spalter.png` | massive double-bladed miner war axe standing vertically, blades at the top, pale steel edges crusted with white salt crystals, thick shaft wrapped in rope |
+| `hammer.png` | massive two-handed war hammer, T shape, standing vertically, very large wide horizontal hammer head at the top made of one rectangular dark iron block with a bronze bell shaped striking face on one side, thick wooden handle with leather wrap |
+| `kloeppel.png` | medieval mace weapon made from a church bell clapper, standing vertically, big heavy round iron ball at the top, long tapering forged iron handle, leather grip, iron ring at the bottom, rust and verdigris |
+| `armbrust.png` | medieval crossbow weapon, lying flat, seen from directly above, thick solid walnut wood stock pointing up, short strong curved steel bow mounted crosswise at the top end like the letter T, tight bowstring, iron stirrup at the top, trigger, fully assembled |
+| `harpune.png` | huge heavy siege crossbow weapon, lying flat, seen from directly above, massive dark wood stock pointing up, very thick curved iron bow mounted crosswise at the top end like the letter T, tight rope bowstring, loaded with a barbed iron harpoon bolt, tarred rope wrapped around the stock |
+| `klingen.png` | a pair of two slender curved daggers crossed in an X, points up, polished mirror steel blades, thin black leather grips |
+| `scherben.png` | a pair of two long daggers crossed in an X, points up, blades made of jagged broken mirror glass shards bound with silver wire, dark grips |
+| `stab.png` | very long thin wooden ritual staff standing vertically, gnarled twisted top holding small bone charms on cords, carved notches, old dark wood |
+| `sternstab.png` | very long thin dark blue wooden wizard staff standing vertically, at the top a brass armillary ring with a small glowing pale blue star crystal, brass fittings |
+| `schild.png` | round wooden shield seen from the front, oak planks with iron rim and dented iron boss in the centre, axe marks |
+| `eisen.png` | iron heater shield seen from the front, pointed bottom, riveted steel rim, scratched dark steel face with faded ochre paint cross band |
+| `turm.png` | tall rectangular tower shield seen from the front, thick dark iron plates, big rivets, embossed eye symbol in the centre, moss and dents |
+| `helm.png` | simple medieval norman iron helmet, conical dome, one straight nose guard plate at the front, seen in three-quarter view, empty, dented steel, brass rim with rivets, open face |
+| `visier.png` | closed knight great helm with pointed visor seen in three-quarter view, narrow eye slit, breathing holes, blackened steel, empty |
+| `harnisch.png` | empty chainmail shirt with short sleeves seen from the front, dense iron rings, leather collar and belt |
+| `platte.png` | empty steel plate armour breastplate with shoulder plates seen from the front, engraved dark steel, leather straps, scratches |
+| `hand.png` | a pair of two brown leather gloves lying side by side, fingers pointing up, thick stitching, worn creases |
+| `faust.png` | a pair of two steel plate gauntlets side by side, fingers pointing up, articulated finger plates, rivets, flared cuffs |
+| `stiefel.png` | a pair of two tall brown leather boots side by side, standing, side view, buckles, muddy soles |
+| `schienen.png` | a pair of two steel plate armour boots with greaves side by side, standing, side view, articulated foot plates, leather straps |
+| `ring.png` | one single finger ring, jewelry, round circular gold band with open hole in the middle, a small dark red gemstone set on top, old worn gold, three-quarter view, macro close-up |
+| `amulett.png` | one round bronze amulet pendant with a green stone in the centre hanging on a short thin chain, old engraved metal, close-up |
+| `trank.png` | small round glass potion bottle filled with glowing blood red liquid, cork stopper, leather cord around the neck, close-up |
+| `mana.png` | small round glass potion bottle filled with glowing deep blue liquid, cork stopper, silver wire around the neck, close-up |
+| `rolle.png` | rolled old parchment scroll tied with a red cord and a red wax seal, torn edges, lying diagonally, close-up |
+| `juwel.png` | one large cut blue sapphire gemstone, sharp facets, inner glow, close-up |
+| `tiefe.png` | legendary massive two-handed war hammer, T shape, standing vertically, very large wide horizontal hammer head at the top made from a cracked ancient bronze bell lying on its side, deep amber light glowing from the crack, dark runes, thick black handle wrapped with chain |
+| `eid.png` | legendary broad sword standing vertically, point up, blade visibly broken and reforged with a glowing red seam, golden crossguard shaped like two praying hands, black grip |
+| `witwe.png` | legendary elegant war axe standing vertically, blade at the top, axe head of translucent white salt crystal with a pale steel edge, black mourning ribbon tied to the dark shaft |
+| `kuss.png` | legendary crossbow weapon, lying flat, seen from directly above, thick stock of living gnarled wood pointing up, short curved bow of thorny branches mounted crosswise at the top end like the letter T, tight bowstring, green leaves, small dark red roses and long thorns growing from it |
+| `schwestern.png` | legendary pair of two long thin daggers crossed in an X, points up, one blade bright mirror silver, the other blade matte black, white and black grips |
+| `stern.png` | legendary very long thin black staff standing vertically, at the top a claw of silver holding a floating bright white star, tiny stars inlaid in the shaft |
+| `hirtenlied.png` | legendary very long shepherd crook staff standing vertically, curled top, pale wood, small brass bell and a glowing honeycomb hanging in the curl |
+| `ertrunken.png` | legendary empty plate armour breastplate with shoulder plates seen from the front, drowned look, wet dark teal metal, barnacles, seaweed hanging, dripping water |
+| `kettenbruder.png` | legendary empty chainmail shirt seen from the front, made of thick heavy black chains and rings, small engraved name tags, big iron padlock on the chest |
+| `tuer.png` | legendary shield seen from the front made from an old wooden house door, planks, iron hinges, heavy door knocker ring in the centre, deep claw marks |
+| `laterne.png` | legendary crown helmet seen in three-quarter view, iron circlet with a small lit glass lantern on the forehead and short candle spikes, warm golden light |
+| `faehrmann.png` | legendary pair of two long dark gloves side by side, fingers pointing up, made of wet black eel skin with pale bone knuckles and rope cuffs |
+| `jahre.png` | legendary pair of two very old travel boots side by side, standing, side view, patched leather, wrapped cloth, small map engravings burned into the leather, faint golden glow from the soles |
+| `konvent.png` | one single finger ring, jewelry, heavy silver signet ring, round circular band with open hole in the middle, flat engraved round seal on top showing an eye, three-quarter view, macro close-up |
+| `herzfaden.png` | one single finger ring, jewelry, thin round circular band with open hole in the middle, braided from dark red glowing thread, tiny red heart shaped gemstone on top, three-quarter view, macro close-up |
+| `auge.png` | legendary round dark gold amulet pendant on a short chain, in the centre a living amber reptile eye with a slit pupil, close-up |
+
 ## Leveltexturen
 
 | Datei | Auftrag |

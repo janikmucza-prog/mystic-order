@@ -66,5 +66,4 @@ export function belegeLeiste() {
 
 export function starteLeiste() {
   belegeLeiste();
-  male($('[data-s="trank"] canvas'), 'trank');
 }

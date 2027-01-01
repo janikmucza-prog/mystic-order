@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .sk{border-radius:2px;border:4px ridge #756a54;background:radial-gradient(#2a2119,#070504);width:clamp(48px,8.4vw,70px);filter:saturate(.6)}
 #xp{position:fixed;left:50%;transform:translateX(-50%);bottom:4px;width:min(420px,44vw);height:6px;background:#070504;border:1px solid #756a54}#xp i{display:block;height:100%;width:37%;background:linear-gradient(#e8d9a0,#8a7030)}
 #vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 40px #000c}
-.sk canvas,#grid canvas{width:86%;height:86%;display:block;margin:auto;image-rendering:auto}.sk{filter:none}
+.sk canvas,.sk img{width:86%;height:86%;display:block;margin:auto;image-rendering:auto}.sk{filter:none}.sk img{object-fit:contain}
 #inv{font-size:13px;letter-spacing:.18em;color:#c9b27a}
 .orb span{font-variant:small-caps;letter-spacing:.1em}
 .orb i::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#0006,transparent 45%),radial-gradient(ellipse at 72% 70%,#fff2,transparent 40%),radial-gradient(ellipse at 60% 20%,#0005,transparent 35%)}

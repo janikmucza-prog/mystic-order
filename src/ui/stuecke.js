@@ -8,38 +8,27 @@ import { FARBE_SELTENHEIT, SELTENHEIT, GRUND, ATTRIBUTE, PLATZNAME } from '../da
 import { EINZIGARTIG } from '../daten/einzigartig.js';
 import { BONI } from '../daten/boni.js';
 import { el, knopf } from './bausteine.js';
-import { male } from './symbole.js';
+import { gegenstandsbild } from './gegenstandsbild.js';
 
-const RASTER = 72; // Bildpunkte je Kästchen
-
-function bild(it, b, h) {
-  const cv = el('canvas');
-  [cv.width, cv.height] = [b * RASTER, h * RASTER];
-  const g = cv.getContext('2d');
-  const schmal = b === 1 && h > 1;
-  const mass = (schmal ? h * 0.86 : Math.min(b, h) * 1.05) * (RASTER / 96);
-  g.translate(cv.width / 2, cv.height / 2);
-  if (schmal) g.rotate(-Math.PI / 4); // schmale Stücke stehen aufrecht statt schräg
-  g.scale(mass, schmal ? mass : Math.min(mass * 1.25, (h * RASTER) / 96));
-  g.translate(-48, -48);
-  male(cv, it.icon);
-  return cv;
-}
-
-export function fach(it, beschriftung, beiTipp, gewaehlt) {
+// umriss: Art, die ein leeres Feld als Schatten zeigt
+export function fach(it, beschriftung, beiTipp, gewaehlt, umriss) {
   const b = knopf('', 'slot' + (gewaehlt ? ' on' : ''), beiTipp);
+  b.setAttribute('aria-label', it ? it.n : `${beschriftung}, leer`);
   if (it) {
-    b.append(bild(it, 1, 1));
+    b.append(gegenstandsbild(it));
     if (it.q) b.classList.add('q' + it.q);
-  } else if (beschriftung) b.append(el('span', null, beschriftung));
+    return b;
+  }
+  b.classList.add('frei');
+  if (umriss) b.append(gegenstandsbild({ art: umriss }));
+  if (beschriftung) b.append(el('span', null, beschriftung));
   return b;
 }
 
 function stueck(it, gewaehlt, beiTipp, zeigeUrteil) {
-  const [b, h] = groesse(it);
   const s = knopf('', `slot stueck q${it.q}${gewaehlt ? ' on' : ''}`, beiTipp);
   s.setAttribute('aria-label', it.n);
-  s.append(bild(it, b, h));
+  s.append(gegenstandsbild(it));
   if (zeigeUrteil && urteil(it) > 0) s.append(el('b', 'besser', '▲'));
   return s;
 }

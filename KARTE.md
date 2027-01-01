@@ -3,7 +3,7 @@
 ```
 index.html           nur Aufbau der Seite
 klassenwahl.html     Startmenü: eigene Figuren, für eine neue die Klassenwahl; öffnet index.html und übergibt die Figur im Adressanhang
-bilder/              gemalte Halle, Texturen, Objekte und Figuren (je Figur ein Bilderbogen, Köpfe in bildnis/, Ausschnitte in masse.json)
+bilder/              gemalte Halle, Texturen, Objekte, Gegenstände und Figuren (je Figur ein Bilderbogen, Köpfe in bildnis/, Ausschnitte in masse.json)
 app.webmanifest      Name und Symbol für den Home-Bildschirm
 entwuerfe/           Konzept und Bildaufträge
 css/                 Aussehen (basis: Spielbild und Leiste, menue: Charakter und Beutel, koennen: Fähigkeitenbäume, klassenwahl und figurenhalle: Startmenü)
@@ -26,10 +26,10 @@ src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  Figuren aus Bilderbögen: Richtung (acht), Ablauf (Stand, Schritt, Schlag, Zucken, Sturz), Bogen, Haltung, Gang
 src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), umgebung (Tropfen, Wind, Stöhnen), orte (was wo zu hören ist), hintergrund (spielt es ab), anschluss (wann)
-src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Symbole
+src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Zeichen der Fähigkeiten
 src/ui/zeichen/      je Klasse eine Datei: die Zeichen ihrer Fähigkeiten
 tests/               Tests der Spielregeln
-werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, freistellen und kacheln
+werkzeuge/           Prüfung des Aufbaus, Bilder erzeugen, Gegenstände malen, freistellen und kacheln
 werkzeuge/modelle/   je Themenkreis eine Datei: Blender-Modelle für Objekte und Wesen, Objekte gerendert mit rendere.py
 werkzeuge/figuren/   Bilderbögen der Figuren in acht Richtungen: aus der Malerei wird ein Körper mit Gelenken; siehe LIESMICH.md dort
 ```
@@ -52,10 +52,10 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 
 | Neu            | Eintragen in                                                                 |
 | -------------- | ---------------------------------------------------------------------------- |
-| Gegenstand     | `daten/gegenstaende.js` (`GRUND`), bei neuem Bild auch `ui/symbole.js`       |
+| Gegenstand     | `daten/gegenstaende.js` (`GRUND`), Auftrag in `entwuerfe/bildauftraege.md`, Bild malt `werkzeuge/male-gegenstaende.py <art>` |
 | Wesen, das man bannen kann | `daten/wesen.js`, neue Tat auch in `spiel/taten.js`                 |
 | Eigenschaft für Funde | `daten/gegenstaende.js` (`ZUSAETZE`), Wert aus `daten/boni.js`        |
-| Einzigartiges Stück | `daten/einzigartig.js`                                                  |
+| Einzigartiges Stück | `daten/einzigartig.js`, Auftrag und Bild wie beim Gegenstand, Name ist die Kennung |
 | Namen seltener Funde | `daten/namen.js`                                                       |
 | Gegner         | eigene Datei in `daten/gegner/`, dort in `verzeichnis.js`; Bilderbogen in `bilder/figuren/` und Maße in `masse.json` (macht `werkzeuge/figuren/baue.py`), Kopf fürs Gefäß in `bilder/figuren/bildnis/` |
 | Verhalten      | eigene Datei in `spiel/verhalten/`, dort in `verzeichnis.js`; Anschluss `k` in `spiel/gegner.js` |
@@ -98,6 +98,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Zufallsgegenstände, Chancen je Seltenheit | `spiel/gegenstand.js` |
 | Platz im Beutel, Größen          | `spiel/fachwerk.js`  |
 | Vergleich mit dem Angelegten     | `spiel/vergleich.js`, Anzeige `ui/stuecke.js` |
+| Held mit Ausrüstung ringsum      | `ui/puppe.js`, Anordnung in `css/menue.css` (`.puppe`) |
+| Schwebendes Fenster am Gegenstand | `ui/infofenster.js`, für Beutel, Händler und Truhe |
+| Gemalte Bilder der Gegenstände   | `ui/gegenstandsbild.js`, Dateien in `bilder/gegenstaende/` |
 | Anlegen, Ablegen, Benutzen       | `spiel/inventar.js`  |
 | Namen und Figurenplätze          | `spiel/klassenwahl.js` |
 | Eigene Figuren in der Halle, Löschen mit Rückfrage | `ui/figurenhalle.js`, `css/figurenhalle.css` |

@@ -66,7 +66,7 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Drei Fluten als Schwierigkeitsgrade: Ebbe, Flut, Sturmflut. Der Sieg über das Herz der Lauge öffnet die nächste,
   mit stärkeren Gegnern, besserer Beute und neuen Fähigkeitspunkten
 - Reiseliste in der Pause, um jeden Ort direkt anzusehen (nur für den Entwurf)
-- Gegner lassen Gold und Gegenstände fallen
+- Gegner lassen Gold und Gegenstände fallen, jedes Stück hat sein eigenes gemaltes Bild
 - Menü für Charakter und Beutel: verschieden große Stücke im Raster, grüne Pfeile an allem, was besser ist, und beim
   Antippen der genaue Vergleich mit dem Angelegten
 - Erfahrung, Stufen, Attributpunkte. Beim Aufstieg fällt goldenes Licht auf den Helden, nach dem Sieg über einen

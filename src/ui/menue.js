@@ -4,19 +4,20 @@ import { werte, noetigeErfahrung } from '../spiel/werte.js';
 import { klassenname } from '../spiel/held.js';
 import { leiste } from '../spiel/leiste.js';
 import * as inventar from '../spiel/inventar.js';
-import { PLAETZE, PLATZNAME } from '../daten/gegenstaende.js';
-import { tonknopf } from './ton.js';
 import { BEUTEL } from '../spiel/fachwerk.js';
 import { el, knopf } from './bausteine.js';
-import { fach, raster, beschreibung, titel, vergleich } from './stuecke.js';
+import { raster } from './stuecke.js';
+import { puppe } from './puppe.js';
+import { infofenster } from './infofenster.js';
 import { oeffne, schliesse, zeige, istOffen, kopfzeile } from './tafel.js';
 
 let wahl = null; // { it, wo: 'beutel' oder Platzname }
 
-const waehle = (it, wo) => () => {
-  wahl = it ? { it, wo } : null;
+// Noch einmal antippen schließt das Fenster wieder
+function waehle(it, wo) {
+  wahl = it && it !== wahl?.it ? { it, wo } : null;
   zeige();
-};
+}
 
 const tue = (aktion) => () => {
   wahl = null;
@@ -24,12 +25,14 @@ const tue = (aktion) => () => {
 };
 
 function charakter() {
-  const teil = el('section');
-  const puppe = el('div', 'doll');
-  if (zustand.klasse) puppe.style.backgroundImage = `url(bilder/klassen/${zustand.klasse}.webp)`;
-  for (const p of PLAETZE)
-    puppe.append(fach(zustand.angelegt[p], PLATZNAME[p], waehle(zustand.angelegt[p], p), wahl?.wo === p));
-  teil.append(el('h3', null, 'Charakter'), puppe, wertetafel(), faehigkeiten());
+  const teil = el('section', 'held');
+  teil.append(el('h3', null, 'Charakter'), puppe(wahl?.wo, waehle));
+  return teil;
+}
+
+function kennzahlen() {
+  const teil = el('section', 'werte');
+  teil.append(wertetafel(), faehigkeiten());
   return teil;
 }
 
@@ -69,42 +72,35 @@ function faehigkeiten() {
 function beutel() {
   const teil = el('section', 'beutel');
   const leer = (x, y) => wahl?.wo === 'beutel' && inventar.verschiebe(wahl.it, x, y);
-  const felder = raster(zustand.beutel, BEUTEL, wahl?.it, (it) => waehle(it, 'beutel')(), { leer });
+  const felder = raster(zustand.beutel, BEUTEL, wahl?.it, (it) => waehle(it, 'beutel'), { leer });
   const kopf = el('h3', 'mitknopf', 'Beutel');
   kopf.append(knopf('Aufräumen', 'act', inventar.raeumeAuf));
-  teil.append(kopf, felder, auskunft()); // die Auskunft wächst, das Raster bleibt darüber ruhig stehen
+  teil.append(
+    kopf,
+    felder,
+    el('p', 'hinweis', '▲ ist besser als das Angelegte. Gewähltes lässt sich auf ein freies Kästchen legen.'),
+  );
   return teil;
 }
 
-function auskunft() {
-  const feld = el('div', 'info', 'Tippe auf einen Gegenstand. Grüne Pfeile zeigen, was besser ist als das Angelegte.');
-  if (!wahl) return feld;
-  const { it, wo } = wahl;
-  feld.innerHTML = `<strong>${titel(it)}</strong><br>${beschreibung(it)}`;
-  if (wo === 'beutel') feld.innerHTML += vergleich(it);
-  feld.prepend(aktionen(it, wo));
-  return feld;
-}
-
-function aktionen(it, wo) {
-  const zeile = el('div', 'row');
-  const dazu = (text, aktion) => zeile.append(knopf(text, 'act', tue(aktion)));
-  if (wo !== 'beutel') dazu('Ablegen', () => inventar.ablegen(wo));
-  else {
-    if (it.slot) dazu('Anlegen', () => inventar.anlegen(it));
-    if (it.use) dazu(it.use === 'portal' ? 'Benutzen' : 'Trinken', () => inventar.benutzen(it));
-    dazu('Wegwerfen', () => inventar.wegwerfen(it));
-  }
-  return zeile;
+function taten({ it, wo }) {
+  const dazu = (text, aktion) => knopf(text, 'act', tue(aktion));
+  if (wo !== 'beutel') return [dazu('Ablegen', () => inventar.ablegen(wo))];
+  return [
+    it.slot && dazu('Anlegen', () => inventar.anlegen(it)),
+    it.use && dazu(it.use === 'portal' ? 'Benutzen' : 'Trinken', () => inventar.benutzen(it)),
+    dazu('Wegwerfen', () => inventar.wegwerfen(it)),
+  ].filter(Boolean);
 }
 
 function ansicht() {
-  const spalten = el('div', 'cols');
-  spalten.append(charakter(), beutel());
+  const spalten = el('div', 'charakter');
+  spalten.append(charakter(), beutel(), kennzahlen());
   const hinweis = el('p', 'hinweis', speichert() ? SICHER : UNSICHER);
   const kopf = kopfzeile(`${zustand.name} · ${klassenname()} · Stufe ${zustand.stufe}`);
-  kopf.lastChild.before(tonknopf(zeige));
-  return [kopf, spalten, hinweis];
+  const fenster =
+    wahl && infofenster({ it: wahl.it, taten: taten(wahl), zu: () => waehle(null), vergleichen: wahl.wo === 'beutel' });
+  return [kopf, spalten, hinweis, fenster].filter(Boolean);
 }
 
 // Der Knopf leuchtet, solange Attributpunkte frei sind

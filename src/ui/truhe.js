@@ -1,33 +1,43 @@
-// Truhenansicht: Antippen legt einen Gegenstand sofort von der einen auf die andere Seite.
+// Truhenansicht: links die Truhe, rechts der Beutel. Antippen zeigt das Stück, noch einmal antippen legt es um.
 import { zustand } from '../spiel/zustand.js';
 import { lagereEin, nimmHeraus, raeumeTruheAuf } from '../spiel/truhe.js';
 import { raeumeAuf } from '../spiel/inventar.js';
 import { BEUTEL, TRUHE } from '../spiel/fachwerk.js';
 import { el, knopf } from './bausteine.js';
-import { raster, beschreibung, titel, vergleich } from './stuecke.js';
+import { raster } from './stuecke.js';
+import { infofenster } from './infofenster.js';
+import { zeige } from './tafel.js';
 
-let zuletzt = null;
+let wahl = null; // { it, bewege, wohin }
+export const vergissWahl = () => (wahl = null);
 
-function spalte(name, liste, kasten, bewege, ordne) {
+function waehle(neue) {
+  wahl = neue;
+  zeige();
+}
+
+function legeUm({ it, bewege }) {
+  wahl = null;
+  bewege(it);
+}
+
+function spalte(name, liste, kasten, bewege, wohin, ordne) {
   const teil = el('section');
-  const tippe = (it) => {
-    zuletzt = it;
-    bewege(it);
-  };
+  const tippe = (it) => (it === wahl?.it ? legeUm(wahl) : waehle({ it, bewege, wohin }));
   const kopf = el('h3', 'mitknopf', name);
   kopf.append(knopf('Aufräumen', 'act', ordne));
-  teil.append(kopf, raster(liste, kasten, zuletzt, tippe, { mindestens: BEUTEL.h }));
+  teil.append(kopf, raster(liste, kasten, wahl?.it, tippe, { mindestens: BEUTEL.h }));
   return teil;
 }
 
 export function truhenansicht() {
-  const text = zuletzt
-    ? `<strong>${titel(zuletzt)}</strong><br>${beschreibung(zuletzt)}${vergleich(zuletzt)}`
-    : 'Tippe auf einen Gegenstand, um ihn umzulegen.';
   const spalten = el('div', 'cols');
   spalten.append(
-    spalte('Truhe', zustand.truhe, TRUHE, nimmHeraus, raeumeTruheAuf),
-    spalte('Beutel', zustand.beutel, BEUTEL, lagereEin, raeumeAuf),
+    spalte('Truhe', zustand.truhe, TRUHE, nimmHeraus, 'In den Beutel', raeumeTruheAuf),
+    spalte('Beutel', zustand.beutel, BEUTEL, lagereEin, 'In die Truhe', raeumeAuf),
   );
-  return [el('div', 'info schmal', text), spalten];
+  const hinweis = el('p', 'hinweis', 'Zweimal antippen legt ein Stück sofort um.');
+  if (!wahl) return [spalten, hinweis];
+  const taten = [knopf(wahl.wohin, 'act', () => legeUm(wahl))];
+  return [spalten, hinweis, infofenster({ it: wahl.it, taten, zu: () => waehle(null) })];
 }
