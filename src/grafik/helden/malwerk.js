@@ -1,55 +1,17 @@
-// Malt Körper und Ausrüstung mit der Grafikkarte: schräg von oben wie im Spiel, warmes Licht links, kühler Schein rechts.
-// Dasselbe Licht wie in werkzeuge/figuren/malen.py, damit Helden und Gegner zusammenpassen.
-const KNOCHEN = 20;
-const PUNKTE = `#version 300 es
-precision highp float;
-in vec3 ort, normale; in vec4 farbe, anteile; in vec2 uv; in uvec4 knochen;
-uniform vec4 lage[${KNOCHEN * 3}];
-uniform vec4 blick, platz; // blick: cos und sin von Azimut und Neigung; platz: Maßstab x, y und Standpunkt x, y
-uniform float tief;
-out vec3 n, ruhe, jetzt; out vec4 ton; out vec2 stelle;
-vec3 dreh(vec3 p) {
-  p = vec3(p.x * blick.x + p.z * blick.y, p.y, -p.x * blick.y + p.z * blick.x);
-  return vec3(p.x, p.y * blick.z - p.z * blick.w, p.y * blick.w + p.z * blick.z);
-}
-void main() {
-  vec4 z[3]; z[0] = vec4(0); z[1] = vec4(0); z[2] = vec4(0);
-  for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) z[k] += anteile[i] * lage[int(knochen[i]) * 3 + k];
-  vec4 p = vec4(ort, 1);
-  ruhe = ort; jetzt = vec3(dot(z[0], p), dot(z[1], p), dot(z[2], p));
-  n = dreh(vec3(dot(z[0].xyz, normale), dot(z[1].xyz, normale), dot(z[2].xyz, normale)));
-  vec3 q = dreh(jetzt);
-  ton = farbe; stelle = uv;
-  gl_Position = vec4(q.x * platz.x + platz.z, q.y * platz.y + platz.w, -q.z * tief, 1);
-}`;
-const FARBE = `#version 300 es
-precision highp float;
-in vec3 n, ruhe, jetzt; in vec4 ton; in vec2 stelle;
-uniform sampler2D bild; uniform float gemalt, hell;
-out vec4 aus;
-const vec3 WARM = vec3(-.5, .62, .6), KUEHL = vec3(.75, .3, -.58);
-// Zu lange Häute zwischen zwei Gliedern: wie weit sich die Haut in irgendeiner Richtung gegen die Ruhe dehnt
-bool riss() {
-  vec3 a = dFdx(ruhe), b = dFdy(ruhe), c = dFdx(jetzt), d = dFdy(jetzt);
-  float aa = dot(a, a), ab = dot(a, b), bb = dot(b, b), cc = dot(c, c), cd = dot(c, d), dd = dot(d, d);
-  float det = max(aa * bb - ab * ab, 1e-16), spur = (bb * cc - 2. * ab * cd + aa * dd) / det;
-  float w = spur * .5 + sqrt(max(0., spur * spur * .25 - (cc * dd - cd * cd) / det));
-  return w > 36.;
-}
-void main() {
-  vec4 f = ton;
-  if (gemalt > .5) f = texture(bild, stelle);
-  if (f.a < .5 || riss()) discard;
-  vec3 c = f.rgb, m = normalize(n);
-  float oben = max(c.r, max(c.g, c.b)), satt = oben - min(c.r, min(c.g, c.b));
-  float glut = clamp((oben - .8) / .2, 0., 1.) * clamp((satt - .25) / .25, 0., 1.);
-  float warm = clamp(dot(m, WARM), 0., 1.), kuehl = clamp(dot(m, KUEHL), 0., 1.);
-  vec3 o = c * ((.68 + .72 * warm) * (1. - glut) + glut) * vec3(1.03, 1., .95) * hell;
-  o += kuehl * kuehl * vec3(.09, .13, .19) * (.3 + c);
-  aus = vec4(clamp(o, 0., 1.), 1);
-}`;
-const FELDER = { ort: 3, normale: 3, farbe: 4, anteile: 4, uv: 2, knochen: 4 };
-const QUELLE = { ort: 'orte', normale: 'normalen', farbe: 'farben', anteile: 'anteile', uv: 'uv', knochen: 'knochen' };
+// Malt Körper und Ausrüstung mit der Grafikkarte, schräg von oben wie im Spiel. Licht und Farben stehen in licht.js.
+import { FARBE, PUNKTE } from './licht.js';
+
+const FELDER = { ort: 3, normale: 3, farbe: 4, anteile: 4, uv: 2, knochen: 4, sicht: 4, tausch: 4 };
+const QUELLE = {
+  ort: 'orte',
+  normale: 'normalen',
+  farbe: 'farben',
+  anteile: 'anteile',
+  uv: 'uv',
+  knochen: 'knochen',
+  sicht: 'sicht',
+  tausch: 'toenung',
+};
 
 function baue(g) {
   const p = g.createProgram();
@@ -66,7 +28,8 @@ function baue(g) {
   g.linkProgram(p);
   if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error('Malwerk: ' + g.getProgramInfoLog(p));
   const orte = {};
-  for (const n of ['lage', 'blick', 'platz', 'tief', 'bild', 'gemalt', 'hell']) orte[n] = g.getUniformLocation(p, n);
+  for (const n of ['lage', 'blick', 'platz', 'tief', 'bild', 'karten', 'art', 'hell', 'glanz'])
+    orte[n] = g.getUniformLocation(p, n);
   return { p, orte };
 }
 
@@ -98,12 +61,13 @@ function textur(g, bild, eigen) {
   g.bindTexture(g.TEXTURE_2D, t);
   g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, bild);
   for (const [was, wert] of [
-    [g.TEXTURE_MIN_FILTER, g.LINEAR],
+    [g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR],
     [g.TEXTURE_MAG_FILTER, g.LINEAR],
     [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE],
     [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE],
   ])
     g.texParameteri(g.TEXTURE_2D, was, wert);
+  g.generateMipmap(g.TEXTURE_2D); // ohne verkleinerte Fassungen flimmern feine Klingen und Ketten
   return t;
 }
 
@@ -122,6 +86,8 @@ export function malwerk(breit, hoch) {
     bild: textur(g, teil.bild, eigen),
     zahl: teil.flaechen.length,
     hell: teil.hell || 1,
+    glanz: teil.glanz ?? 0.35,
+    karten: teil.karten,
   });
   // feld: { x, y, b, h, fx, fy } in Bildpunkten der Malfläche, mass: Bildpunkte je Längeneinheit
   const male = (teile, lagen, { azimut, neigung, mass, hell, hoehe }, { x, y, b, h, fx, fy }) => {
@@ -133,7 +99,9 @@ export function malwerk(breit, hoch) {
     g.uniform1f(orte.tief, 0.3 / hoehe);
     for (const t of teile) {
       g.bindVertexArray(t.vao);
-      g.uniform1f(orte.gemalt, t.bild ? 1 : 0);
+      g.uniform1f(orte.art, t.karten ? 2 : t.bild ? 1 : 0);
+      if (t.karten) g.uniform4fv(orte.karten, t.karten);
+      g.uniform1f(orte.glanz, t.glanz);
       g.uniform1f(orte.hell, hell * t.hell);
       if (t.bild) g.bindTexture(g.TEXTURE_2D, t.bild);
       g.drawElements(g.TRIANGLES, t.zahl, g.UNSIGNED_SHORT, 0);

@@ -44,14 +44,22 @@ Gestürzte gibt es nur in den vier schrägen Richtungen. Gelesen wird das in `sr
 
 ## Helden mit Ausrüstung
 
-Den Bogen einer Klasse malt das Spiel selbst (`src/grafik/helden/`), denn er hängt davon ab, was der Held trägt. Dafür
-bekommt es den Körper ohne seine gemalte Waffe und die Lage aller Knochen in jedem Bild.
+Den Bogen einer Klasse malt das Spiel selbst (`src/grafik/helden/`), denn er hängt davon ab, was der Held trägt. Jede Klasse
+gibt es in drei Kleidern: `grund` (ihr eigenes), `harnisch` und `platte`. Jedes ist für sich gemalt und geformt, deshalb
+liegt die Rüstung richtig am Körper. Ein Name ist immer `<klasse>-<kleid>`, die Aufträge stehen in `entwuerfe/bildauftraege.md`.
 
 | Befehl | Ergebnis |
 | ------ | -------- |
-| `packe_helden.py <klasse>` | `bilder/helden/<klasse>.json`: Haut, Knochen, je Haltung alle Bilder |
-| `male_helme.py`, dann `forme.py`, `netze.py`, `bemale.py`, `packe_helme.py <name>` | `bilder/helden/helme/<name>.json` |
+| `male_helden.py vorn <name>` | `malerei/<name>-vorn.webp`: mit leeren Händen, Arme etwas abgespreizt |
+| `forme.py <name>`, `netze.py <name>` | der Körper als Netz |
+| `male_helden.py rund <name>` | `malerei/<name>-hinten`, `-rechts`, `-links.webp`, passend zum Netz gemalt |
+| `gelenke.py <name>` | `gelenke/<name>.json`: erkennt die Gelenke im Bild von vorn |
+| `rundum.py <name>` | legt die vier Ansichten auf den Körper und misst, wie viel Licht in jede Falte fällt |
+| `packe_helden.py <name>` | `bilder/helden/<name>.json` (Haut, Knochen, je Haltung alle Bilder) und `.webp` (vier Ansichten) |
 
-Die Haltungen (eine Hand, beide Hände, zwei Klingen, Schuss, Stab, jeweils auch mit Schild) stehen in `haltungen.py`, Kopfmaß
-und Gepäck je Klasse in `packe_helden.py`. Nach einer Änderung an Gelenken, Gang oder Schlägen also auch `packe_helden.py`
-laufen lassen. Die fertigen Bögen aus `baue.py` bleiben als Ersatz für Geräte ohne WebGL 2. Beides braucht `fast_simplification`.
+Helme: `male_helme.py`, dann `forme.py`, `netze.py`, `bemale.py`, `packe_formen.py <name>`. Klobige Waffen wie Hämmer genauso,
+nur kommt ihr Bild mit `packe_formen.py waffe <name>` aus dem Beutel. Beides landet in `bilder/helden/formen/<name>.json`.
+
+Die Haltungen (eine Hand, beide Hände, zwei Klingen, Schuss, Stab, jeweils auch mit Schild) stehen in `haltungen.py`, die
+Laufart je Klasse in `gestalten/helden.py`. Nach einer Änderung an Gelenken, Gang oder Schlägen also auch `packe_helden.py`
+laufen lassen. `gelenke.py` braucht transformers, `packe_*.py` brauchen `fast_simplification`.

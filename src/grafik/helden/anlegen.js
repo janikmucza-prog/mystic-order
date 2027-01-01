@@ -1,17 +1,22 @@
-// Setzt zusammen, was der Held trägt: aus jedem angelegten Gegenstand wird ein Stück, das an seinem Knochen hängt.
-import { HANDSCHUHE, HELME, RUESTUNGEN, SCHILDE, STIEFEL, WAFFEN } from '../../daten/tracht.js';
+// Setzt zusammen, was der Held trägt. Die Rüstung bestimmt, welcher Körper gemalt wird, Handschuhe und Stiefel färben
+// ihn um (faerbung.js). Waffe, Schild und Helm werden Stücke, die an ihrem Knochen hängen.
+import { HELME, RUESTUNGEN, SCHILDE, WAFFEN, ZWEIERLEI } from '../../daten/tracht.js';
 import { ladeBildpunkte } from './bildpunkte.js';
-import { huelle, rolleAuf } from './huelle.js';
-import { ladeHelm } from './helm.js';
+import { faerbeHaut } from './faerbung.js';
+import { ladeForm } from './formen.js';
 import { bildNr, knochenNr, lageVon } from './koerper.js';
 import { kreuz, lege, minus, ohne, plus, richtung, zurueck } from './rechnen.js';
 import { relief } from './relief.js';
 
-const PLAETZE = ['weapon', 'shield', 'helm', 'armor', 'gloves', 'boots'];
+const STUECKE = ['weapon', 'shield', 'helm'];
+const PLAETZE = [...STUECKE, 'armor', 'gloves', 'boots'];
 const bildVon = (it) => it.einzig || it.art;
 
 // Woran zu erkennen ist, ob sich am Aussehen etwas geändert hat
 export const aussehen = (angelegt) => PLAETZE.map((p) => (angelegt[p] ? bildVon(angelegt[p]) : '')).join('|');
+
+// Der Körper zur Rüstung, ohne Rüstung im Kleid der Klasse
+export const koerperVon = (klasse, { armor }) => `${klasse}-${RUESTUNGEN[armor?.art]?.kleid || 'grund'}`;
 
 export function haltungVon(angelegt) {
   const h = WAFFEN[angelegt.weapon?.art]?.haltung || 'eine';
@@ -31,7 +36,7 @@ function hefte(koerper, teil, name, { ort, achsen, lang }, lage) {
   }
   aus.knochen = new Uint8Array(n * 4).fill(nr);
   aus.anteile = new Uint8Array(n * 4);
-  for (let i = 0; i < n * 4; i += 4) aus.anteile[i] = 255;
+  for (let i = 0; i < n * 4; i += 4) aus.anteile[i] = aus.anteile[i + 3] = 255; // ein Knochen, volles Licht
   return aus;
 }
 
@@ -49,15 +54,29 @@ function hefteWaffe(koerper, haltung, teil, form, seite) {
   return hefte(koerper, teil, name, { ort, achsen: [kreuz(y, z), y, z], lang }, lage);
 }
 
+// Auf dem Bild eines Paares kreuzen sich die Klingen, deshalb ist jede noch einmal einzeln gemalt
+const klingeVon = (it, seite) => {
+  const { paar } = WAFFEN[it.art];
+  if (!paar) return bildVon(it);
+  return bildVon(it) + (seite === 'l' && ZWEIERLEI.includes(bildVon(it)) ? '-links' : '-rechts');
+};
+
+// Klobiges ist in 3D geformt, alles andere entsteht aus seinem Bild
+async function formVon(it, form, seite) {
+  if (form.geformt) return { teil: await ladeForm(bildVon(it)) };
+  const bild = await ladeBildpunkte(klingeVon(it, seite));
+  return { teil: relief(bild, { ...form, dick: form.dick / form.lang }), bild: bild.punkte };
+}
+
 async function waffe(koerper, haltung, it) {
   const form = WAFFEN[it.art];
-  const bild = await ladeBildpunkte(bildVon(it));
-  const masse = { dick: form.dick / form.lang, rund: form.rund };
-  const seiten = !form.paar ? [['r', 0]] : haltung === 'doppel' ? [['r', 1], ['l', -1]] : [['r', 1]]; // prettier-ignore
-  return seiten.map(([s, paar]) => ({
-    ...hefteWaffe(koerper, haltung, relief(bild, masse, paar), form, s),
-    bild: bild.punkte,
-  }));
+  const seiten = haltung === 'doppel' ? ['r', 'l'] : ['r'];
+  return Promise.all(
+    seiten.map(async (s) => {
+      const { teil, bild } = await formVon(it, form, s);
+      return { ...hefteWaffe(koerper, haltung, teil, form, s), bild, glanz: 1, hell: 1.2 };
+    }),
+  );
 }
 
 // Der Schild steht vor der linken Hand und deckt die Seite
@@ -74,7 +93,12 @@ async function schild(koerper, haltung, it) {
   const hand = lege(lage, plus(k.von, minus(k.bis, k.von), 0.9));
   const ort = plus(plus(hand, z, 0.045 * koerper.hoehe), y, -0.52 * lang);
   return [
-    { ...hefte(koerper, teil, 'unterarm_l', { ort, achsen: [kreuz(y, z), y, z], lang }, lage), bild: bild.punkte },
+    {
+      ...hefte(koerper, teil, 'unterarm_l', { ort, achsen: [kreuz(y, z), y, z], lang }, lage),
+      bild: bild.punkte,
+      glanz: 0.7,
+      hell: 1.15,
+    },
   ];
 }
 
@@ -82,7 +106,7 @@ const RUHE = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
 
 async function helm(koerper, _, it) {
   const { mitte, breit, dreh, neig = 0 } = koerper.kopf;
-  const teil = await ladeHelm(bildVon(it));
+  const teil = await ladeForm(bildVon(it));
   const [c, s] = [Math.cos(dreh), Math.sin(dreh)];
   const z = [s * Math.cos(neig), -Math.sin(neig), c * Math.cos(neig)];
   const x = [c, 0, -s];
@@ -90,111 +114,30 @@ async function helm(koerper, _, it) {
   return [{ ...hefte(koerper, teil, 'hals', { ort: mitte, achsen: [x, kreuz(z, x), z], lang }, RUHE), scheitel: true }];
 }
 
-const knochenVon = (koerper, name) => koerper.knochen[knochenNr(koerper, name)];
-const entlang = ({ von, bis }, k) => plus(von, minus(bis, von), k);
+const MACHER = { weapon: waffe, shield: schild, helm };
 
-async function ruestung(koerper, _, it) {
-  const form = RUESTUNGEN[it.art];
-  const [hals, becken] = [knochenVon(koerper, 'hals').von, knochenVon(koerper, 'becken').von];
-  const arme = ['r', 'l'].map((s) => knochenVon(koerper, 'oberarm_' + s));
-  const quer = ohne(minus(arme[1].von, arme[0].von), [0, 1, 0]);
-  const rumpf = {
-    knochen: ['becken', 'bauch', 'brust'],
-    von: plus(hals, [0, 0.01 * koerper.hoehe, 0]),
-    bis: [becken[0], becken[1] - form.saum * koerper.hoehe, becken[2]],
-    quer,
-    bild: [0, 1, 0, 1],
-  };
-  const aermel = arme.map((a, i) => ({
-    knochen: [a.name],
-    von: entlang(a, -0.35),
-    bis: entlang(a, form.aermel),
-    quer: [0, 0, 1],
-    bild: i ? [0.45, 1, 0.02, 0.4] : [0, 0.55, 0.02, 0.4],
-  }));
-  const bild = rolleAuf(await ladeBildpunkte(bildVon(it)), form);
-  return [{ ...huelle(koerper, [rumpf, ...aermel], form), bild }];
-}
-
-async function handschuhe(koerper, _, it) {
-  const form = HANDSCHUHE[it.art];
-  const bild = rolleAuf(await ladeBildpunkte(bildVon(it)), form, true);
-  const ab = koerper.robe ? 0.85 : form.ab; // weite Ärmel bleiben frei
-  const zonen = ['r', 'l'].map((s) => {
-    const a = knochenVon(koerper, 'unterarm_' + s);
-    return {
-      knochen: [a.name],
-      von: entlang(a, 1.45),
-      bis: entlang(a, ab),
-      quer: [1, 0, 0.3],
-      weit: 0.07,
-      bild: [0, 1, 0, 1],
-    };
-  });
-  return [{ ...huelle(koerper, zonen, form), bild }];
-}
-
-async function stiefel(koerper, _, it) {
-  const form = STIEFEL[it.art];
-  const bild = rolleAuf(await ladeBildpunkte(bildVon(it)), form, true);
-  const zonen = ['r', 'l'].flatMap((s) => {
-    const [w, f] = [knochenVon(koerper, 'wade_' + s), knochenVon(koerper, 'fuss_' + s)];
-    const schaft = {
-      knochen: [w.name],
-      von: entlang(w, form.ab),
-      bis: entlang(w, 1.15),
-      quer: [1, 0, 0],
-      weit: 0.075,
-      bild: [0, 1, 0, 0.72],
-    };
-    const fuss = {
-      knochen: [f.name],
-      von: entlang(f, -0.8),
-      bis: entlang(f, 1.7),
-      quer: [1, 0, 0],
-      weit: koerper.robe ? 0.05 : 0.09,
-      bild: [0, 1, 0.72, 0.98],
-    };
-    return koerper.robe ? [fuss] : [schaft, fuss];
-  });
-  return [{ ...huelle(koerper, zonen, form), bild }];
-}
-
-const MACHER = { weapon: waffe, shield: schild, helm, armor: ruestung, gloves: handschuhe, boots: stiefel };
-
-// Die Haut ohne das, was unter Rüstung, Handschuhen und Stiefeln liegt. Unter dem Helm verschwinden Haare und Hüte
-function sichtbareHaut({ haut, kopf, ...koerper }, stuecke, behelmt) {
+// Unter dem Helm verschwinden Haare und Hüte: was über der Stirn liegt und was weiter absteht, als der Helm breit ist
+function ohneHaare(koerper, haut) {
+  const { mitte, breit, ab } = koerper.kopf;
   const nr = knochenNr(koerper, 'hals');
   const farben = haut.farben.slice();
-  const weg = (i) => stuecke.some((t) => t.verdeckt?.[i]);
-  // Über der Stirn und rundum, was weiter absteht als der Helm breit ist
-  const scheitel = (i) => {
-    if (!behelmt || haut.knochen[i * 4] !== nr) return false;
+  for (let i = 0; i < farben.length / 4; i++) {
+    if (haut.knochen[i * 4] !== nr) continue;
     const [x, y, z] = haut.orte.subarray(i * 3, i * 3 + 3);
-    const weit = Math.hypot(x - kopf.mitte[0], z - kopf.mitte[2]) > kopf.breit * 0.5;
-    return y > kopf.ab || (weit && y > kopf.mitte[1] - 0.08);
-  };
-  for (let i = 0; i < farben.length / 4; i++) if (weg(i) || scheitel(i)) farben[i * 4 + 3] = 0;
+    const weit = Math.hypot(x - mitte[0], z - mitte[2]) > breit * 0.5;
+    if (y > ab || (weit && y > mitte[1] - 0.08)) farben[i * 4 + 3] = 0;
+  }
   return { ...haut, farben };
 }
 
 // Alle Stücke samt Körper, fertig zum Malen. Fehlt ein Bild, bleibt das Stück unsichtbar, der Held erscheint trotzdem
 export async function legeAn(koerper, angelegt) {
   const haltung = haltungVon(angelegt);
-  const plaetze = PLAETZE.filter((p) => angelegt[p] && !koerper.verhuellt.includes(p));
+  const plaetze = STUECKE.filter((p) => angelegt[p] && !koerper.verhuellt.includes(p));
   const stuecke = await Promise.all(
     plaetze.map((p) => MACHER[p](koerper, haltung, angelegt[p]).catch((e) => (console.warn(e.message), []))),
   );
   const alle = stuecke.flat();
-  return {
-    haltung,
-    teile: [
-      sichtbareHaut(
-        koerper,
-        alle,
-        alle.some((t) => t.scheitel),
-      ),
-      ...alle,
-    ],
-  };
+  const haut = await faerbeHaut(koerper, angelegt);
+  return { haltung, teile: [alle.some((t) => t.scheitel) ? ohneHaare(koerper, haut) : haut, ...alle] };
 }

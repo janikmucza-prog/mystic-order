@@ -28,7 +28,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
 - Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
 - Angelegtes ist am Helden zu sehen: jede Waffe, jeder Schild, Helm, jede Rüstung, Handschuhe und Stiefel, einzigartige
-  Stücke mit eigenem Aussehen. Er hält und schwingt jede Waffenart anders, mit Schild nur mit einer Hand
+  Stücke mit eigenem Aussehen. Jede Klasse hat drei eigene Kleider: ihr Gewand, mit Kettenhemd und mit Plattenpanzer.
+  Sie hält und schwingt jede Waffenart anders, mit Schild nur mit einer Hand
 - Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig.
   Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in Pfahlheim
 - Speichern von selbst, je Figur und nur im jeweiligen Browser

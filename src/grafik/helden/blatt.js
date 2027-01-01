@@ -11,7 +11,7 @@ const blickVon = (k, r) => ({
   azimut: (r * Math.PI) / 4,
   neigung: k.neigung,
   mass: k.hoch / (k.hoehe * Math.cos(k.neigung)),
-  hell: k.hell,
+  hell: k.hell || 1,
   hoehe: k.hoehe,
 });
 

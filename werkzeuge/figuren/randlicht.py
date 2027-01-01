@@ -7,27 +7,33 @@ from raster import normalen
 GEWOHNT = 1.08
 # Ab welchem Verhältnis von Blau zu Rot ein Ton als Randlicht gilt. Figuren in warmen Farben strenger, None: das Blau gehört zum Stoff
 KALT = {
-    'dornenjaeger': 0.8,
-    'schwarmhirte': 0.92,
     'siegelbinder': 0.88,
-    'spiegeltaenzer': 0.9,
     'netzfischer': 0.95,
     'brocken': 0.9,
     'salzbrecher': 0.92,
     'mutter-lauge': None,
-    'sternenleser': None,
+    'hammer': 0.88,
+    'kloeppel': 0.8,
+    'tiefe': 0.88,
 }
-GRUEN = {'gezeitenruferin': 1.12}  # bei blaugrünem Stoff zählt das Verhältnis zu Grün
 
 
-def ohne_randlicht(name, bild):
+BLAUER_STOFF = ('sternenleser', 'gezeitenruferin')
+
+
+def ohne_kaltes_licht(bild, name):
+    """Für die Helden mit vier Ansichten: kühler Stahl bleibt, nur was deutlich blau leuchtet, wird neutral"""
+    return bild if name.split('-')[0] in BLAUER_STOFF else ohne_randlicht(name, bild, 1.04)
+
+
+def ohne_randlicht(name, bild, grenze=None):
     """Der Stoff bekommt dort den Farbton seiner Umgebung und wird etwas dunkler"""
-    kalt = KALT.get(name, GEWOHNT)
+    kalt = grenze or KALT.get(name, GEWOHNT)
     if kalt is None:
         return bild
     b = bild.copy()
-    rot, gruen, blau, deckt = np.moveaxis(b, -1, 0)
-    grenze = GRUEN[name] * gruen if name in GRUEN else kalt * rot
+    rot, _, blau, deckt = np.moveaxis(b, -1, 0)
+    grenze = kalt * rot
     zu = ndimage.gaussian_filter(np.clip((blau - grenze) / (0.08 + 0.3 * blau), 0, 1), 1)
     hell = b[..., :3] @ np.array([0.35, 0.45, 0.2]) + 1e-3
     gilt = np.clip(1 - 1.6 * zu, 0, 1) * (deckt > 0.9) * np.clip(hell / 0.1, 0, 1)

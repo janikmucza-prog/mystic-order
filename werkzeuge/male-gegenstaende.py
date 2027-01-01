@@ -34,11 +34,13 @@ for (const e in EINZIGARTIG) console.log(e, f(EINZIGARTIG[e].art));"""
 def felder():
     """Größe im Beutel je Gegenstand, gelesen aus den Spieldaten"""
     aus = subprocess.check_output(['node', '--input-type=module', '-e', FELDER], text=True)
-    return {n: (int(b), int(h)) for n, b, h in (z.split() for z in aus.splitlines())}
+    groessen = {n: (int(b), int(h)) for n, b, h in (z.split() for z in aus.splitlines())}
+    return groessen | {n: (1, 3) for n in auftraege() if n not in groessen}  # einzelne Klingen
 
 
 def auftraege():
-    teil = open('entwuerfe/bildauftraege.md').read().split('## Gegenstände')[1].split('\n## ')[0]
+    ganz = open('entwuerfe/bildauftraege.md').read()
+    teil = ''.join(ganz.split(t)[1].split('\n## ')[0] for t in ('## Gegenstände', '## Einzelne Klingen'))
     stil = re.search(r'^> (.+)$', teil, re.M)[1]
     return {n: f'{was}, {stil}' for n, was in re.findall(r'^\| `(.+?)\.png` \| (.+?) \|$', teil, re.M)}
 

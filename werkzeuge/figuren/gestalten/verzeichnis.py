@@ -3,6 +3,5 @@ from gestalten.bestien import BESTIEN
 from gestalten.gegner import GEGNER
 from gestalten.kaempfer import KAEMPFER
 from gestalten.wesen import WESEN
-from gestalten.zauberer import ZAUBERER
 
-FIGUREN = {**KAEMPFER, **ZAUBERER, **GEGNER, **BESTIEN, **WESEN}
+FIGUREN = {**KAEMPFER, **GEGNER, **BESTIEN, **WESEN}

@@ -1,5 +1,5 @@
 # Wie ein Held hält, was er trägt: je Waffenart Arme im Stand und im Lauf und der passende Schlag.
-# Die Haltung, in der die Klasse gemalt ist (eigen), bleibt unverändert, alle anderen richten die Arme neu aus.
+# Gemalt sind alle Helden mit hängenden Armen und leeren Händen, hier bekommen die Arme ihre Richtung.
 import math
 
 import numpy as np
@@ -32,30 +32,24 @@ def schwinge(richtung, w):
 
 
 class Gehalten(Zweibeiner):
-    """Ein Zweibeiner mit fremder Waffe oder mit Schild"""
+    """Ein Zweibeiner mit Waffe, mit oder ohne Schild"""
 
-    def __init__(self, knochen, hoehe, fig, haltung, schild, eigen):
+    def __init__(self, knochen, hoehe, fig, haltung, schild):
         q = {k.name: k for k in knochen}['waffe_r']
-        fig = {k: v for k, v in fig.items() if k != 'griff'}
-        beide = haltung in GRIFF and not (schild and haltung == 'zwei')
-        if beide:
-            fig['griff'] = GRIFF[haltung] * hoehe / np.linalg.norm(q.bis - q.von)
+        self.beide = haltung in GRIFF and not (schild and haltung == 'zwei')
+        if self.beide:
+            fig = {**fig, 'griff': GRIFF[haltung] * hoehe / np.linalg.norm(q.bis - q.von)}
         super().__init__(knochen, hoehe, {**fig, 'hieb': HIEB[haltung]})
-        self.beide, self.schild = beide, schild
-        self.arme = None if eigen and not schild else dict(ARME[haltung])
-        if eigen and schild:  # die rechte Hand bleibt, wie sie gemalt ist
-            self.arme.pop('r')
-        if schild:
-            self.arme['l'] = SCHILDARM
+        self.schild = schild
+        self.arme = {**ARME[haltung], 'l': SCHILDARM} if schild else ARME[haltung]
 
     def fertig(self, h, griff=None):
         return super().fertig(h, self.fig.get('griff')) if self.beide else h
 
     def richte_arme(self, h, schwung=(0, 0), heben=0.0):
         for s, w in zip('rl', schwung):
-            if self.arme and s in self.arme:
-                o, u, q = self.arme[s]
-                self.richte(h, s, schwinge(o, w * 0.8 + heben), schwinge(u, w + heben), schwinge(q, w * 0.5 + heben))
+            o, u, q = self.arme[s]
+            self.richte(h, s, schwinge(o, w * 0.8 + heben), schwinge(u, w + heben), schwinge(q, w * 0.5 + heben))
         return self.fertig(h)
 
     def steht(self, p):

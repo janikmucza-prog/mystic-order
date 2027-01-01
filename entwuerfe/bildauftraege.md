@@ -170,3 +170,37 @@ das die glatte Rückseite von `helm` und `visier` aus der Vorderseite gewinnt.
 | `visier-vorn.png` | closed knight great helm seen exactly from the front, pointed visor with one narrow horizontal eye slit and breathing holes, blackened steel |
 | `laterne-vorn.png` | iron crown helmet seen exactly from the front, round iron skull cap with a small lit golden glass lantern on the forehead and a ring of short candle spikes, open face |
 | `laterne-hinten.png` | iron crown helmet seen exactly from behind, round iron skull cap reaching down to the neck, a ring of short candle spikes |
+
+## Helden in jedem Kleid
+
+Gemalt von `werkzeuge/figuren/male_helden.py`. Vorlage ist das alte Bild der Klasse von vorn, so bleibt jede Figur sie selbst.
+Jeder Auftrag besteht aus: wer, ohne was in den Händen, und was sie trägt. Rücken und rechte Seite malt die KI danach passend
+zum geformten Körper, die linke Seite ist das Spiegelbild, außer bei `schief`. Zusatz zu jedem Bild:
+
+> plain flat grey background, soft even neutral white studio light, no coloured light, no blue rim light, no shadow on the ground, highly detailed dark fantasy game character, sharp fine details, realistic materials
+
+| Klasse | Wer | Ohne | Eigenes Kleid | Unter der Rüstung |
+| --- | --- | --- | --- | --- |
+| `glockenschmied` | the same massive bearded blacksmith man with the same face and the same pale light skin | the hammer | the same dark leather apron, bronze shoulder plates, bare muscular pale arms and brown boots, the big bronze bell strapped behind his left shoulder | dirty dark brown trousers and worn brown boots, no apron, the big bronze bell strapped behind his left shoulder |
+| `spiegeltaenzer` | the same woman with the same face, half mirror mask and long black hair | swords | the same black leather coat with mirror shard shoulders, black trousers and boots | her black leather coat with long sleeves, black trousers and boots |
+| `dornenjaeger` | the same hooded hunter man with a green scarf over his mouth | the crossbow | the same bark and leather armour overgrown with ivy, trousers, knee plates and brown boots | dirty dark olive trousers and worn brown boots, no bark, with the same dark brown leafy hood and a little ivy |
+| `gezeitenruferin` | the same woman with the same face, dark hair and bronze headband | the glass orb | the same teal wrap dress with verdigris bronze shoulder plates and salt crystals at the hem | her long teal dress with salt crystals at the hem |
+| `schwarmhirte` | the same old man with the same face, straw hat and veil | the staff and the lantern | the same grey robe with honeycomb chest plate and brown belt | his long grey robe |
+| `sternenleser` | the same old man with the same face, long white beard and brass ring crown | floating stones | the same long dark blue robe embroidered with golden star constellations | his long dark blue robe embroidered with golden star constellations |
+
+| Kleid | Rüstung |
+| --- | --- |
+| `harnisch` | a dense dark iron chainmail hauberk with short sleeves reaching to the hips, leather collar and wide leather belt |
+| `platte` | full knight plate armour of dark weathered blackened steel with scratches, soot and worn engraving: a dark steel breastplate covering chest and belly, large layered steel pauldrons, steel bracers, steel tassets over the hips |
+
+## Einzelne Klingen
+
+Auf den Bildern im Beutel kreuzen sich die Klingen eines Paares. Für die Hand ist jede noch einmal allein gemalt, mit
+`werkzeuge/male-gegenstaende.py`:
+
+| Datei | Auftrag |
+| --- | --- |
+| `klingen-rechts.png` | a single slender curved dagger standing vertically, point up, polished mirror steel blade, thin black leather grip, small steel crossguard |
+| `scherben-rechts.png` | a single long dagger standing vertically, point up, blade made of jagged broken mirror glass shards bound with silver wire, dark wrapped grip |
+| `schwestern-rechts.png` | a single long thin dagger standing vertically, point up, bright mirror silver blade with fine engraving, white grip, silver crossguard |
+| `schwestern-links.png` | a single long thin dagger standing vertically, point up, matte black blade with fine engraving, black grip, black crossguard |

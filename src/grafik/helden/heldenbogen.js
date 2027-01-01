@@ -3,12 +3,13 @@
 import { zustand } from '../../spiel/zustand.js';
 import { gibFrei, reserviere, uebernimm } from '../figuren/bogen.js';
 import { figurVon } from '../figuren/verzeichnis.js';
-import { aussehen, legeAn } from './anlegen.js';
+import { aussehen, koerperVon, legeAn } from './anlegen.js';
 import { MALFLAECHE, angaben, maleBlatt, plane } from './blatt.js';
 import { ladeKoerper } from './koerper.js';
 import { malwerk } from './malwerk.js';
 
 let koerper = null;
+let geladen = ''; // welcher Körper das ist
 let werk = null;
 let gemalt = null; // das Aussehen im aktuellen Bogen
 let beschaeftigt = false;
@@ -19,7 +20,9 @@ const GEDULD = 1500; // Millisekunden
 const naechstesBild = () => new Promise((fertig) => requestAnimationFrame(fertig));
 
 async function male(name, wie) {
-  koerper ||= await ladeKoerper(name);
+  const gesucht = koerperVon(name, zustand.angelegt);
+  if (gesucht !== geladen) koerper = await ladeKoerper(gesucht);
+  geladen = gesucht;
   if (!werk || werk.verloren()) werk = malwerk(...MALFLAECHE);
   if (!werk) throw new Error('Dieses Gerät kann den Helden nicht selbst malen');
   const { haltung, teile } = await legeAn(koerper, zustand.angelegt);

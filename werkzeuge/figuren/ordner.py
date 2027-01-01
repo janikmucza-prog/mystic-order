@@ -7,6 +7,8 @@ MALEREI = 'entwuerfe/figuren/malerei/'  # gemalte Vorder- und Rückansichten
 FORM = 'entwuerfe/figuren/form/'  # geformte Körper, noch als Zahlencode der KI
 NETZ = 'entwuerfe/figuren/netz/'  # daraus gelesene Netze, jederzeit neu erzeugbar, nicht im Git
 KOERPER = 'entwuerfe/figuren/koerper/'  # fertig bemalte Körper
+GELENKE = 'entwuerfe/figuren/gelenke/'  # im Bild von vorn erkannte Gelenke der Helden
+RUNDUM = 'entwuerfe/figuren/rundum/'  # Helden mit vier Ansichten, jederzeit neu erzeugbar, nicht im Git
 BILDER = 'bilder/figuren/'  # Bilderbögen fürs Spiel
 PROBE = 'entwuerfe/figuren/probe/'  # Probeblätter, nicht im Git
 

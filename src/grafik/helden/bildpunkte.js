@@ -1,4 +1,4 @@
-// Liest das gemalte Bild eines Gegenstands aus: Farben, Deckung und wie weit jeder Punkt vom Rand entfernt ist.
+// Liest das gemalte Bild eines Gegenstands aus: Farben ohne das gemalte Seitenlicht und der Kasten um das Gemalte.
 export async function ladeBildpunkte(name) {
   const antwort = await fetch(`bilder/gegenstaende/${name}.webp`);
   if (!antwort.ok) throw new Error(`Bild fehlt: ${name}`);
@@ -57,25 +57,4 @@ export function umriss({ data, width, height }, da = (x, y) => data[(y * width +
     for (let x = 0; x < width; x++)
       if (da(x, y)) [l, r, o, u] = [Math.min(l, x), Math.max(r, x), Math.min(o, y), Math.max(u, y)];
   return { l, r, o, u };
-}
-
-// Abstand zum Rand in Rasterschritten, für jedes gesetzte Feld
-export function randabstand(voll, breit, hoch) {
-  const d = Float32Array.from(voll, (v) => (v ? 1e6 : 0));
-  const pruefe = (i, x, y, dx, dy, w) => {
-    const [a, b] = [x + dx, y + dy];
-    const e = a < 0 || b < 0 || a >= breit || b >= hoch ? 0 : d[b * breit + a];
-    d[i] = Math.min(d[i], e + w);
-  };
-  const lauf = (x, y, s) => {
-    const i = y * breit + x;
-    if (!d[i]) return;
-    pruefe(i, x, y, -s, 0, 1);
-    pruefe(i, x, y, 0, -s, 1);
-    pruefe(i, x, y, -s, -s, 1.414);
-    pruefe(i, x, y, s, -s, 1.414);
-  };
-  for (let y = 0; y < hoch; y++) for (let x = 0; x < breit; x++) lauf(x, y, 1);
-  for (let y = hoch - 1; y >= 0; y--) for (let x = breit - 1; x >= 0; x--) lauf(x, y, -1);
-  return d;
 }
