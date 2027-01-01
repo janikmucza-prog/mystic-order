@@ -14,6 +14,7 @@ import { ausgangsDinge, ausgangsLicht, heldentiefe, imDurchgang } from './oeffnu
 import { zeichneWasser } from './wasser.js';
 import { zeichneNebel } from './nebel.js';
 import { zeichneFigur } from './figurenzeichner.js';
+import { figurVon } from './figuren/verzeichnis.js';
 import { zeichneFlamme, zeichneEffekt } from './effekte.js';
 import { zeichneSchwung } from './schwung.js';
 import { zeichneStrahl } from './strahl.js';
@@ -126,6 +127,13 @@ const benannte = () => [
   ...(zustand.tot ? [] : leichenHier().map((l) => ({ x: l.x, y: l.y, name: 'Dein Leichnam', hoehe: 30 }))),
 ];
 
+// Kasten um den Helden, in Weltpunkten
+function koerper(held) {
+  const [x, y] = iso(held.x, held.y);
+  const { hoehe } = figurVon('held');
+  return [x - hoehe * 0.3, y - hoehe, hoehe * 0.6, hoehe + 6];
+}
+
 export function zeichne(t) {
   sicht.folge();
   const welt = aktuelleWelt();
@@ -162,7 +170,7 @@ export function zeichne(t) {
     for (const s of zustand.geschosse) zeichneGeschoss(g, s, t);
     zeichneWegweiser(g, offeneAusgaenge());
     zeichneNamen(g, benannte());
-    zeichneBeute(g, zustand.beute, t);
+    zeichneBeute(g, zustand.beute, t, koerper(held));
     zeichneTexte(g, zustand.texte);
     zeichneSaeule(g, t);
   });

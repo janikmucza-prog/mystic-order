@@ -127,7 +127,8 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Preise und Ware                  | `spiel/handel.js`    |
 | Einstieg: worauf die Hand neuen Spielern zeigt | `spiel/einstieg.js`, gezeichnet von `ui/einstieg.js` |
 | Wegsteine und Reisen, Auflösen im Licht | `spiel/wegstein.js`, `spiel/uebergang.js`, gemalt in `grafik/wegstein.js`, `grafik/reiselicht.js` |
-| Weltkarte | `ui/weltkarte.js`, Lage der Orte in `daten/weltkarte.js` |
+| Weltkarte | `ui/weltkarte.js`, Lage der Orte und Seite ihrer Namen in `daten/weltkarte.js` |
+| Wohin Namensschilder der Beute ausweichen | `grafik/schildplatz.js` |
 | Höhere Schwierigkeitsgrade (Fluten) | `daten/fluten.js`, `spiel/flut.js`, Wahl in `ui/fluten.js` |
 | Truhe, Rückkehrportal, Ansprechen | `spiel/truhe.js`, `spiel/portal.js`, `spiel/leute.js` |
 | Bewegung des Helden              | `spiel/bewegung.js`  |

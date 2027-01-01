@@ -4,6 +4,7 @@ import { zeichneStueck } from './beutestuecke.js';
 import { LEVEL } from '../daten/level/verzeichnis.js';
 import { istEingang } from '../spiel/eingang.js';
 import { namensort } from './oeffnung.js';
+import { schildplatz } from './schildplatz.js';
 import { sicht } from './sicht.js';
 
 export const kaesten = new Map(); // Beute -> [x, y, Breite, Höhe] in Weltpunkten
@@ -14,7 +15,8 @@ export function zeigeBeutenamen(bis, nurWennAn = false) {
   if (!nurWennAn || namenBis === Infinity) namenBis = bis;
 }
 
-export function zeichneBeute(g, beute, t) {
+// koerper: Kasten des Helden, den kein Schild verdecken soll
+export function zeichneBeute(g, beute, t, koerper) {
   kaesten.clear();
   const mitNamen = performance.now() < namenBis;
   g.textAlign = 'center';
@@ -28,18 +30,12 @@ export function zeichneBeute(g, beute, t) {
       continue;
     }
     const w = g.measureText(l.n).width + 14;
-    let ly = y - 31;
-    const belegt = () =>
-      [...kaesten.values()].some(
-        (p) => x - w / 2 < p[0] + p[2] && x + w / 2 > p[0] && ly < p[1] + 23 && ly + 23 > p[1],
-      );
-    while (belegt()) ly -= 23;
-    const kasten = [x - w / 2, ly, w, 21];
+    const kasten = schildplatz(x, y, w, [koerper, ...kaesten.values()]);
     kaesten.set(l, kasten);
     g.fillStyle = '#000c';
     g.fillRect(...kasten);
     g.fillStyle = l.c;
-    g.fillText(l.n, x, ly + 16);
+    g.fillText(l.n, kasten[0] + w / 2, kasten[1] + 16);
   }
 }
 

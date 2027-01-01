@@ -32,14 +32,16 @@ function wege() {
 function ort(id, reisend) {
   const stein = MIT_STEIN.includes(id);
   const wach = stein && istWach(id);
-  const b = knopf(bekannt(id) ? LEVEL[id].name : '?', 'ort', () => {
+  const b = knopf(`<span>${bekannt(id) ? LEVEL[id].name : '?'}</span>`, 'ort', () => {
     if (reiseZu(id)) schliesse();
   });
   if (stein) b.classList.add('stein');
   if (wach) b.classList.add('wach');
   if (id === karte.id) b.classList.add('hier');
   b.disabled = !reisend || !wach || id === karte.id;
-  [b.style.left, b.style.top] = WELTKARTE[id].map((p) => p + '%');
+  const [x, y, seite] = WELTKARTE[id];
+  b.classList.add(seite);
+  Object.assign(b.style, { left: `${x}%`, top: `${y}%` });
   return b;
 }
 
