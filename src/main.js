@@ -32,6 +32,7 @@ import { zeichne } from './grafik/szene.js';
 import { LIEGT } from './grafik/leichnam.js';
 import { passeFeinheitAn } from './grafik/feinheit.js';
 import { halteBoegen } from './grafik/figuren/bogen.js';
+import { kleideHeld } from './grafik/helden/heldenbogen.js';
 import { starteEingabe, folgeFinger } from './ui/eingabe.js';
 import { starteLeiste, aktualisiereLeiste, belegeLeiste, benutzeFaehigkeit } from './ui/leiste.js';
 import { starteBeutenamen, aktualisiereBeutenamen } from './ui/beutenamen.js';
@@ -117,6 +118,7 @@ bei('level', () => {
   zeigeTitel(karte.name);
   sichere();
 });
+kleideHeld();
 halteBoegen();
 zeigeOrt();
 zeigeTitel(karte.name);
@@ -199,6 +201,7 @@ function bild(jetzt) {
   aktualisiereBeutenamen();
   aktualisiereGefaess();
   aktualisiereEinstieg(jetzt);
+  kleideHeld();
   zeichne(jetzt / 1000);
   hoereOrt(jetzt / 1000);
   aktualisiereUebersicht();

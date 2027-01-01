@@ -27,6 +27,8 @@ Was wo liegt, steht in [KARTE.md](KARTE.md), die Regeln in [CLAUDE.md](CLAUDE.md
 - Leiste mit fünf frei belegbaren Plätzen, dazu Tränke, die Leben und Mana über vier Sekunden auffüllen
 - Antippen zum Laufen und Angreifen, Finger liegen lassen und ziehen zum Lenken
 - Siedlung Pfahlheim: Heilerin, Schmied, Truhe und Fährmann, dazu Rückkehrportale
+- Angelegtes ist am Helden zu sehen: jede Waffe, jeder Schild, Helm, jede Rüstung, Handschuhe und Stiefel, einzigartige
+  Stücke mit eigenem Aussehen. Er hält und schwingt jede Waffenart anders, mit Schild nur mit einer Hand
 - Sterben: Ausrüstung bleibt beim Leichnam, 10 % Gold gehen verloren; in Hardcore endgültig.
   Wer vor dem Bergen noch einmal fällt, findet den alten Leichnam in Pfahlheim
 - Speichern von selbst, je Figur und nur im jeweiligen Browser
@@ -84,4 +86,3 @@ Außerdem:
 - Fähigkeiten im echten Spiel abstimmen; gemessen wurde bisher nur mit einem einfachen Rechenspieler
 - Lauftempo am iPad beurteilen (jetzt 3,4 Felder je Sekunde, zur Wahl stehen 4 bis 4,5)
 - Klang und Lautstärke der Geräusche am iPad beurteilen
-- Angelegte Ausrüstung am Helden sichtbar machen

@@ -155,3 +155,18 @@ Die Objekte und Wesen aus `werkzeuge/modelle/verzeichnis.py` sind Modelle, keine
 
 Aus Vorder- und Rückansicht macht `werkzeuge/figuren/` einen Körper und daraus den Bilderbogen in acht Richtungen mit allen
 Bewegungen. Gespiegelt oder nachträglich verbogen wird nichts. Wie das geht, steht in `werkzeuge/figuren/LIESMICH.md`.
+
+## Helme von vorn und hinten
+
+Aus diesen Bildern formt `werkzeuge/figuren/` die Helme, die der Held im Spiel trägt (`<name>-vorn`, `<name>-hinten` in
+`entwuerfe/figuren/malerei/`). Gemalt werden sie mit `werkzeuge/figuren/male_helme.py`,
+das die glatte Rückseite von `helm` und `visier` aus der Vorderseite gewinnt.
+
+> single object, perfectly symmetrical, straight level view, dark fantasy game item, painted realism, worn metal with scratches and dents, soft even light, plain flat light grey background, no person, no text
+
+| Datei | Gegenstand |
+| ----- | ---------- |
+| `helm-vorn.png` | norman iron helmet seen exactly from the front, conical dome, one straight nose guard plate in the middle, open dark face, brass rim with rivets |
+| `visier-vorn.png` | closed knight great helm seen exactly from the front, pointed visor with one narrow horizontal eye slit and breathing holes, blackened steel |
+| `laterne-vorn.png` | iron crown helmet seen exactly from the front, round iron skull cap with a small lit golden glass lantern on the forehead and a ring of short candle spikes, open face |
+| `laterne-hinten.png` | iron crown helmet seen exactly from behind, round iron skull cap reaching down to the neck, a ring of short candle spikes |

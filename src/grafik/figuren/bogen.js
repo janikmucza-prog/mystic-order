@@ -1,7 +1,7 @@
 // Bilderbögen der Figuren: je Figur ein Bild mit allen Abläufen in allen Richtungen und eine Liste der Ausschnitte.
 // Hält nur die Bögen bereit, die das Level braucht: den des Helden und die der anwesenden Gegner.
 import { zustand } from '../../spiel/zustand.js';
-import { bild, ladeBilder, vergiss } from '../bilder.js';
+import { bild, ladeBilder, setzeBild, vergiss } from '../bilder.js';
 import { masse } from '../masse.js';
 import { figurVon } from './verzeichnis.js';
 import { RICHTUNGEN } from './richtung.js';
@@ -34,6 +34,18 @@ function hole(name) {
   gehalten.add(p);
   ladeBilder([p]);
   return null;
+}
+
+// Der Held malt seinen Bogen selbst, siehe helden/heldenbogen.js. Bis dahin wird keiner geladen
+export const reserviere = (name) => gehalten.add(bogenpfad(name));
+export function uebernimm(name, b, angaben) {
+  setzeBild(bogenpfad(name), b);
+  masse.figuren[name] = angaben;
+}
+// Kann das Gerät ihn nicht malen, kommt der fertige Bogen
+export function gibFrei(name) {
+  gehalten.delete(bogenpfad(name));
+  return halteBoegen();
 }
 
 export function halteBoegen() {

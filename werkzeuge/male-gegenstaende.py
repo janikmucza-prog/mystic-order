@@ -15,6 +15,7 @@ from scipy import ndimage as nd
 MODELL = os.environ.get('FLUX', 'black-forest-labs/FLUX.2-klein-4B')
 ROH, ZIEL = 'entwuerfe/bilder/gegenstaende/', 'bilder/gegenstaende/'
 KASTEN = 128  # Bildpunkte je Kästchen im fertigen Bild
+GESCHLOSSEN = ('schild', 'eisen', 'turm', 'tuer')  # haben keine Löcher, auch wo das Freistellen welche sieht
 FORMAT = {
     (1, 1): (512, 512),
     (2, 2): (512, 512),
@@ -67,6 +68,9 @@ def stelle_frei(sitzung, name, start, feld):
     im = Image.open(f'{ROH}{name}-{start}.png').convert('RGB')
     a = np.asarray(remove(im, session=sitzung, only_mask=True)).astype(float) / 255
     a = np.clip((a - 0.15) / 0.75, 0, 1)
+    if name in GESCHLOSSEN:  # jede Zeile ist vom linken bis zum rechten Rand gefüllt
+        fest = a > 0.5
+        a = np.maximum(a, np.maximum.accumulate(fest, 1) & np.maximum.accumulate(fest[:, ::-1], 1)[:, ::-1])
     teile, n = nd.label(a > 0.3)  # kleine Krümel neben dem Gegenstand fallen weg
     if n > 1:
         gross = nd.sum(a > 0.3, teile, range(1, n + 1))

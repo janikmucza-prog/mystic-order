@@ -20,9 +20,17 @@ async function lade(pfad) {
   geladen.set(pfad, b);
 }
 
+// Legt ein selbst gemaltes Bild unter seinem Pfad ab
+export function setzeBild(pfad, b) {
+  vergiss(pfad);
+  geladen.set(pfad, b);
+}
+
 // Gibt ein Bild wieder frei, zum Beispiel wenn seine Figur im Level nicht vorkommt
 export function vergiss(pfad) {
-  geladen.get(pfad)?.close?.();
+  const b = geladen.get(pfad);
+  b?.close?.();
+  if (b?.getContext) b.width = 0; // sonst behält Safari den Speicher
   geladen.delete(pfad);
 }
 

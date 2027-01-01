@@ -25,6 +25,7 @@ src/grafik/          zeichnet den Stand, rechnet nichts am Spiel
 src/grafik/themen/   je Levelthema eine Datei: Texturen, Licht, Nebel, Spuren am Boden
 src/grafik/umwelt/   je Gefahr eine Datei: wie sie aussieht und leuchtet
 src/grafik/figuren/  Figuren aus Bilderbögen: Richtung (acht), Ablauf (Stand, Schritt, Schlag, Zucken, Sturz), Bogen, Haltung, Gang
+src/grafik/helden/   Der Held mit allem, was er trägt: aus Körper und Gegenstandsbildern malt das Spiel seinen Bogen selbst
 src/klang/           erzeugt alle Geräusche ohne Klangdateien: synth (Bausteine), stoffe (Treffer), stimmen (Gegner), geraeusche (Rest), umgebung (Tropfen, Wind, Stöhnen), orte (was wo zu hören ist), hintergrund (spielt es ab), anschluss (wann)
 src/ui/              Leiste, Menü, Fähigkeitenbäume, Eingabe, Zeichen der Fähigkeiten
 src/ui/zeichen/      je Klasse eine Datei: die Zeichen ihrer Fähigkeiten
@@ -54,6 +55,7 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | -------------- | ---------------------------------------------------------------------------- |
 | Gegenstand     | `daten/gegenstaende.js` (`GRUND`), Auftrag in `entwuerfe/bildauftraege.md`, Bild malt `werkzeuge/male-gegenstaende.py <art>` |
 | Wesen, das man bannen kann | `daten/wesen.js`, neue Tat auch in `spiel/taten.js`                 |
+| Aussehen eines Gegenstands am Helden | `daten/tracht.js`: Länge, Griff, Haltung, Dicke. Das Aussehen kommt aus dem Bild. Nur Helme brauchen eine Form: `werkzeuge/figuren/male_helme.py` bis `packe_helme.py` |
 | Eigenschaft für Funde | `daten/gegenstaende.js` (`ZUSAETZE`), Wert aus `daten/boni.js`        |
 | Einzigartiges Stück | `daten/einzigartig.js`, Auftrag und Bild wie beim Gegenstand, Name ist die Kennung |
 | Namen seltener Funde | `daten/namen.js`                                                       |
@@ -76,6 +78,9 @@ Meldet die Spiellogik etwas nach außen, dann über `src/kern/ereignisse.js`
 | Blickrichtung, Tempo beim Umdrehen | `grafik/figuren/richtung.js` |
 | Welches Bild wann zu sehen ist (Stand, Schritt, Schlag, Zucken, Sturz) | `grafik/figuren/ablauf.js`; die Lage der Bilder im Bogen kennt `grafik/figuren/bogen.js`; Flug und Aufschlag Gefallener in `grafik/leichnam.js` |
 | Bewegung einer Figur | Gelenke in `werkzeuge/figuren/figuren.py`, Schläge in `hiebe.py`, Laufart in `gang.py`, dann `baue.py <name>` |
+| Wie der Held eine fremde Waffe oder einen Schild hält | `werkzeuge/figuren/haltungen.py`, dann `packe_helden.py <klasse>` |
+| Licht auf dem Helden | `grafik/helden/malwerk.js`, gleich gehalten mit `werkzeuge/figuren/malen.py` |
+| Rüstung, Handschuhe, Stiefel als Hülle um den Körper | `grafik/helden/huelle.js`; Waffen und Schilde `relief.js`; was wo hängt `anlegen.js` |
 | Rudel, Elite   | im Level unter `rudel` und `elite`; neue Eigenschaft in `daten/elite.js`, Wirkung in `spiel/elite.js` |
 | Bewohner       | `daten/leute.js`, Bild als Objekt (`werkzeuge/modelle/leute.py`), Platz im Level unter `leute` |
 | Zeichen auf der Übersichtskarte | `ui/uebersicht.js`; was aufgedeckt ist, weiß `spiel/erkundung.js` |

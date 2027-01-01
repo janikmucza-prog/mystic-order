@@ -21,7 +21,7 @@ KAEMPFER = {
             hueft_r=(-0.15, -0.2), knie_r=(-0.25, -0.5), knoechel_r=(-0.25, -0.82), zeh_r=(-0.35, -0.92),
             hueft_l=(0.15, -0.2), knie_l=(0.27, -0.5), knoechel_l=(0.38, -0.82), zeh_l=(0.42, -0.92)),
         knochen=mensch([('waffe_r', 'unterarm_r', 'hand_r', 'kopf_h', dict(starr=True, raum=[((-0.62, -0.09, -0.14), (0.3, -0.21, 0.42), 0.036), ((-0.65, -0.36), (-0.3, -0.12), (-0.2, 0.08)), ((0.25, 0.6), (-0.46, -0.15), (0.36, 1))]))],
-            {'brust': ((0.2, 0.7), (0.55, 1), (-1, -0.1)), 'huefte': None}),
+            {'brust': [((0.2, 0.7), (0.55, 1), (-1, -0.1)), ((0.38, 0.7), (0.5, 1), (-1, 0.1))], 'huefte': None}),
         farbe=[(((0.24, 0.6), (-0.12, 0.32), (-0.7, -0.3)), (0.11, 0.08, 0.06))],
         griff=0.42, wesen=Zweibeiner, gang='rennen', anders=dict(weite=0.95), hieb=hiebe.HAMMER, arme=dict(r=0.25), hoch=205, zahl=dict(geht=12)),
     'spiegeltaenzer': dict(

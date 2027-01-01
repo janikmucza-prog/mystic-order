@@ -19,7 +19,8 @@ ZAUBERER = {
             schulter_l=(0.36, 0.5), ellbogen_l=(0.49, 0.2), hand_l=(0.46, -0.1),
             hueft_r=(0.07, -0.1), knie_r=(0.02, -0.45), knoechel_r=(-0.05, -0.85, -0.16), zeh_r=(-0.12, -0.93, 0.04),
             hueft_l=(0.27, -0.1), knie_l=(0.33, -0.45), knoechel_l=(0.42, -0.85, -0.16), zeh_l=(0.48, -0.93, 0.04)),
-        knochen=mensch([('waffe_r', 'unterarm_r', 'hand_r', 'spitze_r', dict(raum=[((-0.03, -0.7, 0.15), (-0.2, 0.25, 0.23), 0.05), ((-0.2, 0.25, 0.23), (-0.35, 0.9, 0.22), 0.07), ((-0.8, -0.27), ALLES, (-0.02, 0.4)), ((-0.4, -0.065), (0.66, 1), (0.1, 0.4))]))]),
+        knochen=mensch([('waffe_r', 'unterarm_r', 'hand_r', 'spitze_r', dict(raum=[((-0.03, -0.7, 0.15), (-0.2, 0.25, 0.23), 0.05), ((-0.2, 0.25, 0.23), (-0.35, 0.9, 0.22), 0.07), ((-0.8, -0.27), ALLES, (-0.02, 0.4)), ((-0.4, -0.065), (0.66, 1), (0.1, 0.4))]))],
+            {'hals': ((-0.064, 0.45), (0.72, 1), (-0.3, 0.35))}),
         robe=0.6, wesen=Zweibeiner, gang='eilen', anders=dict(weite=0.8, hub=0.03), hieb=hiebe.ZAUBER, arme=dict(r=0.12, l=0.4)),
     'sternenleser': dict(
         gelenke=dict(becken=(0.08, -0.02, -0.18), huefte=(0.08, 0.12, -0.18), taille=(0.08, 0.27, -0.18), nacken=(0.08, 0.55, -0.18), scheitel=(0.06, 0.9, -0.2),

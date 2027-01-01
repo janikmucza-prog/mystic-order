@@ -41,3 +41,17 @@ Kokon und Herz drehen sich nie und behalten ihre gerenderten Bilder (`fest.py`).
 Richtung 0 schaut zum Betrachter, dann geht es gegen den Uhrzeigersinn weiter: 2 nach rechts, 4 weg, 6 nach links.
 Je Ablauf stehen in `masse.json` die Felder nach Richtung und darin nach Nummer: x, y, Breite, Höhe und der Standpunkt.
 Gestürzte gibt es nur in den vier schrägen Richtungen. Gelesen wird das in `src/grafik/figuren/bogen.js`.
+
+## Helden mit Ausrüstung
+
+Den Bogen einer Klasse malt das Spiel selbst (`src/grafik/helden/`), denn er hängt davon ab, was der Held trägt. Dafür
+bekommt es den Körper ohne seine gemalte Waffe und die Lage aller Knochen in jedem Bild.
+
+| Befehl | Ergebnis |
+| ------ | -------- |
+| `packe_helden.py <klasse>` | `bilder/helden/<klasse>.json`: Haut, Knochen, je Haltung alle Bilder |
+| `male_helme.py`, dann `forme.py`, `netze.py`, `bemale.py`, `packe_helme.py <name>` | `bilder/helden/helme/<name>.json` |
+
+Die Haltungen (eine Hand, beide Hände, zwei Klingen, Schuss, Stab, jeweils auch mit Schild) stehen in `haltungen.py`, Kopfmaß
+und Gepäck je Klasse in `packe_helden.py`. Nach einer Änderung an Gelenken, Gang oder Schlägen also auch `packe_helden.py`
+laufen lassen. Die fertigen Bögen aus `baue.py` bleiben als Ersatz für Geräte ohne WebGL 2. Beides braucht `fast_simplification`.
